@@ -651,7 +651,7 @@ window.addEventListener('hashchange',arranca);arranca();
 
 <div style="height:110px"></div>
 
-<script src="lib/movimento-scof.js" data-pagina="caderno"></script>
+<script src="lib/movimento-scof.js?v=fb29bee9" data-pagina="caderno"></script>
 <style id="cabe-css">.palco>*,.t,.card,.tile,.grelha>*,.bento>*{min-width:0}</style>
 <script id="cabe-js">/* Cabe: numeros e palavras nunca saem do quadro. Se o texto nao cabe, a letra encolhe (ate 60%). */
 (function(){var SK='#pv-barra,#pv-anim,.opcs,.busca-r,script,style,svg,select,option';
@@ -663,6 +663,6 @@ addEventListener('load',agenda);addEventListener('resize',repoe);if(document.fon
 new MutationObserver(function(m){if(m.some(function(x){return x.type==='childList'||x.type==='characterData'}))agenda()}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 document.addEventListener('input',function(ev){var x=ev.target;if(x.tagName==='INPUT'){x.style.fontSize='';delete x.dataset.cabeF;agenda()}});
 })();</script>
-<script src="lib/marca.js"></script>
+<script src="lib/marca.js?v=09d9ae20"></script>
 </body>
 </html>

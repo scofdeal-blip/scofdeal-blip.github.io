@@ -651,8 +651,8 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
 #pv-anim .est button{border:0;border-radius:0}
 #pv-anim .est button[aria-pressed="true"]{background:#F4C21B;color:#141210}
 </style>
-<script src="lib/precos.js"></script>
-<script src="lib/vender.js"></script>
+<script src="lib/precos.js?v=1cda492e"></script>
+<script src="lib/vender.js?v=797fa1da"></script>
 <script src="js/supabase.js"></script>
 <script src="js/scof-nuvem.js?v=50feccfa"></script>
 </head>
@@ -1232,7 +1232,7 @@ var ini='bento';if(/[?&#]estilo=letreiro/.test(location.href))ini='letreiro';els
  document.getElementById('form').addEventListener('change',function(e){if(e.target.name!=='pacote')return;var k=e.target.value.split('-')[0];document.querySelectorAll('.pac-c').forEach(function(c){c.classList.toggle('escolhido',c.classList.contains('pac-'+k))})});
 })();
 </script>
-<script src="lib/movimento-scof.js" data-pagina="montra"></script>
+<script src="lib/movimento-scof.js?v=fb29bee9" data-pagina="montra"></script>
 <style id="cabe-css">.palco>*,.t,.card,.tile,.grelha>*,.bento>*{min-width:0}</style>
 <script id="cabe-js">/* Cabe: numeros e palavras nunca saem do quadro. Se o texto nao cabe, a letra encolhe (ate 60%). */
 (function(){var SK='#pv-barra,#pv-anim,.opcs,.busca-r,script,style,svg,select,option';
@@ -1259,6 +1259,6 @@ f.addEventListener("submit",function(){setTimeout(function(){var res=document.ge
  var num="P-"+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+"-"+z(d.getHours())+z(d.getMinutes());
  document.getElementById("res-conf").innerHTML='<h4>Confirmação do pedido '+num+'</h4><div class="l"><span>Data</span><b>'+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" às "+z(d.getHours())+":"+z(d.getMinutes())+'</b></div><div class="l"><span>Pacote</span><b>'+(n?n[0]:"A combinar")+'</b></div><div class="l"><span>Preço</span><b>'+(n?mt(n[1])+n[2]:"A combinar")+'</b></div><div class="l"><span>Próximo passo</span><b>O SCOF responde em até 2 dias úteis</b></div><p>Guarde esta confirmação. Prestador: Atanásio Rai Júnior, NUIT 183222287, Cidade de Maputo. Contacto: '+(C.emola||"")+' · scof.deal@gmail.com. Termos e Política de privacidade no fim da página.</p>'},0)});
 })();</script>
-<script src="lib/marca.js"></script>
+<script src="lib/marca.js?v=09d9ae20"></script>
 </body>
 </html>
