@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /caderno/
 
+Sitemap: https://scofdeal-blip.github.io/sitemap.xml

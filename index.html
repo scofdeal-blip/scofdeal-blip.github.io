@@ -2,15 +2,228 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://psuazovumrjdghhkwqmp.supabase.co wss://psuazovumrjdghhkwqmp.supabase.co; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta property="og:image" content="https://scofdeal-blip.github.io/fotos/scof-partilha.png">
+<meta property="og:url" content="https://scofdeal-blip.github.io/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="SCOF - Sistema de Controlo Operacional e Financeiro para MPME em Moçambique.">
+<meta name="theme-color" content="#141210">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_MZ">
+<meta property="og:site_name" content="SCOF">
+<meta property="og:title" content="SCOF | Sistema de Controlo Operacional e Financeiro">
+<meta property="og:description" content="SCOF - Sistema de Controlo Operacional e Financeiro para MPME em Moçambique.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23141210'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='30' font-weight='700' text-anchor='middle' fill='%23F4C21B'%3ES%3C/text%3E%3C/svg%3E">
-<style>[hidden]{display:none!important}</style>
-<title>SCOF</title>
+<style>[hidden]{display:none!important}
+/* ===== Taste Skill completo (sem filtros do DESIGN.md) ===== */
+.foto{display:block;width:100%;height:auto;object-fit:cover}
+/* topo: fotografia de ponta a ponta, título por cima; a calculadora passa para o 2.º ecrã */
+.parede{background:#141210!important;min-height:calc(100svh - 64px)}
+.parede::before,.parede::after{display:none!important}
+.hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.parede .hero{grid-template-columns:1fr!important;position:relative;z-index:2}
+.parede .hero>div{max-width:760px;color:#fff;background:rgba(20,18,16,.82);padding:32px;box-shadow:10px 10px 0 #F4C21B;margin-left:-28px}
+.parede .hero h1{color:#fff!important}.parede .hero h1 em{color:#F4C21B!important}.parede .hero .sub{color:#F3EEE2!important}
+.parede .btn.claro{color:#fff!important;border-color:#fff!important}
+#conta{background:var(--hero)}
+#conta .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+#conta .talao{transform:rotate(1.2deg)}
+#conta .sub-t,#conta .intro{color:#141210!important}
+@media (max-width:860px){#conta .wrap{grid-template-columns:1fr}}
+/* fundos lisos: sem textura de pontos */
+.parede,.razao{background-image:none!important}
+/* ícones "reais" a cores (simulados) */
+.ico{color:#fff!important;background:var(--c,#0B6E4F);border-radius:10px;padding:8px;width:44px!important;height:44px!important}
+.etapa:nth-child(1) .ico{--c:#1D4E89}.etapa:nth-child(2) .ico{--c:#0B6E4F}.etapa:nth-child(3) .ico{--c:#C8321F}.etapa:nth-child(4) .ico{--c:#7A2E5E}.etapa:nth-child(5) .ico{--c:#E57B2C}
+.ramo .ico{display:none}
+.ferramentas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ferramentas span{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;background:var(--sup);border:1px solid var(--linha);font-weight:700}
+.ferramentas i{width:28px;height:28px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;font:800 13px Archivo;font-style:normal}
+/* desafios e ramos com fotografia em cada cartão */
+.etiqueta{clip-path:none!important;transform:none!important;padding:0 0 18px!important;overflow:hidden}
+.etiqueta>*:not(img){margin-inline:18px}.etiqueta .ico{display:none}.etiqueta::before{display:none!important}
+.etiqueta img{aspect-ratio:16/10;margin-bottom:12px}
+.foto-ramo{aspect-ratio:4/3;margin:-22px -18px 14px;width:calc(100% + 36px);max-width:none}
+.ramo{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.foto{transition:scale .35s}.etiqueta:hover img,.ramo:hover .foto-ramo{scale:1.03}}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.duas img{aspect-ratio:4/3;object-fit:cover}
+@media (max-width:700px){.duas{grid-template-columns:1fr}}
+.pedido-grid{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.pedido-grid>img{position:sticky;top:90px;border:3px solid #fff}
+@media (max-width:900px){.pedido-grid{grid-template-columns:1fr}.pedido-grid>img{display:none}}
+/* sem legendas debaixo das imagens: o aviso passa para o rodapé */
+#exemplo .wrap>p:last-child{display:none}
+
+.usa{margin-top:30px;border:2px solid var(--traco);background:var(--sup);padding:22px}
+.usa h3{font:var(--titulo-peso) 1.5rem var(--titulo)}.usa-sub{color:var(--cinza);margin:4px 0 14px}
+.carts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cart{display:grid;gap:4px;justify-items:start;text-align:left;padding:12px;border:2px solid var(--linha);background:var(--fundo);color:var(--texto);cursor:pointer;min-height:44px;font:inherit}
+.cart i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font:800 15px Archivo;font-style:normal}
+.cart span{font-size:.8rem;color:var(--cinza)}
+.cart[aria-selected="true"]{border-color:var(--traco);box-shadow:4px 4px 0 var(--sombra)}
+.cart:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.cart{transition:translate .2s}.cart:hover{translate:0 -2px}}
+.cpainel{display:grid;grid-template-columns:1fr 280px;gap:22px;margin-top:18px;align-items:center}
+.cpainel ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.cpainel li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.cpainel li b{width:30px;height:30px;display:grid;place-items:center;background:var(--texto);color:var(--fundo);font:600 .9rem var(--mono)}
+.tel{border:8px solid #141210;border-radius:22px;background:#F3EEE2;color:#141210;overflow:hidden;font-size:.9rem}
+.tel-topo{color:#F3EEE2;background:#141210;font-weight:800;padding:10px 12px}.tel p{padding:12px;margin:0;font-family:var(--mono)}
+.tel-reg{display:flex;justify-content:space-between;border-top:1px dashed #999;padding:10px 12px}.tel-reg b{color:#0B6E4F}
+.marcas{font-size:.78rem;color:var(--cinza);margin-top:16px}
+@media (max-width:860px){.carts{grid-template-columns:repeat(3,1fr)}.cpainel{grid-template-columns:1fr}}
+@media (max-width:480px){.carts{grid-template-columns:1fr 1fr}}
+/* Quem somos completo */
+.qs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:28px}
+.qs-grid h3,.qs-bloco h3{font:700 .85rem var(--corpo);text-transform:uppercase;letter-spacing:.14em;color:var(--ok);margin-bottom:8px}
+.obj{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.obj li{display:grid;grid-template-columns:34px 1fr;gap:10px}.obj li b{font:var(--titulo-peso) 1.3rem var(--titulo);color:var(--ok)}
+.linha-tempo{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--traco);margin-top:10px}
+.linha-tempo div{padding:16px;border-right:2px dashed var(--traco)}.linha-tempo div:last-child{border-right:0}
+.linha-tempo b{display:block;font:var(--titulo-peso) 1.3rem var(--titulo)}
+.qs-bloco{margin-top:30px}
+.contactos{display:flex;flex-wrap:wrap;gap:12px}.contactos a,.contactos span{padding:10px 14px;border:2px solid var(--traco);color:var(--texto);text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:760px){.qs-grid,.linha-tempo{grid-template-columns:1fr}.linha-tempo div{border-right:0;border-bottom:2px dashed var(--traco)}}
+
+/* ======= Animações de entrada (escolher no painel) ======= */
+.parede{overflow:hidden;position:relative}
+.anim-extra{margin:4px 0 18px}
+.ax-rot{display:block;font:700 .75rem var(--corpo);letter-spacing:.12em;text-transform:uppercase;color:#F3EEE2;opacity:.85}
+#ax-num{font:600 clamp(2rem,5vw,3.4rem) var(--mono);color:#FF6B57}
+.mini-talao{background:#FFFDF6;color:#141210;font:500 .95rem var(--mono);padding:14px 16px;max-width:340px;box-shadow:6px 6px 0 #F4C21B;overflow:hidden}
+.mini-talao p{display:flex;justify-content:space-between;margin:0 0 6px}.mini-talao p:first-child{font-weight:700;border-bottom:1px dashed #999;padding-bottom:6px}
+.mini-talao .tot{font-weight:700;color:#C8321F;border-top:1px dashed #999;padding-top:6px}
+.avisos{position:absolute;right:24px;top:24px;z-index:3;display:grid;gap:10px;width:min(330px,80vw)}
+.aviso{background:#FFFDF6;color:#141210;border-left:6px solid #25D366;padding:10px 12px;font:500 .9rem var(--corpo);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.aviso b{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#0B6E4F}
+.rodar{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+ /* 1 Letreiro pintado: letras sobem uma a uma e o amarelo pinta-se */
+ [data-anim="1"] #h1 .l{display:inline-block;opacity:0;translate:0 .4em;animation:sobe .5s cubic-bezier(.2,.7,.2,1) forwards}
+ [data-anim="1"] #h1 em{background:linear-gradient(#F4C21B,#F4C21B) 0 88%/0% 22% no-repeat;animation:pinta .9s 1.3s forwards}
+ @keyframes sobe{to{opacity:1;translate:0 0}}
+ @keyframes pinta{to{background-size:100% 22%}}
+ /* 3 Talão a imprimir */
+ [data-anim="3"] .mini-talao{animation:imprime 1.8s steps(12) forwards;clip-path:inset(0 0 100% 0)}
+ @keyframes imprime{to{clip-path:inset(0 0 0 0)}}
+ /* 4 Rua viva: foto aproxima-se devagar e a faixa de capulana anda */
+ [data-anim="4"] .hero-foto{animation:kenburns 14s ease-out forwards}
+ @keyframes kenburns{from{scale:1.12;translate:2% 1%}to{scale:1;translate:0 0}}
+ [data-anim="4"] .faixa{animation:anda 6s linear infinite}
+ @keyframes anda{to{background-position:240px 0}}
+ /* 5 Palavras que mudam */
+ [data-anim="5"] .rodar,[data-anim="7"] .rodar{color:#F4C21B;border-bottom:4px solid #F4C21B}
+ .rodar.troca,.rodar.troca+em{animation:troca .42s cubic-bezier(.2,.8,.2,1)}
+ @keyframes troca{0%{opacity:1;translate:0 0;filter:blur(0)}45%{opacity:0;translate:0 -.35em;filter:blur(3px)}55%{opacity:0;translate:0 .35em;filter:blur(3px)}100%{opacity:1;translate:0 0;filter:blur(0)}}
+ /* 6 Avisos a chegar */
+ .aviso{animation:chega .5s cubic-bezier(.2,.7,.2,1) both}
+ @keyframes chega{from{opacity:0;translate:40px 0}to{opacity:1;translate:0 0}}
+ /* 2 Contador */
+ [data-anim="2"] #ax-contador{animation:sobe .6s forwards;opacity:0;translate:0 .4em}
+}
+@media (max-width:700px){.avisos{left:12px;right:12px;top:12px;width:auto}.avisos .aviso:not(:last-child){display:none}}
+/* painel de escolha (só pré-visualização) */
+#pv-anim{position:fixed;left:12px;top:76px;max-height:calc(100vh - 190px);overflow-y:auto;z-index:9998;background:#141210;color:#F3EEE2;border:2px solid #F4C21B;padding:10px;font:600 13px Archivo,system-ui;max-width:250px}
+#pv-anim p{margin:0 0 8px}
+#pv-anim button{display:block;width:100%;text-align:left;margin:0 0 6px;padding:8px 10px;min-height:40px;background:transparent;color:#F3EEE2;border:1.5px solid #5a554b;cursor:pointer;font:inherit}
+#pv-anim button[aria-pressed="true"]{background:#F4C21B;color:#141210;border-color:#F4C21B}
+#pv-anim .fechar{font-size:12px;opacity:.8}
+@media (max-width:700px){#pv-anim{top:auto;bottom:118px;left:0;right:0;max-width:none;display:flex;gap:6px;overflow-x:auto;padding:6px;border-width:2px 0}#pv-anim p{display:none}#pv-anim button{margin:0;flex:0 0 auto;width:auto;white-space:nowrap}}
+
+/* ======= Transições entre secções (ao descer) ======= */
+@media (prefers-reduced-motion:no-preference){
+ /* A Revelar: títulos e cartões sobem em cascata */
+ [data-trans="A"] .rv{opacity:0;translate:0 40px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
+ [data-trans="A"] .rv.visto{opacity:1;translate:0 0}
+ /* B Cartões empilhados: cada secção fica presa e a seguinte passa por cima */
+ [data-trans="B"] main>section{position:sticky;top:56px;box-shadow:0 -24px 40px rgba(0,0,0,.25);background-color:var(--fundo)}
+ [data-trans="B"] main>section.verde-bg{background-color:var(--pedido)}
+ /* C Encaixe por ecrã */
+ html[data-trans="C"]{scroll-snap-type:y proximity}
+ [data-trans="C"] main>section,[data-trans="C"] .parede{scroll-snap-align:start;scroll-margin-top:56px}
+ /* D Cortina: a secção abre de baixo para cima */
+ [data-trans="D"] main>section{clip-path:inset(18% 0 0 0);transition:clip-path 1s cubic-bezier(.6,0,.2,1)}
+ [data-trans="D"] main>section.visto{clip-path:inset(0 0 0 0)}
+ /* E Profundidade: as fotografias mexem mais devagar que o texto */
+ [data-trans="E"] main img.foto{will-change:transform}.hero-foto[src*="ecra-"]{filter:brightness(.62) saturate(.85)}.foto[src*="ecra-"]{object-position:left top;background:#F4F1EA;box-shadow:0 0 0 1px rgba(20,18,16,.10)}
+ /* F Zoom de entrada: a secção cresce e os cantos endireitam */
+ [data-trans="F"] main>section{scale:.92;border-radius:28px;transition:scale .8s cubic-bezier(.2,.7,.2,1),border-radius .8s}
+ [data-trans="F"] main>section.visto{scale:1;border-radius:0}
+}
+#pv-anim.min>*:not(#pv-min){display:none!important}#pv-min{border-color:#F4C21B!important;color:#F4C21B!important}
+#pv-anim hr{border:0;border-top:1px solid #5a554b;margin:8px 0}
+#pv-anim button[data-t]{font-size:12.5px}
+@media (max-width:700px){#pv-anim hr{display:none}#pv-anim .sep{display:inline-flex;align-items:center;padding:0 4px;color:#F4C21B;white-space:nowrap}}
+
+#pv-anim.pv-rec{top:auto!important;left:50%!important;right:auto!important;translate:-50% 0;bottom:110px;display:flex!important;gap:6px;align-items:center;max-width:none!important;max-height:none!important;overflow:visible!important;white-space:nowrap;padding:6px 8px}
+#pv-anim.pv-rec button{width:auto;margin:0;display:inline-block}
+#pv-anim.pv-rec .sep{display:inline-flex;color:#F4C21B;padding:0 4px}
+@media (max-width:700px){#pv-anim.pv-rec .sep{display:none}#pv-anim.pv-rec{left:0!important;right:0!important;translate:none;justify-content:center}}
+
+.prat-14{grid-template-columns:repeat(4,1fr)!important}
+@media (max-width:1000px){.prat-14{grid-template-columns:repeat(3,1fr)!important}}
+@media (max-width:700px){.prat-14{grid-template-columns:1fr 1fr!important}}
+.ramo-l{display:block;color:inherit;text-decoration:none}
+.ramo-l .ver{display:inline-block;margin-top:8px;font-weight:800;font-size:.82rem;color:var(--ok);border-bottom:2px solid currentColor}
+.ramo-l:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.ramo-l:hover .ver{color:var(--texto)}
+
+/* ---- Pedido curto (proposta 15/11) ---- */
+.pedido-grid>aside.saber{position:sticky;top:90px;background:#141210;color:#F3EEE2;border:3px solid #F3EEE2;padding:20px;display:grid;gap:12px;align-self:start}
+.saber-t{font:var(--titulo-peso) 1.15rem var(--titulo);color:#F4C21B}
+.saber ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:.92rem}
+.saber li.vazio{opacity:1;color:#5c4a0f}
+.saber-n{font-size:.82rem;opacity:.75;margin:0}
+.saber .btn.claro{color:#F3EEE2;border-color:#F3EEE2;justify-self:start}
+@media (max-width:900px){.pedido-grid>aside.saber{display:grid;position:static;margin-top:20px}}
+.qp .ops{grid-column:1/-1}
+label.op.op2{flex-direction:column;align-items:flex-start;gap:0;text-align:left;padding:8px 12px}
+label.op small{display:block;font-weight:400;font-size:.76rem;opacity:.8}
+label.op span{display:block}
+button,label.op,.btn{color-scheme:light}
+:root{color-scheme:light}
+.qp.em-falta{border-left:4px solid var(--perda);padding-left:8px}
+.erro-q{grid-column:1/-1;font:600 .85rem var(--corpo);color:var(--perda)}
+/* Motion (design-motion-principles, peso Jakub): só o que é novo no painel entra; os toques nos botões são instantâneos */
+@media (prefers-reduced-motion:no-preference){
+ .saber li.novo{animation:saberEntra 260ms cubic-bezier(.2,.8,.2,1) both}
+ @keyframes saberEntra{from{opacity:0;transform:translateY(6px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+ .passo:not([hidden]){animation:passoEntra 240ms cubic-bezier(.2,.8,.2,1) both}
+ @keyframes passoEntra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+#pacotes{padding-top:0}
+.pacotes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:18px}
+.pac-c{background:var(--papel,#F3EEE2);color:#141210;border:3px solid #141210;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pac-c.pac-completo{background:#F4C21B}
+.pac-c.escolhido{outline:4px solid #0B6E4F;outline-offset:3px}
+.pac-etq{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.pac-c h3{font:var(--titulo-peso,800) 1.6rem/1.05 var(--titulo,inherit);margin:2px 0 4px}
+.pac-c .pac-cab p{margin:0;font-size:.95rem}
+.pac-c ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem}
+.pac-c li{display:grid;grid-template-columns:20px 1fr;gap:6px;align-items:start}.pac-c li svg{margin-top:2px;color:#0B6E4F}
+.pac-preco{margin:auto 0 0;font-weight:600;font-size:.85rem}.pac-preco b{font-size:1.45rem;font-variant-numeric:tabular-nums}.pac-preco small{opacity:.75}
+.pac-acoes{display:flex;flex-wrap:wrap;gap:8px}.pac-acoes .btn{flex:1 1 auto;justify-content:center;text-align:center}
+.pac-c .btn{background:#141210;color:#F4C21B;border:2px solid #141210}
+.pac-c .btn.claro{background:transparent;color:#141210;border:2px solid #141210}
+.pac-c.pac-diagnostico .btn{background:#F4C21B;color:#141210;border-color:#F4C21B}
+.pac-c.pac-diagnostico .btn.claro{background:transparent;color:#F3EEE2;border-color:#F3EEE2}
+@media (min-width:900px){.pacotes{width:min(1120px,calc(100vw - 64px));position:relative;left:50%;transform:translateX(-50%);grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pac-per{display:inline-flex;border:2px solid #141210;border-radius:10px;overflow:hidden;align-self:flex-start}
+.pac-per button{border:0;background:transparent;font:700 .85rem/1 inherit;padding:9px 12px;min-height:40px;cursor:pointer;color:#141210}
+.pac-per button[aria-pressed="true"]{background:#141210;color:#F4C21B}
+.pac-per-n{margin:-4px 0 0;font-size:.82rem;opacity:.8}
+:root[data-estilo="bento"] .pac-c{border:0;border-radius:22px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+:root[data-estilo="bento"] .pac-c.pac-completo{background:#F4C21B}
+:root[data-estilo="bento"] .pac-c.pac-diagnostico{background:#141210;color:#F3EEE2}
+:root[data-estilo="bento"] .pac-c.pac-diagnostico li svg{color:#F4C21B}
+:root[data-estilo="bento"] .pac-c.pac-diagnostico .pac-per{border-color:#F3EEE2}
+:root[data-estilo="bento"] .pac-c.pac-diagnostico .pac-per button{color:#F3EEE2}
+:root[data-estilo="bento"] .pac-c.pac-diagnostico .pac-per button[aria-pressed="true"]{background:#F4C21B;color:#141210}
+.rev-ped{border:1.5px solid currentColor;border-radius:14px;padding:12px 14px;margin:14px 0;font-size:.9rem}.rev-ped:empty{display:none}.rev-ped h4{margin:0 0 6px;font-size:.95rem}.rev-ped .l{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.08)}.rev-ped .l b{text-align:right}.rev-ped p{margin:8px 0 0;opacity:.8;font-size:.82rem}</style>
+<title>SCOF | Sistema de Controlo Operacional e Financeiro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=DM+Serif+Display:ital@0;1&family=Archivo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Kalam:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Archivo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Kalam:wght@700&display=swap">
 <style>
 /* SCOF montra · dois estilos × dois modos.
    Letreiro  = parede pintada de Maputo + caderno do comerciante (amarelo/preto: advertência, Heller).
@@ -22,7 +235,7 @@
   --cinza:#5A554B; --hero:#F4C21B; --hero-txt:#141210; --hero-destaque:#D23A2A; --pontos:rgba(20,18,16,.35);
   --banda:#141210; --banda-txt:#FFFDF6; --banda-sub:#CFC8B8; --acento:#F4C21B; --acento-txt:#141210;
   --ok:#0B6E4F; --ok-claro:#7FD3B0; --perda:#D23A2A; --azul:#1D4E89; --etiqueta2:#F4C21B; --margem:#E7A3A0;
-  --pedido:#0B6E4F; --pedido-txt:#FFFFFF; --pedido-sub:#D8EFE5; --pedido-acento:#F4C21B;
+  --pedido:#0B6E4F; --pedido-txt:#FFFFFF; --pedido-sub:#D8EFE5; --pedido-acento:#FFD95A;
   --btn:#141210; --btn-txt:#F4C21B; --faixa-a:#F4C21B; --faixa-b:#0B6E4F; --faixa-fundo:#141210;
   --titulo:"Alfa Slab One","Rockwell","Roboto Slab",Georgia,serif; --titulo-peso:400; --titulo-esp:-.01em;
   --corpo:"Archivo","Segoe UI",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
@@ -102,7 +315,7 @@ header nav a.pedir:hover{text-decoration:underline}
 
 /* escolha de estilo */
 .estilos{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.estilos .grupo{display:inline-flex;border:1.5px solid var(--banda-sub);border-radius:999px;overflow:hidden}
+.estilos .grupo{display:inline-flex;border:1.5px solid var(--banda-sub);border-radius:10px;overflow:hidden}
 .estilos button{font:700 .72rem var(--corpo);text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border:0;
   background:transparent;color:var(--banda-txt);cursor:pointer}
 .estilos button[aria-pressed="true"]{background:var(--acento);color:var(--acento-txt)}
@@ -251,11 +464,13 @@ select option{background:var(--sup);color:var(--texto)}
 label.op{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--traco);padding:5px 12px;cursor:pointer;font:600 .9rem var(--corpo);background:var(--sup);color:var(--texto);border-radius:var(--raio)}
 label.op input{position:absolute;opacity:0;pointer-events:none}
 label.op:has(input:checked){background:var(--texto);color:var(--fundo)}
-:root[data-estilo="confianca"] label.op{border-width:1px;border-radius:999px}
+:root[data-estilo="confianca"] label.op{border-width:1px;border-radius:10px}
 :root[data-estilo="confianca"] label.op:has(input:checked){background:var(--azul);border-color:var(--azul);color:#fff}
 .conta-estado{border:2px solid currentColor;padding:12px 14px;display:grid;gap:10px;font-weight:600}
 .conta-estado .btn{justify-self:start}
 label.op:has(input:focus-visible){outline:3px solid var(--azul);outline-offset:2px}
+/* Alvos de toque de 44px no telemóvel (WCAG 2.5.5 / regra do UI UX Pro Max) */
+@media (pointer:coarse),(max-width:620px){label.op{min-height:44px;padding:8px 14px}}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--cinza)}
 .consent input{width:20px;height:20px;accent-color:var(--ok);flex:none;margin-top:2px}
 .erro{color:var(--perda);font-weight:800}
@@ -264,6 +479,35 @@ label.op:has(input:focus-visible){outline:3px solid var(--azul);outline-offset:2
 .resultado .btn.claro{color:var(--acento-txt);border-color:var(--acento-txt)}
 .codigo{font:500 .85rem var(--mono);background:var(--sup);color:var(--texto);border:2px dashed var(--traco);padding:10px;overflow-wrap:anywhere;user-select:all}
 .nota{font-size:.9rem}
+/* Pré-diagnóstico em 3 passos (regras do UI UX Pro Max: multi-step-progress, error-placement,
+   error-summary, required-indicators, password-toggle, form-autosave, touch-friendly-input) */
+.progresso{display:grid;gap:10px}
+.progresso ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.progresso li{font:700 .78rem var(--corpo);text-transform:uppercase;letter-spacing:.06em;color:var(--cinza);border-top:4px solid var(--linha);padding-top:8px}
+.progresso li[aria-current="step"]{color:var(--texto);border-top-color:var(--pedido)}
+.progresso li.feito{color:var(--ok);border-top-color:var(--ok)}
+.progresso li b{font:500 .78rem var(--mono);margin-right:6px}
+.passo{border:0;margin:0;padding:0;display:grid;gap:18px;min-width:0}
+.passo>legend{font:var(--titulo-peso) 1.25rem var(--titulo);padding:0;margin-bottom:4px}
+.passo .ajuda{font-size:.9rem;color:var(--cinza);margin:-8px 0 0}
+.obrig{color:var(--perda);margin-left:2px}
+.campos input,.campos select{min-height:44px}
+.campos label.invalido input,.campos label.invalido select{border-bottom-color:var(--perda)}
+.erro-campo{font:600 .82rem var(--corpo);text-transform:none;letter-spacing:0;color:var(--perda)}
+.q.em-falta{border-left:4px solid var(--perda);padding-left:8px}
+.contador{font:500 .85rem var(--mono);color:var(--cinza)}
+.contador b{color:var(--texto)}
+.navega{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.navega .btn{min-height:44px}
+.resumo-erros{border:2px solid var(--perda);padding:12px 14px;border-radius:var(--raio);background:var(--sup)}
+.resumo-erros:focus{outline:3px solid var(--azul);outline-offset:2px}
+.resumo-erros ul{margin:6px 0 0;padding-left:18px}
+.resumo-erros a{color:var(--perda);font-weight:700}
+.com-olho{position:relative;display:block}
+.com-olho input{padding-right:84px!important}
+.olho{position:absolute;right:0;bottom:4px;min-height:40px;min-width:76px;font:700 .75rem var(--corpo);text-transform:uppercase;letter-spacing:.05em;background:transparent;border:1.5px solid var(--traco);color:var(--texto);border-radius:var(--raio);cursor:pointer}
+.olho:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.rascunho{font-size:.82rem;color:var(--cinza)}
 
 .manifesto{font:var(--titulo-peso) clamp(1.6rem,3.6vw,2.6rem)/1.18 var(--titulo);max-width:26ch}
 .manifesto span{background:linear-gradient(transparent 60%,var(--acento) 60%);color:inherit}
@@ -284,7 +528,131 @@ footer{background:var(--banda);color:var(--banda-sub);padding-block:36px;font-si
 footer .wrap{display:grid;gap:8px}
 footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
 .ico{display:block}
+
+/* ===== Taste Skill (adaptado ao DESIGN.md do SCOF) ===== */
+/* 1. Uma secção por ecrã: o topo sozinho no primeiro ecrã; cada secção ocupa um ecrã inteiro no PC */
+.parede{min-height:calc(100svh - 64px);display:grid;align-items:center}
+/* secções com a altura do conteúdo (antes: 100svh, deixava faixas brancas) */
+/* 2. Entrada do topo, uma só vez */
+@media (prefers-reduced-motion:no-preference){
+  [data-enter]>*{opacity:0;translate:0 18px;animation:entra .7s cubic-bezier(.2,.7,.2,1) forwards}
+  [data-enter]>*:nth-child(2){animation-delay:.12s}[data-enter]>*:nth-child(3){animation-delay:.24s}
+  .hero>.talao{opacity:0;animation:entra-talao .8s .3s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes entra{to{opacity:1;translate:0 0}}
+  @keyframes entra-talao{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
+/* 3. Micro-interacções ao passar o rato: cartões sobem 2px, botões carregam ao clicar, sublinhado desenha-se */
+  .etapa,.etiqueta,.ramo,.valores>div{transition:translate .2s ease,box-shadow .2s ease}
+  .etapa:hover,.etiqueta:hover,.ramo:hover,.valores>div:hover{translate:0 -2px}
+  .ramo:hover{box-shadow:0 10px 0 -4px var(--ok)}
+  .btn:active{transform:translate(2px,2px)!important;box-shadow:1px 1px 0 var(--sombra)!important}
+  header nav a:not(.entrar):not(.pedir){background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s}
+  header nav a:not(.entrar):not(.pedir):hover{background-size:100% 2px}
+/* 4. Momento: o marcador amarelo desenha-se sobre "Controlo Operacional e Financeiro" quando aparece */
+  .manifesto span{background-size:0% 100%;background-repeat:no-repeat;transition:background-size 1.1s cubic-bezier(.6,0,.2,1) .15s}
+  .manifesto.visto span{background-size:100% 100%}
+}
+.manifesto{font-size:clamp(2.2rem,6.4vw,5.2rem)!important;max-width:22ch!important}
+@media (max-width:480px){.prateleira{grid-template-columns:1fr 1fr!important}.ramo{padding:16px 12px 18px;border-left:1px solid var(--linha)!important}.ramo:nth-child(odd){border-left:0!important}.ramo p{font-size:.85rem}}
+
+/* =================== ESTILO BENTO (21st.dev + Awesome Claude Design: grelha de tiles, cantos redondos, sombras suaves) =================== */
+:root[data-estilo="bento"]{
+  --fundo:#EFEBE2; --texto:#141210; --sup:#FFFFFF; --sup2:#F6F2E9; --linha:#E4DED0; --traco:#E4DED0; --sombra:rgba(20,18,16,.08);
+  --cinza:#6B665C; --hero:#141210; --hero-txt:#F3EEE2; --hero-destaque:#F4C21B; --pontos:transparent;
+  --banda:#141210; --banda-txt:#F3EEE2; --banda-sub:#B7AE9C; --acento:#F4C21B; --acento-txt:#141210;
+  --ok:#0B6E4F; --ok-claro:#7FD3B0; --perda:#C8321F; --azul:#1D4E89; --etiqueta2:#F6F2E9; --margem:#E4DED0;
+  --pedido:#141210; --pedido-txt:#F3EEE2; --pedido-sub:#CFC8B8; --pedido-acento:#F4C21B;
+  --btn:#141210; --btn-txt:#F4C21B; --faixa-a:#F4C21B; --faixa-b:#0B6E4F; --faixa-fundo:#141210;
+  --titulo:"Inter","Segoe UI",system-ui,sans-serif; --titulo-peso:800; --titulo-esp:-.035em; --corpo:"Inter","Segoe UI",system-ui,sans-serif; --raio:18px; color-scheme:light}
+@media (prefers-color-scheme: dark){:root[data-estilo="bento"]:not([data-theme="light"]):not([data-modo="claro"]){
+  --fundo:#0E0D0B; --texto:#F3EEE2; --sup:#1A1815; --sup2:#211F1B; --linha:#2E2B26; --traco:#2E2B26; --sombra:rgba(0,0,0,.45);
+  --cinza:#B7AE9C; --hero:#1A1815; --banda:#000; --etiqueta2:#211F1B; --pedido:#1A1815; --btn:#F4C21B; --btn-txt:#141210; color-scheme:dark}}
+:root[data-estilo="bento"] body{background:var(--fundo)}
+/* cada secção é um tile */
+:root[data-estilo="bento"] main>section,:root[data-estilo="bento"] main>.parede{margin:12px clamp(8px,1.4vw,18px);border-radius:28px;background:var(--sup);box-shadow:0 1px 0 var(--linha),0 12px 32px var(--sombra);overflow:hidden}
+:root[data-estilo="bento"] main>.parede{background:var(--hero)!important;margin-top:12px;min-height:calc(100svh - 100px)}
+:root[data-estilo="bento"] main>section:nth-of-type(even){background:var(--sup2)}
+:root[data-estilo="bento"] main>section#pedido{background:#141210;color:#F3EEE2}
+:root[data-estilo="bento"] .parede::after{display:none}
+:root[data-estilo="bento"] .faixa{height:0;margin:0}
+:root[data-estilo="bento"] .letreiro{font-weight:800;letter-spacing:-.04em;line-height:1}
+:root[data-estilo="bento"] .letreiro em{transform:none!important;font-style:normal;color:var(--hero-destaque)}
+:root[data-estilo="bento"] .titulo{font-weight:800;letter-spacing:-.035em}
+:root[data-estilo="bento"] .sub-t{letter-spacing:.06em}
+/* botões em pílula, sem sombra dura */
+:root[data-estilo="bento"] .btn{border-radius:10px;box-shadow:none!important;text-transform:none;letter-spacing:-.005em;font-weight:700;border-width:0}
+:root[data-estilo="bento"] .btn.claro{border:1.5px solid currentColor}
+:root[data-estilo="bento"] .btn:active{transform:scale(.97)!important}
+:root[data-estilo="bento"] header .pedir,:root[data-estilo="bento"] header .entrar{border-radius:10px}
+/* desafios: grelha bento com um tile grande escuro */
+:root[data-estilo="bento"] .etiquetas{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+:root[data-estilo="bento"] .etiqueta{background:var(--sup)!important;color:var(--texto)!important;border:1px solid var(--linha)!important;border-radius:22px!important;padding:20px!important;box-shadow:none!important}
+:root[data-estilo="bento"] .etiqueta::before,:root[data-estilo="bento"] .etiqueta::after{display:none!important}
+:root[data-estilo="bento"] .etiqueta:first-child{grid-column:span 2;grid-row:span 2;background:#141210!important;color:#F3EEE2!important;border:0!important}
+:root[data-estilo="bento"] .etiqueta:first-child h3{font-size:1.6rem;color:#F4C21B}
+:root[data-estilo="bento"] .etiqueta:nth-child(4){grid-column:span 2;background:#F4C21B!important;border:0!important}
+:root[data-estilo="bento"] .etiqueta h3,:root[data-estilo="bento"] .etiqueta p{margin-left:0!important}
+/* como funciona: 5 tiles */
+:root[data-estilo="bento"] .encomenda{border:0;background:transparent;gap:12px;overflow:visible}
+:root[data-estilo="bento"] .etapa{background:var(--sup);border:1px solid var(--linha)!important;border-radius:22px;padding:20px}
+:root[data-estilo="bento"] .etapa:first-child{background:#141210;color:#F3EEE2;border:0!important}
+:root[data-estilo="bento"] .etapa:first-child p{color:#CFC8B8}
+:root[data-estilo="bento"] .etapa .n{-webkit-text-stroke:0!important;color:#F4C21B}
+:root[data-estilo="bento"] .etapa .onde{border-radius:10px}
+/* ramos: tiles redondos, os dois primeiros maiores */
+:root[data-estilo="bento"] .prateleira{gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+:root[data-estilo="bento"] .ramo{border:1px solid var(--linha)!important;border-radius:20px!important;background:var(--sup)!important;box-shadow:none!important}
+:root[data-estilo="bento"] .ramo:hover{box-shadow:0 10px 24px var(--sombra)!important;translate:0 -2px}
+/* talão, razão, slip, resultado */
+:root[data-estilo="bento"] .talao{transform:none!important;border-radius:24px;border:1px solid var(--linha);box-shadow:0 18px 40px var(--sombra)}
+:root[data-estilo="bento"] .talao::before,:root[data-estilo="bento"] .talao::after,:root[data-estilo="bento"] .carimbo{display:none}
+:root[data-estilo="bento"] .razao,:root[data-estilo="bento"] .usa,:root[data-estilo="bento"] .linha-tempo{border:1px solid var(--linha)!important;border-radius:22px;background-image:none!important;overflow:hidden}
+:root[data-estilo="bento"] .slip{border:0!important;border-radius:24px;box-shadow:0 24px 50px rgba(0,0,0,.25)!important}
+:root[data-estilo="bento"] .resultado{border-radius:20px;border-width:0}
+:root[data-estilo="bento"] label.op{border-width:1px;border-radius:10px}
+:root[data-estilo="bento"] label.op:has(input:checked){background:#141210;border-color:#141210;color:#F4C21B}
+:root[data-estilo="bento"] .pedido-grid>aside.saber{border-radius:22px;border:0;background:#F4C21B;color:#141210}
+:root[data-estilo="bento"] .saber-t{color:#141210}
+:root[data-estilo="bento"] .saber .btn.claro{color:#141210;border-color:#141210}
+:root[data-estilo="bento"] .qs-grid>div,:root[data-estilo="bento"] .valores>div{background:var(--sup);border:1px solid var(--linha);border-radius:20px;padding:18px}
+:root[data-estilo="bento"] .foto{border-radius:20px}
+:root[data-estilo="bento"] .hero-foto{border-radius:0}
+@media (max-width:900px){
+ :root[data-estilo="bento"] .etiquetas{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root[data-estilo="bento"] .prateleira{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root[data-estilo="bento"] .encomenda{grid-template-columns:1fr 1fr}
+ :root[data-estilo="bento"] .etapa:first-child{grid-column:span 2}
+}
+@media (max-width:520px){
+ :root[data-estilo="bento"] .etiquetas{grid-template-columns:1fr}
+ :root[data-estilo="bento"] .etiqueta:first-child,:root[data-estilo="bento"] .etiqueta:nth-child(4){grid-column:auto;grid-row:auto}
+ :root[data-estilo="bento"] main>section,:root[data-estilo="bento"] main>.parede{margin:8px;border-radius:22px}
+}
+
+:root[data-estilo="bento"] main>section#conta{background:#F4C21B}
+:root[data-estilo="bento"] main>section#conta .titulo{color:#141210}
+:root[data-estilo="bento"] main>section.preto{background:#141210;color:#F3EEE2}
+:root[data-estilo="bento"] .preto .titulo{color:#F4C21B}
+:root[data-estilo="bento"] .preto .intro{color:#CFC8B8}
+:root[data-estilo="bento"] .preto .etiqueta{border:0!important}
+:root[data-estilo="bento"] .preto .etiqueta:first-child{background:#F4C21B!important;color:#141210!important}
+:root[data-estilo="bento"] .preto .etiqueta:first-child h3{color:#141210}
+:root[data-estilo="bento"] .preto .etiqueta:nth-child(4){background:#0B6E4F!important;color:#FFFFFF!important}
+:root[data-estilo="bento"] .preto .etiqueta:nth-child(4) p{color:#D8EFE5}
+
+/* Revelar em modo suave: só aparece (sem subir) quando o aparelho pede movimento reduzido */
+@media (prefers-reduced-motion:reduce){
+ [data-trans="A"] .rv{opacity:0;transition:opacity .45s ease}
+ [data-trans="A"] .rv.visto{opacity:1}
+ .rodar.troca,.rodar.troca+em{animation:trocaSuave .4s ease}
+ @keyframes trocaSuave{0%{opacity:1}45%{opacity:0}55%{opacity:0}100%{opacity:1}}
+}
+/* escolha de estilo na barra de pré-visualização */
+#pv-anim .est{display:inline-flex;border:2px solid #F4C21B;border-radius:10px;overflow:hidden}
+#pv-anim .est button{border:0;border-radius:0}
+#pv-anim .est button[aria-pressed="true"]{background:#F4C21B;color:#141210}
 </style>
+<script src="lib/precos.js"></script>
+<script src="lib/vender.js"></script>
 <script src="js/supabase.js"></script>
 <script src="js/scof-nuvem.js?v=50feccfa"></script>
 </head>
@@ -295,7 +663,7 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
     <nav aria-label="Secções">
       <a href="#como-funciona">Como funciona</a>
       <a href="#ramos">Ramos</a>
-      <a href="#exemplo">Exemplo</a>
+      <a href="#exemplo">Exemplo</a><a href="#pacotes">Pacotes</a>
       <a href="#quem-somos">Quem somos</a>
       <a class="entrar" href="caderno/">Entrar no Caderno</a>
       <a class="pedir" href="#pedido">Fazer pedido</a>
@@ -304,16 +672,24 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
 </header>
 
 <main>
-<div class="parede" id="inicio">
+<div class="parede" id="inicio"><div class="avisos" id="avisos" aria-live="polite"></div><img class="foto hero-foto" src="fotos/ecra-loja.webp" alt="Ecrã do Caderno SCOF: resumo do dia de uma mercearia, com dados de exemplo" fetchpriority="high" width="1200" height="800">
   <div class="wrap hero">
-    <div>
-      <h1 class="letreiro">Sabe quanto os seus clientes <em>lhe devem?</em></h1>
+    <div data-enter>
+      <h1 class="letreiro" id="h1">Sabe quanto os seus <span class="rodar" id="rodar">clientes</span> <em>lhe devem?</em></h1>
       <p class="sub">O SCOF lê as contas do seu negócio, encontra onde o dinheiro está a fugir e entrega um plano para os próximos 30, 60 e 90 dias.</p>
+
+      <div class="anim-extra" id="ax-contador" hidden><span class="ax-rot">Dinheiro parado a perder valor desde que abriu esta página</span><b id="ax-num">0,00 MZN</b></div>
+      <div class="anim-extra" id="ax-talao" hidden><div class="mini-talao"><p>TALÃO · MERCEARIA EXEMPLO</p><p><span>Por receber</span><span>250 000</span></p><p><span>Há quantos dias</span><span>90</span></p><p><span>Inflação anual</span><span>4,4 %</span></p><p class="tot"><span>Perdeu</span><span>2 694 MZN</span></p></div></div>
       <div class="acoes">
         <a class="btn" href="#pedido">Fazer pedido</a>
         <a class="btn claro" href="#como-funciona">Como funciona</a>
       </div>
     </div>
+  </div>
+</div>
+<div class="faixa" role="presentation"></div>
+
+<section id="conta"><div class="wrap"><div><h2 class="titulo"><span class="sub-t">Faça a conta</span>Quanto custa o dinheiro parado?</h2><p class="intro">Escreva quanto os clientes lhe devem e há quantos dias. A conta mostra quanto esse dinheiro já perdeu de valor.</p><img class="foto " src="fotos/ecra-receber.webp" alt="Ecrã do Caderno SCOF: quem lhe deve e há quantos dias" width="1200" height="800"></div>
     <form class="talao" id="calc" aria-labelledby="calc-t" novalidate>
       <span class="mini">Faça a conta agora</span>
       <h2 id="calc-t">Quanto custa o dinheiro parado?</h2>
@@ -322,22 +698,21 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
       <div class="total" aria-live="polite">
         <div class="lin"><span>Inflação anual</span><span>4,4%</span></div>
         <div class="lin"><span>Valor perdido até hoje</span></div>
-        <div class="grande" id="c-perda">—</div>
-        <div class="lin"><span>Perde por cada dia que passa</span><b id="c-dia">—</b></div>
+        <div class="grande" id="c-perda">0 MZN</div>
+        <div class="lin"><span>Perde por cada dia que passa</span><b id="c-dia">0 MZN</b></div>
       </div>
       <p class="nota">Inflação de Moçambique em 2025: 4,4% (Banco Mundial). Só conta a perda de valor do dinheiro; não inclui o risco de nunca receber.</p>
       <span class="carimbo" aria-hidden="true">SCOF</span>
     </form>
-  </div>
-</div>
-<div class="faixa" role="presentation"></div>
-
+</div></section>
 <section id="como-funciona">
   <div class="wrap">
     <h2 class="titulo"><span class="sub-t">Como funciona</span>Funciona por encomenda</h2>
     <p class="intro">Faz o pedido na montra. A fábrica prepara o diagnóstico com os seus números. Recebe o resultado numa conversa com a direcção.</p>
-    <div class="encomenda">
-      <div class="etapa"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></svg><div class="n">1</div><span class="onde">Montra</span><h3>Pedido</h3><p>12 perguntas rápidas e o seu contacto, enviados pelo WhatsApp.</p></div>
+    <div class="duas"><img class="foto " src="fotos/ecra-pedidos.webp" alt="Ecrã da fábrica SCOF: pedidos recebidos da montra" width="1200" height="800"><img class="foto " src="fotos/ecra-relatorio.webp" alt="Ecrã da fábrica SCOF: relatório para a direcção" width="1200" height="800"></div>
+<div class="usa"><h3>Funciona com o que já usa</h3><p class="usa-sub">Toque numa para ver o que acontece no SCOF.</p><div class="carts" role="tablist" aria-label="Ferramentas"><button type="button" class="cart" role="tab" aria-selected="true" aria-controls="cp-whatsapp" id="ct-whatsapp"><i style="background:#25D366">W</i><b>WhatsApp</b><span>Pedidos e avisos</span></button><button type="button" class="cart" role="tab" aria-selected="false" aria-controls="cp-mpesa" id="ct-mpesa"><i style="background:#E4002B">M</i><b>M-Pesa</b><span>Recebimentos por carteira</span></button><button type="button" class="cart" role="tab" aria-selected="false" aria-controls="cp-emola" id="ct-emola"><i style="background:#F58220">e</i><b>e-Mola</b><span>Recebimentos por carteira</span></button><button type="button" class="cart" role="tab" aria-selected="false" aria-controls="cp-mkesh" id="ct-mkesh"><i style="background:#00843D">K</i><b>M-Kesh</b><span>Recebimentos por carteira</span></button><button type="button" class="cart" role="tab" aria-selected="false" aria-controls="cp-excel" id="ct-excel"><i style="background:#1D6F42">X</i><b>Excel</b><span>Trazer o que já tem</span></button></div><div class="cpainel" role="tabpanel" id="cp-whatsapp" aria-labelledby="ct-whatsapp"><ol><li><b>1</b>O cliente envia o pedido de diagnóstico pelo WhatsApp com o código do talão.</li><li><b>2</b>O SCOF responde e envia o acesso ao Caderno.</li><li><b>3</b>Avisos do Caderno: “3 clientes passam hoje do prazo de pagamento.”</li></ol><div class="tel"><div class="tel-topo" style="border-left:8px solid #25D366">SCOF</div><p>Olá Dona Ana! 3 clientes passam hoje do prazo: Sr. Tomás 900 MT, Loja Zé 1 200 MT, Marta 350 MT.</p><div class="tel-reg"><span>Caderno SCOF</span><b>Registado</b></div></div></div><div class="cpainel" role="tabpanel" id="cp-mpesa" aria-labelledby="ct-mpesa" hidden><ol><li><b>1</b>A cliente paga 350 MT por M-Pesa.</li><li><b>2</b>No Caderno, regista a venda com a forma de pagamento “M-Pesa”.</li><li><b>3</b>O “por receber” da cliente fica a zero e o dinheiro aparece separado do dinheiro em mão.</li></ol><div class="tel"><div class="tel-topo" style="border-left:8px solid #E4002B">Mensagem da carteira</div><p>Recebeu 350,00 MT de MARTA S. Saldo disponível: … (exemplo)</p><div class="tel-reg"><span>Caderno SCOF</span><b>Registado</b></div></div></div><div class="cpainel" role="tabpanel" id="cp-emola" aria-labelledby="ct-emola" hidden><ol><li><b>1</b>O fornecedor recebe 2 100 MT por e-Mola.</li><li><b>2</b>No Caderno, regista a compra paga por “e-Mola”.</li><li><b>3</b>No fim do mês, o resumo mostra quanto entrou e saiu por cada carteira.</li></ol><div class="tel"><div class="tel-topo" style="border-left:8px solid #F58220">Mensagem da carteira</div><p>Transferiu 2 100,00 MT para DISTRIBUIDORA K. (exemplo)</p><div class="tel-reg"><span>Caderno SCOF</span><b>Registado</b></div></div></div><div class="cpainel" role="tabpanel" id="cp-mkesh" aria-labelledby="ct-mkesh" hidden><ol><li><b>1</b>O cliente paga 480 MT por M-Kesh.</li><li><b>2</b>No Caderno, regista a venda com a forma de pagamento “M-Kesh”.</li><li><b>3</b>O diagnóstico compara: quanto vende por carteira, em dinheiro e “por receber”.</li></ol><div class="tel"><div class="tel-topo" style="border-left:8px solid #00843D">Mensagem da carteira</div><p>Recebeu 480,00 MT de JOSÉ M. (exemplo)</p><div class="tel-reg"><span>Caderno SCOF</span><b>Registado</b></div></div></div><div class="cpainel" role="tabpanel" id="cp-excel" aria-labelledby="ct-excel" hidden><ol><li><b>1</b>Já regista as vendas num Excel? Envie o ficheiro.</li><li><b>2</b>A fábrica lê o ficheiro, confere os números e prepara o diagnóstico.</li><li><b>3</b>Recebe de volta o relatório em PDF e o Caderno já preenchido.</li></ol><div class="tel"><div class="tel-topo" style="border-left:8px solid #1D6F42">Ficheiro</div><p>vendas_outubro.xlsx · 412 linhas lidas · 3 linhas com erro para confirmar</p><div class="tel-reg"><span>Caderno SCOF</span><b>Registado</b></div></div></div><p class="marcas">Exemplos ilustrativos. WhatsApp, M-Pesa, e-Mola, M-Kesh e Excel são marcas dos seus donos; o SCOF não é parceiro oficial destas empresas e não lê as carteiras automaticamente: o registo é feito no Caderno.</p></div>
+<div class="encomenda">
+      <div class="etapa"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092a10 10 0 1 0-4.777-4.719"/></svg><div class="n">1</div><span class="onde">Montra</span><h3>Pedido</h3><p>Seis toques e o seu contacto. As restantes perguntas ficam no Caderno.</p></div>
       <div class="etapa"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></svg><div class="n">2</div><span class="onde">Montra</span><h3>Caderno</h3><p>Recebe o acesso ao seu Caderno SCOF para registar o dia a dia no telemóvel.</p></div>
       <div class="etapa"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m8 11l2 2l4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21l-4.3-4.3"/></g></svg><div class="n">3</div><span class="onde fab">Fábrica</span><h3>Análise</h3><p>Os números do passado e as causas do presente, área a área.</p></div>
       <div class="etapa"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M8 18v-1m4 1v-6m4 6v-3"/></g></svg><div class="n">4</div><span class="onde">Montra</span><h3>Entrega</h3><p>Relatório em PDF e reunião com o plano a 30, 60 e 90 dias.</p></div>
@@ -351,12 +726,12 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
     <h2 class="titulo"><span class="sub-t">O que analisamos</span>Seis problemas. Uma causa para cada.</h2>
     <p class="intro">Os desafios mais comuns das MPMEs moçambicanas, segundo o estudo "PMEs em Moçambique: Situação e Desafios" (MIC, AHK, GIZ, 2020). Para cada um, procuramos a causa no seu negócio.</p>
     <div class="etiquetas">
-      <div class="etiqueta"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21l1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9M2 16l6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></g></svg><h3>Atraso nos pagamentos</h3><p>Quem lhe deve, há quanto tempo, e que regras de crédito faltam.</p></div>
-      <div class="etiqueta"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 18v-7m1.119-8.795a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949zM14 18v-7m4 7v-7M3 22h18M6 18v-7"/></svg><h3>Acesso a financiamento</h3><p>Historial, plano de investimento e dossiê para bancos e fundos.</p></div>
-      <div class="etiqueta"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2m4 7h4m-4 5h4m-8-5h.01M8 16h.01"/></g></svg><h3>Gestão fraca</h3><p>Registos, margens, orçamento, stock e funções da equipa.</p></div>
-      <div class="etiqueta"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.3"/><path d="M14 2v5a1 1 0 0 0 1 1h5M7.69 16.479l1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.879.001l-1.846.85a.5.5 0 0 1-.692-.593l1.29-4.88"/><circle cx="6" cy="14" r="3"/></g></svg><h3>Informalidade</h3><p>NUIT, licenças, INSS e o regime fiscal certo para o seu volume.</p></div>
-      <div class="etiqueta"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16H8m6-8H8m8 4H8M4 3a1 1 0 0 1 1-1a1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1a1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2a1 1 0 0 1-1-1z"/></svg><h3>Carga fiscal</h3><p>Impostos em dia, facturas correctas e IVA bem calculado.</p></div>
-      <div class="etiqueta"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6l-2.3 2.3a2.4 2.4 0 0 0 0 3.4ZM2 22l3-3m2.5-5.5L10 11m.5 5.5L13 14m5-11l-4 4h6l-4 4"/></svg><h3>Falta de recursos</h3><p>Energia, transporte e armazenagem: quanto custa cada paragem.</p></div>
+      <div class="etiqueta"><img class="foto " src="fotos/ecra-receber-rest.webp" alt="Ecrã do Caderno SCOF: valores por receber e atrasos" width="1200" height="800"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21l1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9M2 16l6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></g></svg><h3>Atraso nos pagamentos</h3><p>Quem lhe deve, há quanto tempo, e que regras de crédito faltam.</p></div>
+      <div class="etiqueta"><img class="foto " src="fotos/ecra-fabrica.webp" alt="Ecrã da fábrica SCOF: passado, presente e futuro do negócio" width="1200" height="800"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 18v-7m1.119-8.795a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949zM14 18v-7m4 7v-7M3 22h18M6 18v-7"/></svg><h3>Acesso a financiamento</h3><p>Historial, plano de investimento e dossiê para bancos e fundos.</p></div>
+      <div class="etiqueta"><img class="foto " src="fotos/ecra-stock.webp" alt="Ecrã do Caderno SCOF: stock na prateleira e no armazém" width="1200" height="800"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2m4 7h4m-4 5h4m-8-5h.01M8 16h.01"/></g></svg><h3>Gestão fraca</h3><p>Registos, margens, orçamento, stock e funções da equipa.</p></div>
+      <div class="etiqueta"><img class="foto " src="fotos/ecra-diagnostico.webp" alt="Ecrã da fábrica SCOF: perguntas do diagnóstico sobre NUIT e registos" width="1200" height="800"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.3"/><path d="M14 2v5a1 1 0 0 0 1 1h5M7.69 16.479l1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.879.001l-1.846.85a.5.5 0 0 1-.692-.593l1.29-4.88"/><circle cx="6" cy="14" r="3"/></g></svg><h3>Informalidade</h3><p>NUIT, licenças, INSS e o regime fiscal certo para o seu volume.</p></div>
+      <div class="etiqueta"><img class="foto " src="fotos/ecra-facturas.webp" alt="Ecrã da fábrica SCOF: facturas de clientes e fornecedores" width="1200" height="800"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16H8m6-8H8m8 4H8M4 3a1 1 0 0 1 1-1a1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1a1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2a1 1 0 0 1-1-1z"/></svg><h3>Carga fiscal</h3><p>Impostos em dia, facturas correctas e IVA bem calculado.</p></div>
+      <div class="etiqueta"><img class="foto " src="fotos/ecra-gastos-transp.webp" alt="Ecrã do Caderno SCOF: custos por viagem de um chapa" width="1200" height="800"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6l-2.3 2.3a2.4 2.4 0 0 0 0 3.4ZM2 22l3-3m2.5-5.5L10 11m.5 5.5L13 14m5-11l-4 4h6l-4 4"/></svg><h3>Falta de recursos</h3><p>Energia, transporte e armazenagem: quanto custa cada paragem.</p></div>
     </div>
   </div>
 </section>
@@ -364,18 +739,9 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
 
 <section id="ramos">
   <div class="wrap">
-    <h2 class="titulo"><span class="sub-t">Para qualquer ramo</span>Cada prateleira tem as suas regras</h2>
-    <p class="intro">O diagnóstico adapta as perguntas, as sugestões e os indicadores ao ramo do negócio.</p>
-    <div class="prateleira">
-      <div class="ramo"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5m8.774-10.69a1.12 1.12 0 0 0-1.549 0a2.5 2.5 0 0 1-3.451 0a1.12 1.12 0 0 0-1.548 0a2.5 2.5 0 0 1-3.452 0a1.12 1.12 0 0 0-1.549 0a2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></g></svg><h3>Comércio</h3><p>Nunca deixar faltar os 20 produtos mais procurados.</p></div>
-      <div class="ramo"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></svg><h3>Serviços</h3><p>Um nicho, prazos cumpridos e contratos mensais.</p></div>
-      <div class="ramo"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4a4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3M4 9a5 5 0 0 1 8 4a5 5 0 0 1-8-4m1 12h14"/></svg><h3>Agricultura</h3><p>Transformar e embalar parte da produção; vender antes da colheita.</p></div>
-      <div class="ramo"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 16h.01M16 16h.01M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2zm5-3h.01"/></svg><h3>Indústria</h3><p>Custo por unidade controlado e entregas a tempo.</p></div>
-      <div class="ramo"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20m14-7V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/></svg><h3>Restauração</h3><p>Uma especialidade local e menos desperdício.</p></div>
-      <div class="ramo"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m0-4a6 6 0 0 1 6 6v3M4 15v-3a6 6 0 0 1 6-6"/><rect width="20" height="4" x="2" y="15" rx="1"/></g></svg><h3>Construção</h3><p>Orçamentos detalhados e documentos para concursos.</p></div>
-      <div class="ramo"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></g></svg><h3>Transporte</h3><p>Pontualidade, contratos fixos e menos viagens vazias.</p></div>
-      <div class="ramo"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g></svg><h3>Outros</h3><p>Um problema do cliente que resolve melhor do que ninguém.</p></div>
-    </div>
+    <h2 class="titulo"><span class="sub-t">Para qualquer ramo</span>Do balcão ao escritório, do Instagram à obra</h2>
+    <p class="intro">O SCOF adapta o Caderno, as despesas e o diagnóstico ao seu tipo de negócio. Toque num ramo para ver como fica. As imagens são ecrãs reais do SCOF, com dados de exemplo.</p>
+    <div class="prateleira prat-14"><a class="ramo ramo-l" href="caderno-demo.html#tipo-loja"><img class="foto foto-ramo" src="fotos/ecra-loja.webp" alt="Ecrã do Caderno SCOF para mercearia e loja, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Mercearia e loja</h3><p>Stock sem contagem diária e os produtos que mais saem, por marca e tamanho.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-bar"><img class="foto foto-ramo" src="fotos/ecra-bar.webp" alt="Ecrã do Caderno SCOF para bar e barraca, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Bar e barraca</h3><p>Grades e vasilhame controlados, margem por bebida e fiados do fim-de-semana.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-ferragem"><img class="foto foto-ramo" src="fotos/ecra-ferragem.webp" alt="Ecrã do Caderno SCOF para ferragem e materiais, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Ferragem e materiais</h3><p>Cimento à palete e ao saco, ferro por barra e preços que mudam com o fornecedor.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-online"><img class="foto foto-ramo" src="fotos/ecra-online.webp" alt="Ecrã do Caderno SCOF para loja online, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Loja online</h3><p>Encomendas do Instagram e do WhatsApp, entregas e custo de publicidade por venda.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-nhonguista"><img class="foto foto-ramo" src="fotos/ecra-nhonguista.webp" alt="Ecrã do Caderno SCOF para nhonguista, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Nhonguista</h3><p>Cada encomenda com sinal, custo no fornecedor, entrega e lucro.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-freelancer"><img class="foto foto-ramo" src="fotos/ecra-freelancer.webp" alt="Ecrã do Caderno SCOF para freelancer, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Freelancer</h3><p>Trabalhos, adiantamentos e o que falta receber de cada cliente.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-it"><img class="foto foto-ramo" src="fotos/ecra-it.webp" alt="Ecrã do Caderno SCOF para empresa de it, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Empresa de IT</h3><p>Contratos mensais, horas de suporte e licenças revendidas.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-design"><img class="foto foto-ramo" src="fotos/ecra-design.webp" alt="Ecrã do Caderno SCOF para design e criativos, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Design e criativos</h3><p>Projectos por fases, pacotes mensais e custos de gráfica.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-eventos"><img class="foto foto-ramo" src="fotos/ecra-eventos.webp" alt="Ecrã do Caderno SCOF para eventos, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Eventos</h3><p>Orçamento por evento, subcontratados e o sinal antes da data.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-salao"><img class="foto foto-ramo" src="fotos/ecra-salao.webp" alt="Ecrã do Caderno SCOF para salão e beleza, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Salão e beleza</h3><p>Serviços por cliente, produtos usados e marcações.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-restauracao"><img class="foto foto-ramo" src="fotos/ecra-restauracao.webp" alt="Ecrã do Caderno SCOF para restauração e take-away, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Restauração e take-away</h3><p>Custo de cada prato e desperdício do dia.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-transporte"><img class="foto foto-ramo" src="fotos/ecra-transporte.webp" alt="Ecrã do Caderno SCOF para transporte, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Transporte</h3><p>Receita por viagem, combustível e o diário do cobrador.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-agricultura"><img class="foto foto-ramo" src="fotos/ecra-agricultura.webp" alt="Ecrã do Caderno SCOF para agricultura, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Agricultura</h3><p>Custo da campanha, vendas antes da colheita e perdas.</p><span class="ver">Ver o Caderno deste ramo →</span></a><a class="ramo ramo-l" href="caderno-demo.html#tipo-industria"><img class="foto foto-ramo" src="fotos/ecra-industria.webp" alt="Ecrã do Caderno SCOF para indústria e oficinas, com dados de exemplo" loading="lazy" width="1200" height="800"><h3>Indústria e oficinas</h3><p>Matéria-prima, custo por unidade produzida e entregas a tempo.</p><span class="ver">Ver o Caderno deste ramo →</span></a></div>
   </div>
 </section>
 
@@ -392,7 +758,7 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
           <div class="lin"><span>Vencido há +90 dias</span><b class="mal"><span class="circulo">796 101<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 22 C 6 6, 90 2, 95 18 S 40 40, 6 26" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg></span></b></div>
           <div class="lin"><span>A pagar a fornecedores</span><b>631 650</b></div>
           <div class="lin"><span>Recebe aos / paga aos</span><b class="mal">69 / 48 dias</b></div>
-          <p class="anot">Paga aos fornecedores 21 dias antes de receber dos clientes, e 46% do que lhe devem está atrasado há mais de 3 meses. Está a financiar os clientes!</p>
+          <p class="anot">Paga aos fornecedores 21 dias antes de receber dos clientes, e 46% do que lhe devem está atrasado há mais de 3 meses. Está a financiar os clientes.</p>
         </div>
         <div>
           <div class="cab">Presente · pontuação por área (0 a 100)</div>
@@ -404,47 +770,63 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
   </div>
 </section>
 
-<section class="verde-bg" id="pedido">
+<section id="pacotes">
   <div class="wrap">
-    <h2 class="titulo"><span class="sub-t">Fazer pedido</span>Pré-diagnóstico em 3 minutos</h2>
-    <p class="intro">Responda com sinceridade e deixe um contacto. Depois de confirmarmos o pedido, recebe no email ou no WhatsApp o acesso ao seu Caderno SCOF. Nada é enviado antes de carregar no botão.</p>
+    <h2 class="titulo"><span class="sub-t">Pacotes</span>Escolha o que precisa</h2>
+    <p class="intro">Pode começar por um e mudar depois. Se não souber, escolha "Ainda não sei" no pedido e decidimos juntos.</p>
+    <div class="pacotes"><article class="pac-c pac-diagnostico rv"><div class="pac-cab"><span class="pac-etq">Pacote</span><h3>Diagnóstico</h3><p>Para saber onde está o problema e como o resolver.</p></div><div class="pac-per" role="group" aria-label="Quantas vezes"><button type="button" data-per="unico" aria-pressed="true">Uma vez</button><button type="button" data-per="trimestral" aria-pressed="false">Todos os trimestres</button></div><p class="pac-per-n">Uma vez: o retrato de hoje.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Perguntas rápidas e envio de documentos no seu Caderno</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nota de 0 a 20, com o que pesa em cada parte</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Relatório com as causas e um plano de 30, 60 e 90 dias</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Uma conversa para explicar o relatório</span></li></ul><p class="pac-preco" data-preco="diagnostico">Preço: a anunciar</p><div class="pac-acoes"><button type="button" class="btn" data-escolhe="diagnostico">Escolher este pacote</button><a class="btn claro" data-ver-pac="diagnostico" href="caderno-opcoes.html#pacote-diagnostico">Ver o Caderno deste pacote</a></div></article><article class="pac-c pac-armazem rv"><div class="pac-cab"><span class="pac-etq">Pacote</span><h3>Armazém</h3><p>Para não perder stock nem dinheiro parado.</p></div><ul><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Stock com armazém e prateleira, sem contar tudo à mão</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Entradas pela foto ou PDF da factura do fornecedor</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aviso do que encomendar e do que está parado</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Resumo do mês</span></li></ul><p class="pac-preco" data-preco="armazem">Preço: a anunciar</p><div class="pac-acoes"><button type="button" class="btn" data-escolhe="armazem">Escolher este pacote</button><a class="btn claro" data-ver-pac="armazem" href="caderno-opcoes.html#pacote-armazem">Ver o Caderno deste pacote</a></div></article><article class="pac-c pac-completo rv"><div class="pac-cab"><span class="pac-etq">Pacote</span><h3>Completo</h3><p>Para controlar o dia a dia do negócio.</p></div><ul><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tudo o que tem o Armazém</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vendas, despesas e por receber, no telemóvel e no PC</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Diagnóstico ao começar e reanálise todos os meses</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Avisos de prazos: quem lhe deve, impostos, encomendas</span></li></ul><p class="pac-preco" data-preco="completo">Preço: a anunciar</p><div class="pac-acoes"><button type="button" class="btn" data-escolhe="completo">Escolher este pacote</button><a class="btn claro" data-ver-pac="completo" href="caderno-opcoes.html#pacote-completo">Ver o Caderno deste pacote</a></div></article></div>
+  </div>
+</section>
+
+<section class="verde-bg" id="pedido">
+  <div class="wrap"><div class="pedido-grid"><div>
+    <h2 class="titulo"><span class="sub-t">Fazer pedido</span>Pedido em 1 minuto</h2>
+    <p class="intro">Seis toques e um contacto. As perguntas do diagnóstico passam para o seu Caderno. Depois de confirmarmos o pedido, recebe no email ou no WhatsApp o acesso ao seu Caderno SCOF. Nada é enviado antes de carregar no botão.</p>
     <form class="slip" id="form" novalidate>
       <div class="slip-top"><b>Talão de pedido</b><span id="data-hoje"></span></div>
+      <nav class="progresso" aria-label="Progresso do pedido">
+        <ol>
+          <li data-p="1" aria-current="step"><b>1</b>O negócio</li>
+          <li data-p="2"><b>2</b>Dinheiro</li>
+          <li data-p="3"><b>3</b>Pacote e contacto</li>
+        </ol>
+      </nav>
+      <div class="resumo-erros" id="resumo-erros" tabindex="-1" role="alert" hidden></div>
+      <fieldset class="passo" data-passo="1">
+      <legend>Passo 1 de 3 · O negócio</legend>
+      <p class="ajuda">Toque nas respostas. As outras perguntas ficam no seu Caderno, para responder quando quiser.</p>
+<fieldset class="q qp" id="g-tipo"><legend><span class="num">01</span><span class="area">Obrigatória</span><span class="txt">Que tipo de negócio tem?</span></legend><div class="ops"><label class="op op2"><input type="radio" name="tipo" value="loja" id="q_tipo_loja"><span>Mercearia ou loja<small>Produtos do dia a dia</small></span></label><label class="op op2"><input type="radio" name="tipo" value="bar" id="q_tipo_bar"><span>Bar ou barraca<small>Bebidas e petiscos</small></span></label><label class="op op2"><input type="radio" name="tipo" value="ferragem" id="q_tipo_ferragem"><span>Ferragem ou materiais<small>Cimento, ferro, blocos</small></span></label><label class="op op2"><input type="radio" name="tipo" value="online" id="q_tipo_online"><span>Loja online<small>Instagram, WhatsApp, Facebook</small></span></label><label class="op op2"><input type="radio" name="tipo" value="restauracao" id="q_tipo_restauracao"><span>Restauração<small>Pratos, take-away, bebidas</small></span></label><label class="op op2"><input type="radio" name="tipo" value="agricultura" id="q_tipo_agricultura"><span>Agricultura<small>Machamba, hortícolas, grão</small></span></label><label class="op op2"><input type="radio" name="tipo" value="industria" id="q_tipo_industria"><span>Indústria e oficinas<small>Padaria, serralharia, costura</small></span></label><label class="op op2"><input type="radio" name="tipo" value="nhonguista" id="q_tipo_nhonguista"><span>Nhonguista<small>Compra por encomenda e revende</small></span></label><label class="op op2"><input type="radio" name="tipo" value="freelancer" id="q_tipo_freelancer"><span>Freelancer<small>Serviços em nome próprio</small></span></label><label class="op op2"><input type="radio" name="tipo" value="it" id="q_tipo_it"><span>Empresa de IT<small>Sites, suporte, licenças</small></span></label><label class="op op2"><input type="radio" name="tipo" value="design" id="q_tipo_design"><span>Design<small>Logotipos, posts, impressos</small></span></label><label class="op op2"><input type="radio" name="tipo" value="eventos" id="q_tipo_eventos"><span>Eventos<small>Casamentos, festas, empresas</small></span></label><label class="op op2"><input type="radio" name="tipo" value="salao" id="q_tipo_salao"><span>Salão e beleza<small>Tranças, cortes, unhas</small></span></label><label class="op op2"><input type="radio" name="tipo" value="transporte" id="q_tipo_transporte"><span>Transporte<small>Chapa, frete, aluguer</small></span></label></div></fieldset><fieldset class="q qp" id="g-onde"><legend><span class="num">02</span><span class="area">Obrigatória</span><span class="txt">Onde funciona?</span></legend><div class="ops"><label class="op op2"><input type="radio" name="onde" value="fixo" id="q_onde_fixo"><span>Num sítio fixo<small>loja, banca, escritório, oficina</small></span></label><label class="op op2"><input type="radio" name="onde" value="online" id="q_onde_online"><span>Só online<small>WhatsApp, Instagram, site</small></span></label><label class="op op2"><input type="radio" name="onde" value="hibrido" id="q_onde_hibrido"><span>Os dois<small>sítio fixo e online</small></span></label><label class="op op2"><input type="radio" name="onde" value="movel" id="q_onde_movel"><span>Vou ao cliente<small>ao domicílio, ambulante</small></span></label></div></fieldset><fieldset class="q qp" id="g-pessoas"><legend><span class="num">03</span><span class="area"></span><span class="txt">Quantas pessoas trabalham, consigo?</span></legend><div class="ops"><label class="op"><input type="radio" name="pessoas" value="1" id="q_pessoas_1"><span>Só eu</span></label><label class="op"><input type="radio" name="pessoas" value="2-5" id="q_pessoas_2-5"><span>2 a 5</span></label><label class="op"><input type="radio" name="pessoas" value="6-10" id="q_pessoas_6-10"><span>6 a 10</span></label><label class="op"><input type="radio" name="pessoas" value="11+" id="q_pessoas_11+"><span>Mais de 10</span></label></div></fieldset>
+      <div class="campos"><label for="empresa">Nome do negócio<input type="text" id="empresa" maxlength="80" autocomplete="organization" placeholder="Ex.: Mercearia Boa Esperança"></label></div>
+      <div class="navega"><button class="btn verde" type="button" data-ir="2">Seguinte: dinheiro</button></div>
+      </fieldset>
+      <fieldset class="passo" data-passo="2" hidden>
+      <legend>Passo 2 de 3 · Dinheiro</legend>
+      <p class="ajuda">Valores aproximados chegam. Ninguém vê os seus números além da equipa SCOF.</p>
+<fieldset class="q qp" id="g-vendas"><legend><span class="num">04</span><span class="area">Obrigatória</span><span class="txt">Quanto vende num mês normal?</span></legend><div class="ops"><label class="op"><input type="radio" name="vendas" value="a" id="q_vendas_a"><span>Até 50 mil MZN</span></label><label class="op"><input type="radio" name="vendas" value="b" id="q_vendas_b"><span>50 a 250 mil</span></label><label class="op"><input type="radio" name="vendas" value="c" id="q_vendas_c"><span>250 mil a 1 milhão</span></label><label class="op"><input type="radio" name="vendas" value="d" id="q_vendas_d"><span>Mais de 1 milhão</span></label></div></fieldset><fieldset class="q qp" id="g-recebe"><legend><span class="num">05</span><span class="area">Pode escolher várias</span><span class="txt">Como recebe dos clientes?</span></legend><div class="ops"><label class="op"><input type="checkbox" name="recebe" value="dinheiro" id="q_recebe_dinheiro"><span>Dinheiro</span></label><label class="op"><input type="checkbox" name="recebe" value="mpesa" id="q_recebe_mpesa"><span>M-Pesa</span></label><label class="op"><input type="checkbox" name="recebe" value="emola" id="q_recebe_emola"><span>e-Mola</span></label><label class="op"><input type="checkbox" name="recebe" value="mkesh" id="q_recebe_mkesh"><span>M-Kesh</span></label><label class="op"><input type="checkbox" name="recebe" value="pos" id="q_recebe_pos"><span>POS ou transferência</span></label><label class="op"><input type="checkbox" name="recebe" value="fiado" id="q_recebe_fiado"><span>Também vendo para pagar depois</span></label></div></fieldset><fieldset class="q qp" id="g-dor"><legend><span class="num">06</span><span class="area"></span><span class="txt">O que mais o preocupa hoje?</span></legend><div class="ops"><label class="op"><input type="radio" name="dor" value="lucro" id="q_dor_lucro"><span>Não sei se ganho</span></label><label class="op"><input type="radio" name="dor" value="receber" id="q_dor_receber"><span>Dinheiro que me devem</span></label><label class="op"><input type="radio" name="dor" value="stock" id="q_dor_stock"><span>Stock que falta ou se perde</span></label><label class="op"><input type="radio" name="dor" value="papeis" id="q_dor_papeis"><span>Impostos e papéis</span></label><label class="op"><input type="radio" name="dor" value="credito" id="q_dor_credito"><span>Conseguir crédito</span></label></div></fieldset>
+      <div class="navega"><button class="btn claro" type="button" data-ir="1">Anterior</button><button class="btn verde" type="button" data-ir="3">Seguinte: contacto</button></div>
+      </fieldset>
+      <fieldset class="passo" data-passo="3" hidden>
+      <legend>Passo 3 de 3 · Pacote e contacto</legend>
+      
+<fieldset class="q qp" id="g-pacote"><legend><span class="num">07</span><span class="area">Pode decidir depois</span><span class="txt">Que pacote quer?</span></legend><div class="ops"><label class="op op2"><input type="radio" name="pacote" value="diagnostico-unico" id="q_pacote_diagnostico-unico"><span>Diagnóstico, uma vez<small>O retrato de hoje e um plano</small></span></label><label class="op op2"><input type="radio" name="pacote" value="diagnostico-trimestral" id="q_pacote_diagnostico-trimestral"><span>Diagnóstico todos os trimestres<small>A nota comparada a cada 3 meses</small></span></label><label class="op op2"><input type="radio" name="pacote" value="armazem" id="q_pacote_armazem"><span>Armazém<small>Stock e facturas dos fornecedores</small></span></label><label class="op op2"><input type="radio" name="pacote" value="completo" id="q_pacote_completo"><span>Completo<small>Tudo, no dia a dia</small></span></label><label class="op op2"><input type="radio" name="pacote" value="nao-sei" id="q_pacote_nao-sei"><span>Ainda não sei<small>Decidimos juntos na primeira conversa</small></span></label></div><p class="ajuda" style="margin:6px 0 0"><a href="#pacotes">Comparar os pacotes</a></p></fieldset>
+      <p class="ajuda" id="ajuda-contacto">Deixe um email ou um WhatsApp para receber o acesso.</p>
       <div class="campos">
-        <label for="ramo">Ramo de actividade
-          <select id="ramo">
-            <option value="com">Mercearia, loja ou banca de mercado</option>
-            <option value="com">Grossista ou distribuidor</option>
-            <option value="ser">Salão, barbearia ou estética</option>
-            <option value="ser">Oficina (auto, motas, electrónica)</option>
-            <option value="ser">Alfaiataria, costura ou calçado</option>
-            <option value="res">Restaurante, barraca de comida ou take-away</option>
-            <option value="res">Alojamento, hotelaria ou turismo</option>
-            <option value="agr">Machamba, criação de animais ou pesca</option>
-            <option value="agr">Moagem e agro-processamento</option>
-            <option value="con">Construção, serralharia ou carpintaria</option>
-            <option value="tra">Transporte (chapa, txopela, mota-táxi, carga)</option>
-            <option value="ser">Explicações, escolinha ou formação</option>
-            <option value="ser">Clínica, consultório ou farmácia</option>
-            <option value="ser">Papelaria, cópias e serviços digitais</option>
-            <option value="ind">Indústria ou fábrica</option>
-            <option value="out">Outro</option>
-          </select></label>
-        <label for="empresa">Nome do negócio<input type="text" id="empresa" maxlength="80" autocomplete="organization" placeholder="Ex.: Mercearia Boa Esperança"></label>
-        <label for="trab">Nº de trabalhadores<input type="number" id="trab" min="0" max="5000" step="1" inputmode="numeric" placeholder="Ex.: 6"></label>
-        <label for="vol">Vendas por ano (MT)<input type="number" id="vol" min="0" step="1000" inputmode="numeric" placeholder="Ex.: 2500000"></label>
         <label for="email">Email (para receber o acesso)<input type="email" id="email" maxlength="80" autocomplete="email" placeholder="nome@exemplo.com"></label>
         <label for="wa">WhatsApp (para receber o acesso)<input type="tel" id="wa" maxlength="16" inputmode="tel" autocomplete="tel" placeholder="84 000 0000"></label>
-        <label for="senha" class="so-nuvem" hidden>Palavra-passe da sua conta<input type="password" id="senha" maxlength="72" autocomplete="new-password" placeholder="Mín. 8, com letras e números"></label>
-        <label for="senha2" class="so-nuvem" hidden>Repita a palavra-passe<input type="password" id="senha2" maxlength="72" autocomplete="new-password"></label>
+        <label for="senha" class="so-nuvem" hidden>Palavra-passe da sua conta<span class="com-olho"><input type="password" id="senha" maxlength="72" autocomplete="new-password" placeholder="Mín. 8, com letras e números"><button type="button" class="olho" data-olho="senha" aria-controls="senha" aria-pressed="false">Mostrar</button></span></label>
+        <label for="senha2" class="so-nuvem" hidden>Repita a palavra-passe<span class="com-olho"><input type="password" id="senha2" maxlength="72" autocomplete="new-password"><button type="button" class="olho" data-olho="senha2" aria-controls="senha2" aria-pressed="false">Mostrar</button></span></label>
       </div>
-      <div id="perguntas" style="display:grid;gap:14px"></div>
-      <label class="consent" for="aceito"><input type="checkbox" id="aceito"> Autorizo o SCOF a usar estas respostas só para preparar a proposta de diagnóstico. Não partilhamos os dados com terceiros.</label>
-      <div><button class="btn verde" type="submit">Ver resultado e preparar pedido</button></div>
-      <p class="erro" id="erro" hidden></p>
+      <label class="consent" for="aceito"><input type="checkbox" id="aceito"> <span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos e condições</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.<span class="obrig" aria-hidden="true"> *</span></span></label>
+      <label class="consent" for="aceito-ia"><input type="checkbox" id="aceito-ia"> <span>Autorizo que os meus documentos e registos sejam lidos por inteligência artificial, sempre revistos pela equipa SCOF e confirmados por mim. Pode mudar depois. Sem isto, o diagnóstico é feito só pela equipa e demora mais.</span></label>
+      <div class="rev-ped" id="rev-ped" aria-live="polite"></div>
+      <div class="navega"><button class="btn claro" type="button" data-ir="2">Anterior</button><button class="btn verde" type="submit">Confirmar pedido</button></div>
+      <p class="rascunho">As respostas ficam guardadas neste aparelho até enviar (a palavra-passe nunca é guardada).</p>
+      </fieldset>
+      <p class="erro" id="erro" role="alert" hidden></p>
       <div class="resultado" id="resultado" hidden>
         <h3 id="res-titulo"></h3>
         <p id="res-texto" class="nota"></p>
+        <div id="res-conf" class="rev-ped"></div>
         <div id="conta-estado" class="conta-estado" role="status" hidden></div>
         <div id="wa-bloco"></div>
         <p class="nota">Código do pedido (vai na mensagem):</p>
@@ -452,6 +834,7 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
         <div><button class="btn claro" type="button" id="copiar">Copiar mensagem</button></div>
       </div>
     </form>
+  </div><aside class="saber" aria-live="polite" aria-label="O que o SCOF fica a saber"><b class="saber-t">O que o SCOF fica a saber</b><ul id="saber"></ul><p class="saber-n">Cada resposta muda a forma como o seu Caderno abre.</p><a class="btn claro" id="ver-caderno" href="caderno-opcoes.html#tipo-loja">Ver o meu Caderno assim</a></aside></div>
   </div>
 </section>
 <div class="faixa" role="presentation"></div>
@@ -460,17 +843,36 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
   <div class="wrap">
     <h2 class="titulo"><span class="sub-t">Quem somos</span></h2>
     <p class="manifesto">Sistema de <span>Controlo Operacional e Financeiro</span></p>
-    <div class="mv">
+    <div class="qs-grid">
       <div><h3>Missão</h3><p>Ajudar micro, pequenas e médias empresas moçambicanas a conhecer os seus números, perceber o que trava o crescimento e agir com um plano claro.</p></div>
       <div><h3>Visão</h3><p>Ser a referência em Moçambique em diagnóstico e acompanhamento de gestão acessível para pequenos negócios, por empresas mais formais, financiáveis e competitivas.</p></div>
     </div>
-    <div class="valores">
+    <div class="qs-bloco"><h3>Valores</h3><div class="valores">
       <div><b>Rigor</b><p>Conclusões só com números verificados.</p></div>
       <div><b>Clareza</b><p>Linguagem que o dono do negócio usa.</p></div>
       <div><b>Sigilo</b><p>Os dados do cliente são do cliente.</p></div>
       <div><b>Ética</b><p>Não prometemos o que a lei reserva a outros.</p></div>
       <div><b>Proximidade</b><p>Acompanhamos depois do relatório.</p></div>
       <div><b>Aprender</b><p>Leis, normas e métodos em dia.</p></div>
+    </div></div>
+    <div class="qs-grid">
+      <div><h3>Objectivos</h3>
+        <ol class="obj">
+          <li><b>1</b><span>Que cada cliente saiba, todos os dias, quanto vende, quanto gasta e quanto tem por receber.</span></li>
+          <li><b>2</b><span>Controlar o stock sem contagem manual diária.</span></li>
+          <li><b>3</b><span>Preparar o negócio para pedir crédito com 6 a 12 meses de registos.</span></li>
+          <li><b>4</b><span>Acompanhar a passagem do informal para o formal: NUIT, licenças e obrigações em dia.</span></li>
+        </ol></div>
+      <div><h3>Como trabalhamos</h3>
+        <p>Conhecer o passado para entender o presente e melhorar o futuro.</p>
+        <div class="linha-tempo">
+          <div><b>Passado</b>Facturas, cadernos e mensagens das carteiras.</div>
+          <div><b>Presente</b>Nota de 0 a 20 e as causas, área a área.</div>
+          <div><b>Futuro</b>Plano para 30, 60 e 90 dias.</div>
+        </div></div>
+    </div>
+    <div class="qs-bloco"><h3>Onde estamos e contactos</h3>
+      <div class="contactos"><span>Maputo, Moçambique</span><span>scof.deal@gmail.com</span><span>Instagram @scof.dealer</span><a href="#pedido">Fazer pedido</a></div>
     </div>
   </div>
 </section>
@@ -481,6 +883,8 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
     <b>SCOF</b>
     <p>Sistema de Controlo Operacional e Financeiro · Maputo, Moçambique</p>
     <p>Análise de gestão para apoio à decisão. Não constitui parecer de auditoria nem substitui a contabilidade certificada.</p>
+    <p>SCOF, actividade de Atanásio Rai Júnior · NUIT 183222287 · Cidade de Maputo · M-Pesa 84 700 6174 · e-Mola 86 056 4861</p>
+    <p><a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos e condições</a> · scof.deal@gmail.com</p>
     <p>Números de exemplo fictícios. Ícones: Lucide (licença ISC), via Iconify. Inflação: Banco Mundial (FP.CPI.TOTL.ZG).</p>
   </div>
 </footer>
@@ -488,11 +892,8 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
 <script>
 (function(){
   // Número de WhatsApp Business do SCOF, só dígitos com o indicativo 258 (ex.: "25884XXXXXXX").
-  var WHATSAPP = "";
-  var NOMES_EX=["Mercearia Boa Esperança","Armazém Nkomati Comercial","Salão Mamana Beleza","Oficina Auto Mabote","Alfaiataria Capulana Chic","Restaurante Sabor a Matapa","Condomínio Xiluva","Machamba Ntsako","Moagem Kanimambo","Serralharia Força Unida","Transportes Tsakane","Centro de Explicações Saber Mais","Farmácia Vida Nova","Reprografia Luz Digital","Fábrica de Blocos Unidade","O nome do seu negócio"];
-  (function(){var s=document.getElementById("ramo"),e=document.getElementById("empresa");if(!s||!e)return;
-    function m(){var n=NOMES_EX[s.selectedIndex]||NOMES_EX[0];e.placeholder=/^O nome/.test(n)?n:"Ex.: "+n}
-    s.addEventListener("change",m);m()})();
+  var WHATSAPP = (window.SCOF_CONTACTO||{}).whatsapp||"";
+  var NOMES_EX={loja:"Mercearia Boa Esperança",bar:"Barraca do Zé",ferragem:"Ferragem Força Unida",online:"Loja Capulana Online",restauracao:"Restaurante Sabor a Matapa",agricultura:"Machamba Ntsako",industria:"Padaria Esperança",nhonguista:"Encomendas da Mana Rosa",freelancer:"Celso Designer",it:"Kanimambo Tech",design:"Estúdio Xiluva",eventos:"Eventos Tsakane",salao:"Salão Mamana Beleza",transporte:"Transportes Tsakane"};
   var INFLACAO = 0.0437; // Moçambique 2025, Banco Mundial
 
 
@@ -511,21 +912,8 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
   var hoje=new Date();
   document.getElementById("data-hoje").textContent="Maputo, "+hoje.toLocaleDateString("pt-PT");
 
-  var PERGUNTAS=[
-    {id:"f1",area:"Formalização",t:"A empresa (ou o dono) tem NUIT e a actividade está registada ou licenciada?"},
-    {id:"r1",area:"Registos",t:"O dinheiro do negócio está separado do dinheiro pessoal ou familiar?"},
-    {id:"r2",area:"Registos",t:"Regista todos os dias as vendas e as despesas (caderno, Excel ou aplicação)?"},
-    {id:"t1",area:"Tesouraria",t:"Sabe quanto os clientes lhe devem e há quanto tempo?"},
-    {id:"t2",area:"Tesouraria",t:"Tem regras para as vendas por receber (a quem pode vender para pagar depois, até quanto e por quanto tempo)?"},
-    {id:"c1",area:"Financiamento",t:"Consegue mostrar a um banco 6 a 12 meses de vendas e despesas registadas?"},
-    {id:"i1",area:"Impostos",t:"Os impostos e declarações estão em dia?"},
-    {id:"o2",area:"Stock",t:"Raramente fica sem os produtos mais procurados?"},
-    {id:"e1",area:"Recursos",t:"Tem alternativa quando falta energia, água ou transporte?"},
-    {id:"p1",area:"Pessoas",t:"Cada pessoa sabe exactamente as suas tarefas?"},
-    {id:"m3",area:"Mercado",t:"Tem algo que o distingue claramente da concorrência?"},
-    {id:"d1",area:"Digital",t:"Aceita pagamentos por carteira móvel, transferência ou POS?"}
-  ];
-  var OPCOES=[["S","Sim"],["P","Em parte"],["N","Não"],["X","Não se aplica"]];
+  var GRUPOS={tipo:"radio",onde:"radio",pessoas:"radio",vendas:"radio",recebe:"checkbox",dor:"radio"};
+  var OBRIG={tipo:1,onde:1,vendas:2};
   var EXEMPLO=[["Formalização",33],["Registos",30],["Tesouraria",12],["Impostos",70],["Mercado",24],["Digital",67]];
 
   function cor(v){return v<40?"var(--perda)":v<70?"var(--acento)":"var(--ok)"}
@@ -539,45 +927,168 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
     d.appendChild(n);d.appendChild(tr);d.appendChild(b);barras.appendChild(d);
   });
 
-  var caixa=document.getElementById("perguntas");
-  PERGUNTAS.forEach(function(q,i){
-    var w=document.createElement("fieldset");w.className="q";
-    var lg=document.createElement("legend");
-    var num=document.createElement("span");num.className="num";num.textContent=String(i+1).padStart(2,"0");
-    var a=document.createElement("span");a.className="area";a.textContent=q.area;
-    var t=document.createElement("span");t.className="txt";t.textContent=q.t;
-    lg.appendChild(num);lg.appendChild(a);lg.appendChild(t);w.appendChild(lg);
-    var ops=document.createElement("div");ops.className="ops";
-    OPCOES.forEach(function(o){
-      var l=document.createElement("label");l.className="op";
-      var inp=document.createElement("input");inp.type="radio";inp.name=q.id;inp.value=o[0];inp.id=q.id+"_"+o[0];
-      l.appendChild(inp);l.appendChild(document.createTextNode(o[1]));ops.appendChild(l);
-    });
-    w.appendChild(ops);caixa.appendChild(w);
-  });
-
   var N=window.SCOF_NUVEM||null,aEnviar=false;
-  var AGENDA_RAMO=[0,0,1,1,1,1,1,0,0,1,0,1,1,0,0,0];
+  var AGENDA_TIPO={restauracao:1,industria:1,freelancer:1,it:1,design:1,eventos:1,salao:1,transporte:1};
   if(N){
     document.querySelectorAll(".so-nuvem").forEach(function(x){x.hidden=false});
     document.querySelector('label[for="email"]').firstChild.textContent="Email (será o login da sua conta)";
     document.querySelector('label[for="wa"]').firstChild.textContent="WhatsApp (opcional)";
     var bEnv=document.querySelector('#form button[type=submit]');if(bEnv)bEnv.textContent="Criar conta e enviar pedido";
+    document.getElementById("ajuda-contacto").textContent="O email será o login da sua conta. O WhatsApp é opcional.";
   }
+  /* ---------- Pré-diagnóstico em 3 passos (UI UX Pro Max: progresso, erros junto do campo, resumo de erros,
+     validação ao sair do campo, mostrar palavra-passe, rascunho guardado) ---------- */
+  var form=document.getElementById("form");
+  var RE_EMAIL=/^[^@\s|;]+@[^@\s|;]+\.[a-z]{2,}$/i;
+  var passos=[].slice.call(document.querySelectorAll("#form .passo")),passoActual=1;
+  var resumo=document.getElementById("resumo-erros");
+  function v(id){var e=document.getElementById(id);return e?e.value:""}
+  function marcarObrig(id){
+    var l=document.querySelector('label[for="'+id+'"]');if(!l||l.querySelector(".obrig"))return;
+    var s=document.createElement("span");s.className="obrig";s.setAttribute("aria-hidden","true");s.textContent="*";
+    var rot=document.createElement("span");l.insertBefore(rot,l.firstChild);rot.appendChild(rot.nextSibling);rot.appendChild(s);
+    var c=document.getElementById(id);if(c)c.setAttribute("aria-required","true");
+  }
+  function limparErro(id){
+    var l=document.querySelector('label[for="'+id+'"]'),c=document.getElementById(id),e=document.getElementById("err-"+id);
+    if(e)e.remove();if(l)l.classList.remove("invalido");if(c){c.removeAttribute("aria-invalid");c.removeAttribute("aria-describedby")}
+  }
+  function erroCampo(id,msg){
+    limparErro(id);
+    var l=document.querySelector('label[for="'+id+'"]'),c=document.getElementById(id);if(!l||!c)return;
+    var e=document.createElement("span");e.className="erro-campo";e.id="err-"+id;e.textContent=msg;
+    l.appendChild(e);l.classList.add("invalido");c.setAttribute("aria-invalid","true");c.setAttribute("aria-describedby",e.id);
+  }
+  function valor(g){var m=form.querySelector('input[name="'+g+'"]:checked');return m?m.value:""}
+  function valores(g){return [].slice.call(form.querySelectorAll('input[name="'+g+'"]:checked')).map(function(x){return x.value})}
+  function texto(g,v){var i=document.getElementById("q_"+g+"_"+v);return i?i.nextElementSibling.firstChild.textContent:""}
+  function actualizarContador(){}
+  function validar(n){
+    var er=[];
+    if(n===1||n===2){
+      Object.keys(OBRIG).forEach(function(g){if(OBRIG[g]===n&&!valor(g)){var fs=document.getElementById("g-"+g);
+        er.push({id:form.querySelector('input[name="'+g+'"]').id,g:g,p:n,m:"Escolha uma resposta em: "+fs.querySelector(".txt").textContent}) }});
+      if(n===1&&N&&limpa(v("empresa"),80).length<2)er.push({id:"empresa",p:1,m:"Escreva o nome do negócio (pelo menos 2 letras)."});
+    }
+    if(n===3){
+      var email=limpa(v("email"),80).replace(/\s/g,""),wa=v("wa").replace(/[^\d+]/g,""),emailOk=RE_EMAIL.test(email),waOk=wa.replace(/\D/g,"").length>=9;
+      if(N){
+        if(!emailOk)er.push({id:"email",p:3,m:email?"Este email não parece completo. Confira o @ e o final (ex.: nome@gmail.com).":"Escreva o seu email. Ele será o login da sua conta."});
+        var s=v("senha");
+        if(s.length<8||!/[A-Za-z]/.test(s)||!/\d/.test(s))er.push({id:"senha",p:3,m:"A palavra-passe precisa de pelo menos 8 caracteres, com letras e números."});
+        else if(s!==v("senha2"))er.push({id:"senha2",p:3,m:"As duas palavras-passe não são iguais. Escreva de novo."});
+      }else if(!emailOk&&!waOk){
+        er.push({id:"email",p:3,m:"Deixe um email válido ou um número de WhatsApp para receber o acesso."});
+      }
+      if(wa&&!waOk)er.push({id:"wa",p:3,m:"O número de WhatsApp precisa de pelo menos 9 algarismos (ex.: 84 000 0000)."});
+      if(!document.getElementById("aceito").checked)er.push({id:"aceito",p:3,m:"Para continuar, aceite os Termos e a Política de privacidade."});
+    }
+    return er;
+  }
+  function mostrarErros(er){
+    resumo.textContent="";
+    ["empresa","email","wa","senha","senha2"].forEach(limparErro);
+    form.querySelectorAll(".qp").forEach(function(q){q.classList.remove("em-falta");var e=q.querySelector(".erro-q");if(e)e.remove()});
+    if(!er.length){resumo.hidden=true;return}
+    irPara(er[0].p,true);
+    er.forEach(function(x){if(x.g){var fs=document.getElementById("g-"+x.g);fs.classList.add("em-falta");var e=document.createElement("p");e.className="erro-q";e.textContent=x.m;fs.appendChild(e)}else if(x.id!=="aceito")erroCampo(x.id,x.m)});
+    var t=document.createElement("b");t.textContent=er.length===1?"Falta corrigir 1 ponto:":"Falta corrigir "+er.length+" pontos:";
+    var ul=document.createElement("ul");
+    er.forEach(function(x){var li=document.createElement("li"),a=document.createElement("a");a.href="#"+x.id;a.textContent=x.m;
+      a.addEventListener("click",function(ev){ev.preventDefault();var c=document.getElementById(x.id);if(c){c.focus();c.scrollIntoView({block:"center"})}});
+      li.appendChild(a);ul.appendChild(li)});
+    resumo.appendChild(t);resumo.appendChild(ul);resumo.hidden=false;resumo.focus();
+  }
+  function irPara(n,semFoco){
+    passoActual=n;
+    passos.forEach(function(f){f.hidden=String(n)!==f.getAttribute("data-passo")});
+    document.querySelectorAll(".progresso li").forEach(function(li){
+      var k=+li.getAttribute("data-p");li.classList.toggle("feito",k<n);
+      if(k===n)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current");
+    });
+    if(!semFoco){
+      resumo.hidden=true;
+      var alvo=passos[n-1].querySelector("input:not([type=radio]),select,input[type=radio]");
+      document.querySelector(".progresso").scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+      if(alvo)setTimeout(function(){alvo.focus({preventScroll:true})},50);
+    }
+  }
+  document.querySelectorAll("#form [data-ir]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var dest=+b.getAttribute("data-ir");
+      if(dest>passoActual){var er=validar(passoActual);if(er.length)return mostrarErros(er);limparErro("empresa")}
+      irPara(dest);
+    });
+  });
+  /* validação ao sair do campo (não a cada tecla) */
+  /* Ao sair do campo só se ACRESCENTA o erro (e não quando o foco vai para um botão do pedido, que valida sozinho);
+     o erro desaparece enquanto se escreve, logo que o valor fica certo. Assim o botão não salta debaixo do dedo. */
+  function vigiar(ids,passo){ids.forEach(function(id){var c=document.getElementById(id);
+    function erroDe(){return validar(passo).filter(function(x){return x.id===id})[0]}
+    c.addEventListener("blur",function(ev){
+      var r=ev.relatedTarget;if(r&&(r.hasAttribute("data-ir")||r.type==="submit"||r.classList.contains("olho")))return;
+      if(c.value===""&&!c.getAttribute("aria-invalid"))return;
+      var e=erroDe();if(e)erroCampo(id,e.m);
+    });
+    c.addEventListener("input",function(){if(c.getAttribute("aria-invalid")&&!erroDe())limparErro(id)});
+  })}
+  vigiar(["empresa"],1);vigiar(["email","wa","senha","senha2"],3);
+  /* mostrar / esconder palavra-passe */
+  document.querySelectorAll(".olho").forEach(function(b){b.addEventListener("click",function(){
+    var c=document.getElementById(b.getAttribute("data-olho")),ver=c.type==="password";
+    c.type=ver?"text":"password";b.textContent=ver?"Esconder":"Mostrar";b.setAttribute("aria-pressed",String(ver));
+  })});
+  /* rascunho no aparelho (sem palavra-passe) */
+  var CHAVE="scof_pedido_rascunho_v1";
+  function guardar(){try{
+    var d={c:{},r:{}};["empresa","email","wa"].forEach(function(id){d.c[id]=v(id)});
+    Object.keys(GRUPOS).forEach(function(g){d.r[g]=valores(g)});
+    localStorage.setItem(CHAVE,JSON.stringify(d));
+  }catch(e){}}
+  function apagarRascunho(){try{localStorage.removeItem(CHAVE)}catch(e){}}
+  try{var rs=JSON.parse(localStorage.getItem(CHAVE)||"null");
+    if(rs){Object.keys(rs.c||{}).forEach(function(id){var c=document.getElementById(id);if(c&&rs.c[id]!=null&&rs.c[id]!=="")c.value=rs.c[id]});
+      Object.keys(rs.r||{}).forEach(function(g){[].concat(rs.r[g]).forEach(function(x){var r=document.getElementById("q_"+g+"_"+x);if(r)r.checked=true})})}
+  }catch(e){}
+
+  /* ---------- Painel: o que o SCOF fica a saber (cada resposta muda o Caderno) ---------- */
+  var PROD={restauracao:1,industria:1,agricultura:1},SERV={freelancer:1,it:1,design:1,eventos:1,salao:1,transporte:1,nhonguista:1};
+  var TXT={
+    onde:{fixo:"Stock na loja e no armazém; renda e energia como despesas fixas.",online:"Vendas por canal (WhatsApp, Instagram); entregas e devoluções como custo de cada venda.",hibrido:"Vendas separadas: loja e online, para ver qual dá mais.",movel:"Deslocações e transporte como custo de cada trabalho."},
+    pessoas:{"1":"Só o dono: o Caderno pede o seu salário de dono, para o lucro ser real.","2-5":"Cada pessoa com PIN próprio: quem vende só regista vendas.","6-10":"Pessoas, salários e INSS dentro do Caderno.","11+":"Áreas ou lojas separadas, cada uma com o seu resultado."},
+    vendas:{a:"Até 600 mil MZN por ano.",b:"0,6 a 3 milhões por ano: dentro do limite do ISPC (4 milhões).",c:"3 a 12 milhões por ano: acima do ISPC; o SCOF verifica o IVA.",d:"Mais de 12 milhões por ano: IVA e contabilidade organizada obrigatórios."},
+    dor:{lucro:"Primeiro ecrã: quanto precisa de vender este mês para não perder.",receber:"Primeiro ecrã: quem lhe deve e há quanto tempo.",stock:"Primeiro ecrã: o que encomendar e o que se perdeu.",papeis:"Primeiro ecrã: datas de impostos e o que falta tratar.",credito:"Primeiro ecrã: os meses de registos que um banco vai pedir."}};
+  var ROT={tipo:"Tipo de negócio",onde:"Onde funciona",pessoas:"Quantas pessoas",vendas:"Vendas do mês",recebe:"Como recebe",dor:"Maior preocupação",pacote:"Pacote"};
+  var PACX={"diagnostico-unico":"Pacote Diagnóstico, uma vez: nota de 0 a 20 e plano de 30/60/90 dias.","diagnostico-trimestral":"Pacote Diagnóstico todos os trimestres: a nota é comparada a cada 3 meses.",armazem:"Pacote Armazém: o Caderno abre no Stock e nas facturas dos fornecedores.",completo:"Pacote Completo: o Caderno inteiro, com reanálise todos os meses.","nao-sei":"Pacote: decidimos juntos na primeira conversa."};
+  var antes={};
+  function saber(){
+    var ul=document.getElementById("saber");if(!ul)return;var linhas=[];
+    var t=valor("tipo");
+    linhas.push(["tipo",t?texto("tipo",t)+": o Caderno abre com "+(PROD[t]?"stock para vender e para transformar, e o custo de cada produto.":SERV[t]?"trabalhos ou encomendas, com o lucro de cada um.":"stock para vender, preços e margens."):""]);
+    ["onde","pessoas","vendas"].forEach(function(g){var x=valor(g);linhas.push([g,x?TXT[g][x]:""])});
+    var r=valores("recebe"),cart=r.filter(function(x){return x!=="fiado"}).map(function(x){return texto("recebe",x)});
+    linhas.push(["recebe",r.length?(cart.length?"Uma caixa para cada: "+cart.join(", ")+".":"")+(r.indexOf("fiado")>=0?" Abre o Por receber.":""):""]);
+    var d=valor("dor");linhas.push(["dor",d?TXT.dor[d]:""]);var pk=valor("pacote");linhas.push(["pacote",pk?PACX[pk]:""]);
+    ul.textContent="";
+    linhas.forEach(function(l){var li=document.createElement("li");li.textContent=l[1]||ROT[l[0]];if(!l[1])li.className="vazio";else if(antes[l[0]]!==l[1])li.className="novo";antes[l[0]]=l[1];ul.appendChild(li)});
+    var a=document.getElementById("ver-caderno");if(a)a.href="caderno-opcoes.html#tipo-"+(t||"loja")+"&onde="+(valor("onde")||"")+"&recebe="+r.join(",")+"&dor="+(d||"")+"&nome="+encodeURIComponent(limpa(v("empresa"),80))+(pk&&pk!=="nao-sei"?"&pacote="+pk.split("-")[0]+(pk==="diagnostico-trimestral"?"&per=trimestral":""):"");
+    try{if(a&&(v("empresa")||t))localStorage.setItem("scof-sim-pedido",a.getAttribute("href").split("#")[1])}catch(e){}
+    var em=document.getElementById("empresa");if(em&&t&&NOMES_EX[t])em.placeholder="Ex.: "+NOMES_EX[t];
+  }
+  form.addEventListener("input",function(e){if(e.target.id==="empresa")saber()});
+  saber();
+  form.addEventListener("input",guardar);form.addEventListener("change",function(ev){guardar();
+    var q=ev.target.closest(".qp");if(q){q.classList.remove("em-falta");var e=q.querySelector(".erro-q");if(e)e.remove();saber()}});
+  actualizarContador();
+  if(N)["empresa","email","senha","senha2"].forEach(marcarObrig);
   function limpa(s,max){return String(s||"").replace(/[|\n\r\t]/g," ").replace(/[<>]/g,"").trim().slice(0,max)}
   var form=document.getElementById("form"),erro=document.getElementById("erro"),res=document.getElementById("resultado"),mensagem="";
   form.addEventListener("submit",function(ev){
     ev.preventDefault();erro.hidden=true;
-    var respostas=[],nao=0,parte=0,falta=[];
-    PERGUNTAS.forEach(function(q){
-      var m=form.querySelector('input[name="'+q.id+'"]:checked');
-      if(m){respostas.push(q.id+m.value);if(m.value==="N"){nao++;falta.push(q.area)}if(m.value==="P")parte++;}
-    });
-    if(respostas.length<8){erro.textContent="Responda a pelo menos 8 das 12 perguntas.";erro.hidden=false;return;}
-    if(!document.getElementById("aceito").checked){erro.textContent="Marque a autorização para podermos usar as respostas.";erro.hidden=false;return;}
+    var todos=validar(1).concat(validar(2),validar(3));if(todos.length){mostrarErros(todos);return;}
+    resumo.hidden=true;
     var empresa=limpa(document.getElementById("empresa").value,80);
-    var ramo=document.getElementById("ramo").value;
-    var trab=parseInt(document.getElementById("trab").value,10),vol=parseInt(document.getElementById("vol").value,10);
+    var ramo=valor("tipo");
     var email=limpa(document.getElementById("email").value,80).replace(/\s/g,""),wa=document.getElementById("wa").value.replace(/[^\d+]/g,"").slice(0,16);
     var emailOk=/^[^@\s|;]+@[^@\s|;]+\.[a-z]{2,}$/i.test(email),waOk=wa.replace(/\D/g,"").length>=9;
     if(!emailOk&&!waOk){erro.textContent="Deixe um email válido ou um número de WhatsApp para receber o acesso ao seu Caderno.";erro.hidden=false;return;}
@@ -592,11 +1103,10 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
       if(senha!==senha2)return falha("As duas palavras-passe não são iguais.");
     }
     var contacto=[emailOk?email:"",waOk?wa:""].filter(Boolean).join(",");
-    var cod="SCOF1|R="+ramo+(isFinite(trab)&&trab>=0?"|T="+trab:"")+(isFinite(vol)&&vol>=0?"|V="+vol:"")+"|A="+respostas.join(",")+"|C="+contacto+(empresa?"|E="+empresa:"");
-    document.getElementById("res-titulo").textContent=nao>=4?"Há várias áreas a precisar de atenção":nao>=1||parte>=4?"Bom ponto de partida, com pontos a melhorar":"Base sólida: o diagnóstico vai afinar os detalhes";
-    var unicos=falta.filter(function(x,i){return falta.indexOf(x)===i});
-    document.getElementById("res-texto").textContent=(unicos.length?"Áreas com resposta “Não”: "+unicos.join(", ")+". ":"")+"Este é só um pré-resultado. Depois de confirmarmos o pedido, enviamos para "+contacto.replace(","," e ")+" o acesso ao seu Caderno SCOF.";
-    mensagem="Olá SCOF! Quero um diagnóstico"+(empresa?" para "+empresa:"")+".\n"+cod;
+    var cod="SCOF2|R="+ramo+"|O="+valor("onde")+(valor("pessoas")?"|T="+valor("pessoas"):"")+"|V="+valor("vendas")+(valores("recebe").length?"|P="+valores("recebe").join(","):"")+(valor("dor")?"|D="+valor("dor"):"")+"|K="+(valor("pacote")||"nao-sei")+"|IA="+(document.getElementById("aceito-ia").checked?"1":"0")+"|C="+contacto+(empresa?"|E="+empresa:"");
+    document.getElementById("res-titulo").textContent="Pedido pronto";
+    document.getElementById("res-texto").textContent="Depois de confirmarmos, enviamos para "+contacto.replace(","," e ")+" o acesso ao seu Caderno. Lá completa o resto do diagnóstico, 3 perguntas de cada vez, e pode enviar fotos ou documentos do negócio.";
+    var PK={"diagnostico-unico":"o pacote Diagnóstico (uma vez)","diagnostico-trimestral":"o pacote Diagnóstico (todos os trimestres)",armazem:"o pacote Armazém",completo:"o pacote Completo"};mensagem="Olá SCOF! Quero "+(PK[valor("pacote")]||"saber que pacote me serve")+(empresa?" para "+empresa:"")+".\n"+cod;
     document.getElementById("codigo").textContent=cod;
     var bloco=document.getElementById("wa-bloco");bloco.textContent="";
     if(/^\d{9,15}$/.test(WHATSAPP)){
@@ -605,12 +1115,11 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
     }else{
       var p=document.createElement("p");p.className="nota";p.textContent="O número de WhatsApp do SCOF ainda está a ser configurado. Copie a mensagem e guarde-a.";bloco.appendChild(p);
     }
-    res.hidden=false;res.scrollIntoView({behavior:"smooth",block:"start"});
+    res.hidden=false;res.scrollIntoView({behavior:"smooth",block:"start"});apagarRascunho();
     if(N){
-      var sel=document.getElementById("ramo"),ramoTxt=sel.options[sel.selectedIndex].text;
-      var pedido={nome:empresa,ramo:ramoTxt,ramo_codigo:ramo,trabalhadores:isFinite(trab)&&trab>=0?trab:null,vendas_ano:isFinite(vol)&&vol>=0?vol:null,
-        whatsapp:waOk?wa:null,codigo:cod,consentimento:true,agenda:!!AGENDA_RAMO[sel.selectedIndex]};
-      document.getElementById("res-texto").textContent=(unicos.length?"Áreas com resposta “Não”: "+unicos.join(", ")+". ":"")+"Este é só um pré-resultado; o diagnóstico completo vem depois.";
+      var pedido={nome:empresa,ramo:texto("tipo",ramo),ramo_codigo:({loja:"com",ferragem:"com",online:"com",nhonguista:"com",bar:"res",restauracao:"res",freelancer:"ser",it:"ser",design:"ser",eventos:"ser",salao:"ser",transporte:"tra",agricultura:"agr",industria:"ind"})[ramo]||"out",tipo:ramo,onde:valor("onde"),pessoas:valor("pessoas")||null,vendas_mes:valor("vendas"),
+        recebe:valores("recebe"),preocupacao:valor("dor")||null,whatsapp:waOk?wa:null,codigo:cod,consentimento:true,agenda:!!AGENDA_TIPO[ramo],pacote:valor("pacote")||null,trabalhadores:({"1":1,"2-5":2,"6-10":6,"11+":11})[valor("pessoas")]||null};
+      document.getElementById("res-texto").textContent="O resto do diagnóstico completa-se no Caderno.";
       var est=document.getElementById("conta-estado"),bEnv2=form.querySelector('button[type=submit]');
       est.hidden=false;est.textContent="A criar a sua conta...";aEnviar=true;bEnv2.disabled=true;
       var urlCaderno=new URL("caderno/",location.href.split("#")[0].replace(/[^/]*$/,"")).href;
@@ -620,7 +1129,7 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
       }).then(function(r){
         est.textContent="";
         est.appendChild(document.createTextNode(r.sessao?"Conta criada e pedido registado. O SCOF vai confirmar o pedido e activar o seu Caderno; avisamos por email"+(waOk?" ou WhatsApp":"")+".":"Conta criada. Enviámos um email para "+email+": abra-o e carregue no link para confirmar. Depois entre no Caderno."));
-        var a=document.createElement("a");a.className="btn";a.href=urlCaderno;a.textContent="Abrir o meu Caderno";est.appendChild(a);
+        var a=document.createElement("a");a.className="btn";var vc=document.getElementById("ver-caderno");a.href=vc?vc.getAttribute("href"):urlCaderno;a.textContent="Abrir o meu Caderno";est.appendChild(a);
         document.getElementById("senha").value="";document.getElementById("senha2").value="";
       }).catch(function(e){
         est.textContent=N.erroPT(e);aEnviar=false;bEnv2.disabled=false;
@@ -635,5 +1144,121 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
   });
 })();
 </script>
+<script>
+(function(){var m=document.querySelector(".manifesto");if(!m)return;
+ if(!("IntersectionObserver" in window)){m.classList.add("visto");return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){m.classList.add("visto");io.disconnect()}})},{threshold:.6});io.observe(m)})();
+</script>
+
+<script>
+(function(){var ts=[].slice.call(document.querySelectorAll('.cart'));
+function abre(t){ts.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+ts.forEach(function(t,i){t.addEventListener('click',function(){abre(t)});t.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=ts[(i+k+ts.length)%ts.length];abre(n);n.focus()}})});
+ts.forEach(function(x,i){x.tabIndex=i?-1:0})})();
+</script>
+<script>
+(function(){
+var root=document.documentElement,h1=document.getElementById('h1'),rodar=document.getElementById('rodar'),
+ cont=document.getElementById('ax-contador'),num=document.getElementById('ax-num'),tal=document.getElementById('ax-talao'),av=document.getElementById('avisos'),
+ sem=window.matchMedia('(prefers-reduced-motion: reduce)').matches,timers=[];
+var original=h1.innerHTML;
+function limpa(){timers.forEach(function(t){clearInterval(t);clearTimeout(t)});timers=[];h1.innerHTML=original;rodar=document.getElementById('rodar');cont.hidden=true;tal.hidden=true;av.innerHTML='';
+ document.querySelectorAll('.hero-foto,.faixa,.mini-talao').forEach(function(e){e.style.animation='none';e.offsetHeight;e.style.animation=''})}
+function letras(){ // parte o título em letras para a animação 1
+ var i=0;function parte(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split('').forEach(function(ch){if(ch===' '){f.appendChild(document.createTextNode(' '));return}var s=document.createElement('span');s.className='l';s.textContent=ch;s.style.animationDelay=(i++*35)+'ms';f.appendChild(s)});n.replaceChild(f,c)}else parte(c)})}parte(h1)}
+function fmt(v){return v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' MZN'}
+var A={
+ 1:function(){letras()},
+ 2:function(){cont.hidden=false;var ini=Date.now();var porSeg=250000*0.044/365/86400*400; // acelerado x400 para se ver a mexer
+   timers.push(setInterval(function(){num.textContent=fmt((Date.now()-ini)/1000*porSeg)},50))},
+ 3:function(){tal.hidden=false},
+ 4:function(){},
+ 5:function(){var p=['clientes','fornecedores','produtos parados','empregados'],v=['lhe devem?','lhe cobram?','lhe custam?','lhe custam?'],k=0,em=h1.querySelector('em');
+   timers.push(setInterval(function(){k=(k+1)%p.length;rodar.classList.remove('troca');rodar.offsetWidth;rodar.classList.add('troca');setTimeout(function(){rodar.textContent=p[k];em.textContent=v[k]},200)},2200))},
+ 7:function(){letras();timers.push(setTimeout(function(){A[5]()},sem?600:1800))},
+ 6:function(){var m=[['SCOF · 07:00','Bom dia! Ontem vendeu 12 450 MZN. 3 clientes passam hoje do prazo.'],['SCOF · stock','Óleo 2 L: restam 4. Ao ritmo actual, acaba amanhã.'],['SCOF · por receber','A Dona Ana pagou 350 MZN por M-Pesa. Por receber: 0.']];
+   m.forEach(function(x,i){timers.push(setTimeout(function(){var d=document.createElement('div');d.className='aviso';d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent=x[0];d.querySelector('span').textContent=x[1];av.appendChild(d)},600+i*1600))})}
+};
+var bs=[].slice.call(document.querySelectorAll('#pv-anim button[data-a]'));
+function escolhe(a){limpa();root.setAttribute('data-anim',a);bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-a')===a))});
+ if(A[a]){A[a]();if(sem&&a!=='2'&&a!=='6'){}};window.scrollTo({top:0})}
+bs.forEach(function(b){b.addEventListener('click',function(){escolhe(b.getAttribute('data-a'))})});
+escolhe('7');
+function poe(){var bar=document.getElementById('pv-barra'),pn=document.getElementById('pv-anim');if(bar&&pn)pn.style.bottom=(bar.offsetHeight+8)+'px'}setTimeout(poe,0);window.addEventListener('load',poe);window.addEventListener('resize',poe);
+})();
+</script>
+
+<script>
+(function(){
+var root=document.documentElement,sem=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var secs=[].slice.call(document.querySelectorAll('main>section'));
+// elementos que "revelam" na opção A
+var rv=[].slice.call(document.querySelectorAll('main .titulo,main .intro,main .etapa,main .etiqueta,main .ramo,main .usa,main .duas>img,main .razao,main .slip,main .qs-grid>div,main .valores>div,#conta .talao'));
+rv.forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=((i%4)*90)+'ms'});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)en.target.classList.add('visto')})},{threshold:.15});
+var fotos=[].slice.call(document.querySelectorAll('main img.foto')),raf=null;
+function parallax(){if(root.getAttribute('data-trans')!=='E'){fotos.forEach(function(f){f.style.transform=''});return}
+ var vh=window.innerHeight;fotos.forEach(function(f){var r=f.getBoundingClientRect();var d=(r.top+r.height/2-vh/2)/vh;f.style.transform='translateY('+(d*-40).toFixed(1)+'px) scale(1.08)'});raf=null}
+window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(parallax)},{passive:true});
+var bt=[].slice.call(document.querySelectorAll('#pv-anim button[data-t]'));
+function trans(t,clique){root.setAttribute('data-trans',t);bt.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-t')===t))});
+ rv.concat(secs).forEach(function(e){e.classList.remove('visto');io.unobserve(e)});
+ if(t==='A')rv.forEach(function(e){io.observe(e)});
+ if(t==='D'||t==='F')secs.forEach(function(e){io.observe(e)});
+ parallax();
+ var alvo=document.getElementById('como-funciona')||secs[0];
+ if(clique&&t!=='0'&&window.scrollY<200)alvo.scrollIntoView({behavior:sem?'auto':'smooth'});}
+bt.forEach(function(b){b.addEventListener('click',function(){trans(b.getAttribute('data-t'),true)})});
+trans('A');
+})();
+</script>
+<script>
+(function(){var r=document.documentElement,bs=[].slice.call(document.querySelectorAll('#pv-anim [data-est]'));
+function poe(v){if(v==='bento')r.setAttribute('data-estilo','bento');else r.removeAttribute('data-estilo');bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-est')===v))});try{localStorage.setItem('scof-estilo-montra2',v)}catch(e){}}
+bs.forEach(function(b){b.addEventListener('click',function(){poe(b.getAttribute('data-est'))})});
+var ini='bento';if(/[?&#]estilo=letreiro/.test(location.href))ini='letreiro';else{try{ini=localStorage.getItem('scof-estilo-montra2')||'bento'}catch(e){}}poe(ini);})();
+</script>
+
+
+<script>
+(function(){var PER='unico';
+ document.querySelectorAll('.pac-per button').forEach(function(b){b.addEventListener('click',function(){PER=b.dataset.per;document.querySelectorAll('.pac-per button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  document.querySelector('.pac-per-n').textContent=PER==='trimestral'?'Todos os trimestres: nova nota a cada 3 meses, comparada com a anterior.':'Uma vez: o retrato de hoje.';
+  var a=document.querySelector('[data-ver-pac="diagnostico"]');a.href='caderno-opcoes.html#pacote-diagnostico'+(PER==='trimestral'?'&per=trimestral':'')})});
+ document.querySelectorAll('[data-escolhe]').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.escolhe,v=k==='diagnostico'?'diagnostico-'+PER:k;
+  var r=document.getElementById('q_pacote_'+v);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}
+  document.querySelectorAll('.pac-c').forEach(function(c){c.classList.toggle('escolhido',c.classList.contains('pac-'+k))});
+  b.textContent='Escolhido';setTimeout(function(){document.getElementById('pedido').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},250)})});
+ document.getElementById('form').addEventListener('change',function(e){if(e.target.name!=='pacote')return;var k=e.target.value.split('-')[0];document.querySelectorAll('.pac-c').forEach(function(c){c.classList.toggle('escolhido',c.classList.contains('pac-'+k))})});
+})();
+</script>
+<script src="lib/movimento-scof.js" data-pagina="montra"></script>
+<style id="cabe-css">.palco>*,.t,.card,.tile,.grelha>*,.bento>*{min-width:0}</style>
+<script id="cabe-js">/* Cabe: numeros e palavras nunca saem do quadro. Se o texto nao cabe, a letra encolhe (ate 60%). */
+(function(){var SK='#pv-barra,#pv-anim,.opcs,.busca-r,script,style,svg,select,option';
+function ok(e){if(e.closest(SK))return false;if(e.querySelector('svg'))return false;var cs=getComputedStyle(e);if(cs.display==='none'||cs.display==='inline'||cs.overflowX==='auto'||cs.overflowX==='scroll')return false;return e.clientWidth>0}
+function cabe(){document.querySelectorAll('body *').forEach(function(e){if(e.children.length>4||!ok(e))return;if(e.scrollWidth<=e.clientWidth+1)return;var f0=parseFloat(e.dataset.cabeF||getComputedStyle(e).fontSize);e.dataset.cabeF=f0;var f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&f>f0*.45&&n<16){f=f*.92;e.style.fontSize=f+'px';n++}})}
+var t;function agenda(){clearTimeout(t);t=setTimeout(cabe,60)}
+function repoe(){document.querySelectorAll('[data-cabe-f]').forEach(function(e){e.style.fontSize='';delete e.dataset.cabeF});agenda()}
+addEventListener('load',agenda);addEventListener('resize',repoe);if(document.fonts)document.fonts.ready.then(agenda);
+new MutationObserver(function(m){if(m.some(function(x){return x.type==='childList'||x.type==='characterData'}))agenda()}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+document.addEventListener('input',function(ev){var x=ev.target;if(x.tagName==='INPUT'){x.style.fontSize='';delete x.dataset.cabeF;agenda()}});
+})();</script>
+<script>(function(){var P=window.SCOF_PRECOS,mt=window.scofMT;if(!P)return;
+function pinta(){var per=(document.querySelector('.pac-per [aria-pressed="true"]')||{}).getAttribute?document.querySelector('.pac-per [aria-pressed="true"]').getAttribute('data-per'):'unico';
+document.querySelectorAll('[data-preco]').forEach(function(e){var k=e.getAttribute('data-preco');
+e.innerHTML=k==='diagnostico'?(per==='trimestral'?'<b>'+mt(P.diag_trim)+'</b> por trimestre':'<b>'+mt(P.diag_unico)+'</b> uma vez'):'<b>'+mt(P[k])+'</b> por mês<br><small>ou '+mt(P[k]*P.anual_paga)+' por ano (2 meses grátis)</small>'})}
+pinta();document.addEventListener('click',function(e){if(e.target.closest('.pac-per'))setTimeout(pinta,0)})})();</script>
+<script>(function(){var P=window.SCOF_PRECOS||{},C=window.SCOF_CONTACTO||{},mt=window.scofMT||String,f=document.getElementById("form");if(!f)return;
+var NOME={"diagnostico-unico":["Diagnóstico, uma vez",P.diag_unico,""],"diagnostico-trimestral":["Diagnóstico, todos os trimestres",P.diag_trim," por trimestre"],armazem:["Armazém",P.armazem," por mês"],completo:["Completo",P.completo," por mês"]};
+function pac(){var r=f.querySelector('input[name="pacote"]:checked');return r?r.value:""}
+function rev(){var k=pac(),n=NOME[k],e=(document.getElementById("empresa")||{}).value||"";
+ document.getElementById("rev-ped").innerHTML='<h4>Resumo antes de confirmar</h4>'+(e?'<div class="l"><span>Negócio</span><b>'+e.replace(/[<>&]/g,"")+'</b></div>':'')+'<div class="l"><span>Pacote</span><b>'+(n?n[0]:"A combinar na primeira conversa")+'</b></div><div class="l"><span>Preço</span><b>'+(n?mt(n[1])+n[2]:"Depende do pacote")+'</b></div><div class="l"><span>Pagamento</span><b>M-Pesa ou e-Mola, depois de o SCOF confirmar</b></div><p>Ao confirmar não paga nada. O SCOF responde, abre o Caderno e só então envia os dados de pagamento. Pode desistir antes de pagar, sem custo. ISPC incluído no preço.</p>'}
+f.addEventListener("change",rev);f.addEventListener("input",function(e){if(e.target.id==="empresa")rev()});rev();
+f.addEventListener("submit",function(){setTimeout(function(){var res=document.getElementById("resultado");if(!res||res.hidden)return;var k=pac(),n=NOME[k],d=new Date(),z=function(x){return("0"+x).slice(-2)},cod=(document.getElementById("codigo").textContent||"");
+ var num="P-"+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+"-"+z(d.getHours())+z(d.getMinutes());
+ document.getElementById("res-conf").innerHTML='<h4>Confirmação do pedido '+num+'</h4><div class="l"><span>Data</span><b>'+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" às "+z(d.getHours())+":"+z(d.getMinutes())+'</b></div><div class="l"><span>Pacote</span><b>'+(n?n[0]:"A combinar")+'</b></div><div class="l"><span>Preço</span><b>'+(n?mt(n[1])+n[2]:"A combinar")+'</b></div><div class="l"><span>Próximo passo</span><b>O SCOF responde em até 2 dias úteis</b></div><p>Guarde esta confirmação. Prestador: Atanásio Rai Júnior, NUIT 183222287, Cidade de Maputo. Contacto: '+(C.emola||"")+' · scof.deal@gmail.com. Termos e Política de privacidade no fim da página.</p>'},0)});
+})();</script>
+<script src="lib/marca.js"></script>
 </body>
 </html>
