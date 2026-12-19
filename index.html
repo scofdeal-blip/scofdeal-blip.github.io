@@ -1173,6 +1173,9 @@ var A={
  3:function(){tal.hidden=false},
  4:function(){},
  5:function(){var p=['clientes','fornecedores','produtos parados','empregados'],v=['lhe devem?','lhe cobram?','lhe custam?','lhe custam?'],k=0,em=h1.querySelector('em');
+   /* altura fixa: o título reserva o espaço da frase mais comprida, para a página não saltar quando a palavra muda */
+   function medir(){var a1=rodar.textContent,a2=em.textContent,m=0;h1.style.minHeight='';for(var i=0;i<p.length;i++){rodar.textContent=p[i];em.textContent=v[i];m=Math.max(m,h1.offsetHeight)}rodar.textContent=a1;em.textContent=a2;h1.style.minHeight=m+'px'}
+   medir();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(medir);var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(medir,150)});
    timers.push(setInterval(function(){k=(k+1)%p.length;rodar.classList.remove('troca');rodar.offsetWidth;rodar.classList.add('troca');setTimeout(function(){rodar.textContent=p[k];em.textContent=v[k]},200)},2200))},
  7:function(){letras();timers.push(setTimeout(function(){A[5]()},sem?600:1800))},
  6:function(){var m=[['SCOF · 07:00','Bom dia! Ontem vendeu 12 450 MZN. 3 clientes passam hoje do prazo.'],['SCOF · stock','Óleo 2 L: restam 4. Ao ritmo actual, acaba amanhã.'],['SCOF · por receber','A Dona Ana pagou 350 MZN por M-Pesa. Por receber: 0.']];
