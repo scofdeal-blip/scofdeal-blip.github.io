@@ -1,0 +1,28 @@
+# SCOF: verifica o site a cada envio para o GitHub (e todas as segundas-feiras).
+# Se aparecer um X vermelho no envio, alguma página tem problemas: ver os detalhes no separador "Actions".
+name: Testes do site
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar ferramentas de teste
+        run: |
+          pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+          npm install --no-save axe-core@4.14.1
+      - name: Verificar páginas e acessibilidade
+        run: python .github/testes/verifica_site.py .
