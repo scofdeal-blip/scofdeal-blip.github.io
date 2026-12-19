@@ -649,8 +649,8 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
 #pv-anim .est button{border:0;border-radius:0}
 #pv-anim .est button[aria-pressed="true"]{background:#F4C21B;color:#141210}
 </style>
-<script src="lib/precos.js?v=1cda492e"></script>
-<script src="lib/vender.js?v=797fa1da"></script>
+<script src="lib/precos.js?v=b788f6e5"></script>
+<script src="lib/vender.js?v=3c8aeea5"></script>
 <script src="js/supabase.js"></script>
 <script src="js/scof-nuvem.js?v=50feccfa"></script>
 <link rel="stylesheet" href="letras/letras.css">
@@ -1248,18 +1248,21 @@ document.addEventListener('input',function(ev){var x=ev.target;if(x.tagName==='I
 })();</script>
 <script>(function(){var P=window.SCOF_PRECOS,mt=window.scofMT;if(!P)return;
 function pinta(){var per=(document.querySelector('.pac-per [aria-pressed="true"]')||{}).getAttribute?document.querySelector('.pac-per [aria-pressed="true"]').getAttribute('data-per'):'unico';
+var PIL=window.SCOF_PILOTO||{};
 document.querySelectorAll('[data-preco]').forEach(function(e){var k=e.getAttribute('data-preco');
+if(PIL.ligado){e.innerHTML='<b>Grátis</b> no piloto<br><small>'+(PIL.semanas||4)+' semanas, sem cartão nem pagamento</small>';return}
 e.innerHTML=k==='diagnostico'?(per==='trimestral'?'<b>'+mt(P.diag_trim)+'</b> por trimestre':'<b>'+mt(P.diag_unico)+'</b> uma vez'):'<b>'+mt(P[k])+'</b> por mês<br><small>ou '+mt(P[k]*P.anual_paga)+' por ano (2 meses grátis)</small>'})}
 pinta();document.addEventListener('click',function(e){if(e.target.closest('.pac-per'))setTimeout(pinta,0)})})();</script>
 <script>(function(){var P=window.SCOF_PRECOS||{},C=window.SCOF_CONTACTO||{},mt=window.scofMT||String,f=document.getElementById("form");if(!f)return;
+var PIL=window.SCOF_PILOTO||{},SEM=PIL.semanas||4;
 var NOME={"diagnostico-unico":["Diagnóstico, uma vez",P.diag_unico,""],"diagnostico-trimestral":["Diagnóstico, todos os trimestres",P.diag_trim," por trimestre"],armazem:["Armazém",P.armazem," por mês"],completo:["Completo",P.completo," por mês"]};
 function pac(){var r=f.querySelector('input[name="pacote"]:checked');return r?r.value:""}
 function rev(){var k=pac(),n=NOME[k],e=(document.getElementById("empresa")||{}).value||"";
- document.getElementById("rev-ped").innerHTML='<h4>Resumo antes de confirmar</h4>'+(e?'<div class="l"><span>Negócio</span><b>'+e.replace(/[<>&]/g,"")+'</b></div>':'')+'<div class="l"><span>Pacote</span><b>'+(n?n[0]:"A combinar na primeira conversa")+'</b></div><div class="l"><span>Preço</span><b>'+(n?mt(n[1])+n[2]:"Depende do pacote")+'</b></div><div class="l"><span>Pagamento</span><b>M-Pesa ou e-Mola, depois de o SCOF confirmar</b></div><p>Ao confirmar não paga nada. O SCOF responde, abre o Caderno e só então envia os dados de pagamento. Pode desistir antes de pagar, sem custo. ISPC incluído no preço.</p>'}
+ document.getElementById("rev-ped").innerHTML='<h4>Resumo antes de confirmar</h4>'+(e?'<div class="l"><span>Negócio</span><b>'+e.replace(/[<>&]/g,"")+'</b></div>':'')+'<div class="l"><span>Pacote</span><b>'+(n?n[0]:"A combinar na primeira conversa")+'</b></div>'+(PIL.ligado?'<div class="l"><span>Preço</span><b>Grátis no piloto ('+SEM+' semanas)</b></div><div class="l"><span>Pagamento</span><b>Nada a pagar no piloto</b></div><p>Ao confirmar não paga nada. O piloto é grátis durante '+SEM+' semanas. No fim, se quiser continuar, dizemos-lhe o preço antes e decide. Nada passa a pago sem o seu acordo.</p>':'<div class="l"><span>Preço</span><b>'+(n?mt(n[1])+n[2]:"Depende do pacote")+'</b></div><div class="l"><span>Pagamento</span><b>M-Pesa ou e-Mola, depois de o SCOF confirmar</b></div><p>Ao confirmar não paga nada. O SCOF responde, abre o Caderno e só então envia os dados de pagamento. Pode desistir antes de pagar, sem custo. ISPC incluído no preço.</p>')}
 f.addEventListener("change",rev);f.addEventListener("input",function(e){if(e.target.id==="empresa")rev()});rev();
 f.addEventListener("submit",function(){setTimeout(function(){var res=document.getElementById("resultado");if(!res||res.hidden)return;var k=pac(),n=NOME[k],d=new Date(),z=function(x){return("0"+x).slice(-2)},cod=(document.getElementById("codigo").textContent||"");
  var num="P-"+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+"-"+z(d.getHours())+z(d.getMinutes());
- document.getElementById("res-conf").innerHTML='<h4>Confirmação do pedido '+num+'</h4><div class="l"><span>Data</span><b>'+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" às "+z(d.getHours())+":"+z(d.getMinutes())+'</b></div><div class="l"><span>Pacote</span><b>'+(n?n[0]:"A combinar")+'</b></div><div class="l"><span>Preço</span><b>'+(n?mt(n[1])+n[2]:"A combinar")+'</b></div><div class="l"><span>Próximo passo</span><b>O SCOF responde em até 2 dias úteis</b></div><p>Guarde esta confirmação. Prestador: Atanásio Rai Júnior, NUIT 183222287, Cidade de Maputo. Contacto: '+(C.emola||"")+' · scof.deal@gmail.com. Termos e Política de privacidade no fim da página.</p>'},0)});
+ document.getElementById("res-conf").innerHTML='<h4>Confirmação do pedido '+num+'</h4><div class="l"><span>Data</span><b>'+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" às "+z(d.getHours())+":"+z(d.getMinutes())+'</b></div><div class="l"><span>Pacote</span><b>'+(n?n[0]:"A combinar")+'</b></div><div class="l"><span>Preço</span><b>'+(PIL.ligado?"Grátis no piloto ("+SEM+" semanas)":(n?mt(n[1])+n[2]:"A combinar"))+'</b></div><div class="l"><span>Próximo passo</span><b>O SCOF responde em até 2 dias úteis</b></div><p>Guarde esta confirmação. Prestador: Atanásio Rai Júnior, NUIT 183222287, Cidade de Maputo. Contacto: '+(C.emola||"")+' · scof.deal@gmail.com. Termos e Política de privacidade no fim da página.</p>'},0)});
 })();</script>
 <script src="lib/marca.js?v=09d9ae20"></script>
 </body>
