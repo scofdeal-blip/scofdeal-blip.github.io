@@ -24,5 +24,7 @@ jobs:
           pip install playwright==1.63.0
           python -m playwright install --with-deps chromium
           npm install --no-save axe-core@4.14.1
+      - name: Contas do Caderno iguais às da fábrica (cérebro)
+        run: node .github/testes/verifica_cerebro.js js/cerebro.js .github/testes/casos_cerebro.json
       - name: Verificar páginas e acessibilidade
         run: python .github/testes/verifica_site.py .

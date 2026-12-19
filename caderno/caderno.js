@@ -338,6 +338,26 @@
   var verProvisorio=false;
   document.getElementById("r-ver").addEventListener("click",function(){verProvisorio=true;desenharResumo()});
 
+  /* Números que mandam: fórmulas do cérebro do SCOF (js/cerebro.js = core/cerebro.py da fábrica) */
+  function numerosDoMes(d){
+    var C=window.SCOF_CEREBRO,box=document.getElementById("numeros");if(!box)return;box.textContent="";
+    if(!C||!(d.tv>0)){box.hidden=true;return}
+    box.hidden=false;box.appendChild(el("h3","dia","Números que mandam"));
+    function linha(valor,texto){var l=el("div","l");l.appendChild(el("b",null,valor));l.appendChild(el("span",null,texto));box.appendChild(l)}
+    var dStock=null,pmr=C.prazoMedio(d.aberto,d.tv,d.dias),pmp=d.compras>0?C.prazoMedio(d.devo,d.compras,d.dias):0;
+    if(d.temStock&&d.cmv>0){
+      var mg=C.margens(d.tv,d.cmv).margem_bruta_pct;
+      linha(Math.round(mg*100)+" MT","De cada 100 MT vendidos, ficam "+Math.round(mg*100)+" MT depois de pagar a mercadoria.");
+      dStock=C.rotacaoStockDias((d.ei+d.ef)/2,d.cmv,d.dias);
+      linha(Math.round(dStock)+" dias","A mercadoria fica, em média, "+Math.round(dStock)+" dias na prateleira antes de ser vendida. Enquanto lá está, é dinheiro parado.");
+    }
+    if(d.aberto>0)linha(Math.round(pmr)+" dias","O que os clientes ainda devem equivale a "+Math.round(pmr)+" dias de vendas.");
+    if(dStock!=null){var cic=C.cicloDeCaixa(dStock,pmr,pmp);
+      linha(Math.round(cic)+" dias",cic>0?"Entre pagar a mercadoria e receber o dinheiro das vendas passam cerca de "+Math.round(cic)+" dias: é o tempo que o negócio aguenta com o seu dinheiro.":"Recebe das vendas antes de pagar aos fornecedores.")}
+    else box.appendChild(el("p","nota","Escreva o stock no início e no fim do mês, acima, para ver também a margem e os dias de stock."));
+    box.appendChild(el("p","fonte","Contas do cérebro do SCOF, as mesmas que a fábrica usa."));
+  }
+
   function desenharResumo(){
     var act=activos(),mes=act.filter(function(m){return m.data.slice(0,7)===MES});
     var dias={};mes.forEach(function(m){dias[m.data]=1});var nd=Object.keys(dias).length;
@@ -366,6 +386,7 @@
     var temStock=st.ei!=null&&st.ef!=null,cmv=temStock?st.ei+compras-st.ef:null,res=temStock?tv-cmv-func:null;
     if(temStock)tres("tres-mes",[["Vendas (incl. por receber)",curto(tv),"bom"],["Custo das vendas + despesas",curto(cmv+func),"mau"],["Resultado do mês",curto(res),res>=0?"bom":"mau"]]);
     else tres("tres-mes",[["Vendas (incl. por receber)",curto(tv),"bom"],["Dinheiro que saiu",curto(saidas),"mau"],["Saldo de caixa do mês",curto(caixa),caixa>=0?"bom":"mau"]]);
+    numerosDoMes({tv:tv,cmv:cmv,ei:st.ei,ef:st.ef,compras:compras,aberto:aberto,devo:devo,temStock:temStock,dias:Math.max(1,diaMes)});
     var agM=dados.ag.filter(function(a){return a.data.slice(0,7)===MES&&a.estado!=="marcado"}),falt=agM.filter(function(a){return a.estado==="faltou"}).length;
     var tom,tit,frase;
     if(temStock&&res<0){tom="mau";tit="O mês está a dar prejuízo";frase="Os custos passam as vendas em "+mzn(-res)+". Veja as maiores despesas abaixo."}

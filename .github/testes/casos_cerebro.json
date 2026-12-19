@@ -1,0 +1,215 @@
+[
+ {
+  "python": "consumo_materias",
+  "js": "consumoMaterias",
+  "args": [
+   12000,
+   45000,
+   15000
+  ],
+  "esperado": 42000
+ },
+ {
+  "python": "margens",
+  "js": "margens",
+  "args": [
+   150000,
+   98000,
+   12000
+  ],
+  "esperado": {
+   "margem_bruta": 52000,
+   "margem_liquida": 40000,
+   "margem_bruta_pct": 0.3466666666666667,
+   "margem_liquida_pct": 0.26666666666666666
+  }
+ },
+ {
+  "python": "margens",
+  "js": "margens",
+  "args": [
+   0,
+   0,
+   0
+  ],
+  "esperado": {
+   "margem_bruta": 0,
+   "margem_liquida": 0,
+   "margem_bruta_pct": 0.0,
+   "margem_liquida_pct": 0.0
+  }
+ },
+ {
+  "python": "prazo_medio",
+  "js": "prazoMedio",
+  "args": [
+   2450,
+   12450,
+   31
+  ],
+  "esperado": 6.100401606425703
+ },
+ {
+  "python": "prazo_medio",
+  "js": "prazoMedio",
+  "args": [
+   100,
+   0,
+   365
+  ],
+  "esperado": 0.0
+ },
+ {
+  "python": "ciclo_de_caixa",
+  "js": "cicloDeCaixa",
+  "args": [
+   24.333,
+   12,
+   20
+  ],
+  "esperado": 16.333
+ },
+ {
+  "python": "rotacao_stock_dias",
+  "js": "rotacaoStockDias",
+  "args": [
+   60000,
+   900000,
+   365
+  ],
+  "esperado": 24.333333333333332
+ },
+ {
+  "python": "rotacao_stock_dias",
+  "js": "rotacaoStockDias",
+  "args": [
+   13500,
+   42000,
+   31
+  ],
+  "esperado": 9.964285714285715
+ },
+ {
+  "python": "fundo_de_maneio",
+  "js": "fundoDeManeio",
+  "args": [
+   180000,
+   120000
+  ],
+  "esperado": 60000
+ },
+ {
+  "python": "taxa_de_quebra",
+  "js": "taxaDeQuebra",
+  "args": [
+   4500,
+   150000
+  ],
+  "esperado": 0.03
+ },
+ {
+  "python": "taxa_de_quebra",
+  "js": "taxaDeQuebra",
+  "args": [
+   10,
+   0
+  ],
+  "esperado": 0.0
+ },
+ {
+  "python": "perda_por_inflacao",
+  "js": "perdaPorInflacao",
+  "args": [
+   60000,
+   0.04,
+   24.333
+  ],
+  "esperado": 159.99780821917807
+ },
+ {
+  "python": "diferenca_de_caixa",
+  "js": "diferencaDeCaixa",
+  "args": [
+   2000,
+   15500,
+   3200,
+   14000
+  ],
+  "esperado": {
+   "esperado": 14300,
+   "contado": 14000,
+   "diferenca": -300,
+   "estado": "falta"
+  }
+ },
+ {
+  "python": "diferenca_de_caixa",
+  "js": "diferencaDeCaixa",
+  "args": [
+   2000,
+   15500,
+   3200,
+   14300
+  ],
+  "esperado": {
+   "esperado": 14300,
+   "contado": 14300,
+   "diferenca": 0,
+   "estado": "certo"
+  }
+ },
+ {
+  "python": "receita_real",
+  "js": "receitaReal",
+  "args": [
+   150000,
+   98000
+  ],
+  "esperado": 52000
+ },
+ {
+  "python": "classificacao_mpme",
+  "js": "classificacaoMpme",
+  "args": [
+   5,
+   1000000
+  ],
+  "esperado": "micro"
+ },
+ {
+  "python": "classificacao_mpme",
+  "js": "classificacaoMpme",
+  "args": [
+   5,
+   20000000
+  ],
+  "esperado": "pequena"
+ },
+ {
+  "python": "classificacao_mpme",
+  "js": "classificacaoMpme",
+  "args": [
+   40,
+   2000000
+  ],
+  "esperado": "micro"
+ },
+ {
+  "python": "classificacao_mpme",
+  "js": "classificacaoMpme",
+  "args": [
+   200,
+   null
+  ],
+  "esperado": "grande"
+ },
+ {
+  "python": "classificacao_mpme",
+  "js": "classificacaoMpme",
+  "args": [
+   null,
+   null
+  ],
+  "esperado": "sem dados"
+ }
+]

@@ -57,6 +57,13 @@ section.painel{padding-block:18px 40px}
 .sub{color:var(--cinza);font-size:.92rem;margin-bottom:14px}
 
 /* três números (regra de três) */
+.numeros{background:var(--sup);border:2px solid var(--traco);box-shadow:4px 4px 0 var(--sombra);padding:12px 14px;margin:0 0 16px}
+.numeros h3{margin:0 0 6px}
+.numeros .l{display:grid;grid-template-columns:minmax(76px,auto) 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--linha)}
+.numeros .l:first-of-type{border-top:0}
+.numeros .l b{font:600 1.05rem var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.numeros .l span{font-size:.92rem}
+.numeros .fonte{margin:6px 0 0;font-size:.78rem;color:var(--cinza)}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .num{background:var(--sup);border:2px solid var(--traco);padding:10px;box-shadow:4px 4px 0 var(--sombra);min-width:0}
 .num span{display:block;font:700 .68rem var(--corpo);text-transform:uppercase;letter-spacing:.07em;color:var(--cinza)}
@@ -324,6 +331,7 @@ details.ajuda ol{margin:8px 0 0;padding-left:20px;font-size:.92rem;display:grid;
       </div>
     </form>
     <div class="tres" id="tres-mes"></div>
+      <div class="numeros" id="numeros" hidden></div>
     <h3 class="dia">Vendas por forma de pagamento</h3>
     <div class="barras" id="b-pag"></div>
     <h3 class="dia">Despesas por categoria</h3>
@@ -347,6 +355,7 @@ details.ajuda ol{margin:8px 0 0;padding-left:20px;font-size:.92rem;display:grid;
 </main>
 <footer><div class="wrap">Caderno SCOF · protótipo · Sistema de Controlo Operacional e Financeiro. Os dados ficam cifrados neste aparelho com o seu PIN. Registo de gestão do próprio negócio; não substitui a contabilidade organizada nem as obrigações fiscais.</div></footer>
 
-<script src="caderno.js?v=16161723"></script>
+<script src="../js/cerebro.js?v=44b4c471"></script>
+<script src="caderno.js?v=4bc57238"></script>
 </body>
 </html>
