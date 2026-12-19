@@ -95,8 +95,9 @@
   }
   function puxar(eid) {
     return Promise.all([tudo("movimentos", eid), tudo("agenda", eid),
-      sb.from("stock_mensal").select("*").eq("empresa_id", eid).then(lancar)])
-      .then(function (r) { return { mov: r[0], ag: r[1], stock: r[2] || [] }; });
+      sb.from("stock_mensal").select("*").eq("empresa_id", eid).then(lancar),
+      tudo("produtos", eid), tudo("produto_formas", eid)])
+      .then(function (r) { return { mov: r[0], ag: r[1], stock: r[2] || [], prod: r[3] || [], formas: r[4] || [] }; });
   }
   // Inserir é seguro de repetir: se já lá estiver (código 23505), conta como feito.
   function inserir(tabela, linha) {

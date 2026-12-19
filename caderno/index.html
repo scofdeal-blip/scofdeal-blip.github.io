@@ -57,6 +57,22 @@ section.painel{padding-block:18px 40px}
 .sub{color:var(--cinza);font-size:.92rem;margin-bottom:14px}
 
 /* três números (regra de três) */
+/* alvos de toque de 44px no telemóvel (DESIGN.md) */
+.abas button,.btn,.mini button,.mini a{min-height:44px}
+.mini a{display:inline-flex;align-items:center}
+.mini .tag{align-self:center}
+.venda-f .tirar{justify-self:start}
+@media (max-width:480px){#abas button{padding:12px 2px;font-size:.72rem;letter-spacing:.01em}}
+input:not([type=checkbox]):not([type=radio]),select{min-height:44px}
+fieldset.formas{border:2px solid var(--linha);padding:10px 12px 12px;margin:0;display:grid;gap:10px;min-width:0}
+fieldset.formas legend{font:800 .78rem var(--corpo);text-transform:uppercase;letter-spacing:.06em;padding:0 6px}
+.campos.tres{grid-template-columns:1.2fr 1fr 1fr}
+.venda-f{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px;align-items:end}
+.venda-f .tirar{min-width:44px;min-height:44px;border:2px solid var(--traco);background:var(--sup);color:var(--texto);font:800 1rem var(--corpo);cursor:pointer}
+.procura{display:block;margin:0 0 10px}
+.lista li.prod{grid-template-columns:1fr auto}
+.lista li.prod .mini{grid-column:1/-1}
+.lista li.prod .stk{font:600 .95rem var(--mono);white-space:nowrap;text-align:right}
 .numeros{background:var(--sup);border:2px solid var(--traco);box-shadow:4px 4px 0 var(--sombra);padding:12px 14px;margin:0 0 16px}
 .numeros h3{margin:0 0 6px}
 .numeros .l{display:grid;grid-template-columns:minmax(76px,auto) 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--linha)}
@@ -92,7 +108,10 @@ select option{background:var(--sup);color:var(--texto)}
 .btn{border:2px solid var(--traco);background:var(--banda);color:var(--banda-txt);padding:10px 16px;font:800 .9rem var(--corpo);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 var(--sombra)}
 .btn.claro{background:transparent;color:var(--texto);box-shadow:none}
 .erro{color:var(--perda);font-weight:700;font-size:.9rem}
-@media (max-width:480px){.campos{grid-template-columns:1fr}}
+@media (max-width:480px){.campos{grid-template-columns:1fr}
+.campos.tres{grid-template-columns:1fr}
+.venda-f{grid-template-columns:1fr 1fr}
+.venda-f label:first-child{grid-column:1/-1}}
 
 /* lista do caderno */
 .dia{font:700 .75rem var(--corpo);text-transform:uppercase;letter-spacing:.1em;color:var(--cinza);margin:16px 0 6px}
@@ -154,9 +173,68 @@ details.ajuda ol{margin:8px 0 0;padding-left:20px;font-size:.92rem;display:grid;
 .sinc{margin:0 0 12px;font:600 .82rem var(--corpo);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sinc.ok{color:var(--ok)}.sinc.aviso{color:var(--perda)}
 .sinc button{font:inherit;text-decoration:underline;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+
+/* =====================================================================
+   ESTILO BENTO (o combinado na simulação: caderno-demo "Bento", padrão 21st.dev)
+   Cartões brancos de cantos redondos, sombra leve, letra Inter, botões escuros com letra amarela,
+   separadores em pílula e os números do dia numa grelha bento. Escuro: as mesmas peças em tons de noite.
+   ===================================================================== */
+:root{--fundo:#F4F1EA;--sup:#FFFFFF;--sup2:#F1ECE0;--linha:#E7E1D3;--traco:#E7E1D3;--cinza:#5f5a50;
+  --corpo:"Inter","Segoe UI",system-ui,sans-serif;--titulo:"Inter","Segoe UI",system-ui,sans-serif;--mono:"Inter","Segoe UI",system-ui,sans-serif;
+  --r:18px;--r-btn:12px;--r-pill:10px;--sombra-b:0 1px 0 rgba(0,0,0,.03),0 8px 24px rgba(20,18,16,.06);--forte:#141210;--forte-txt:#F4C21B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fundo:#12110F;--sup:#1C1A17;--sup2:#24211C;--linha:#2E2A23;--traco:#2E2A23;--cinza:#B7AE9C;
+  --sombra-b:0 1px 0 rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.35);--forte:#F4C21B;--forte-txt:#141210}}
+:root[data-theme="dark"]{--fundo:#12110F;--sup:#1C1A17;--sup2:#24211C;--linha:#2E2A23;--traco:#2E2A23;--cinza:#B7AE9C;--sombra-b:0 1px 0 rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.35);--forte:#F4C21B;--forte-txt:#141210}
+body{font-feature-settings:"tnum" 1}
+header{background:var(--sup);color:var(--texto);border-bottom:1px solid var(--linha)}
+body::before{background:var(--sup)}
+.marca{font:800 1.25rem/1 var(--corpo);letter-spacing:-.01em}
+.marca small,.mes{color:var(--cinza)}
+.trancar{border:1px solid var(--linha);color:var(--texto);border-radius:var(--r-pill);background:var(--sup2)}
+.faixa{height:4px;background-size:6px 6px}
+.titulo{font:800 1.7rem/1.1 var(--corpo);letter-spacing:-.02em}
+.manchete h3,.envio h3,.boas h1{font-family:var(--corpo);font-weight:800}
+nav.abas{border:0;background:var(--sup);border-radius:14px;padding:4px;gap:4px;box-shadow:var(--sombra-b)}
+nav.abas button{border:0!important;border-radius:var(--r-pill);background:transparent;color:var(--cinza)}
+nav.abas button[aria-selected="true"]{background:var(--amarelo);color:#141210}
+form.cartao,.cartao,.num,.numeros,.manchete,.envio,.boas,.bloqueado,details.ajuda,.anular,.aviso{border:1px solid var(--linha);border-radius:var(--r);box-shadow:var(--sombra-b)}
+.aviso,.bloqueado{border-style:solid}
+details.ajuda{background:var(--sup)}
+.manchete{border-left-width:8px}
+fieldset.formas{border:1px solid var(--linha);border-radius:14px}
+input,select{border:1px solid var(--linha);border-radius:var(--r-btn);padding:10px 12px;background:var(--sup2)}
+input:focus,select:focus{border-color:var(--texto)}
+label{text-transform:none;letter-spacing:0;font:600 .82rem var(--corpo);color:var(--cinza)}
+fieldset.formas legend{text-transform:none;letter-spacing:0;font-size:.85rem}
+.btn{border:0;border-radius:var(--r-btn);background:var(--forte);color:var(--forte-txt);box-shadow:none;text-transform:none;letter-spacing:0;font-size:.95rem}
+.btn.claro{border:1px solid var(--linha);background:var(--sup);color:var(--texto)}
+.registar button{border:0;border-radius:14px;box-shadow:var(--sombra-b);text-transform:none;letter-spacing:0}
+.registar button[aria-pressed="true"]{transform:none;box-shadow:0 0 0 3px var(--texto)}
+.mini button,.mini a{border:1px solid var(--linha);border-radius:var(--r-pill);background:var(--sup);text-transform:none;letter-spacing:0;font-size:.8rem}
+.tag,.estado{border-radius:6px}
+ul.lista{border-top:0;background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);padding:0 12px;box-shadow:var(--sombra-b)}
+ul.lista li:last-child{border-bottom:0}
+.vazio{border-radius:var(--r)}
+.venda-f .tirar{border:1px solid var(--linha);border-radius:var(--r-btn)}
+.progresso,.barra .tr{border:0;border-radius:999px;background:var(--sup2);overflow:hidden}
+textarea{border-radius:var(--r-btn)}
+footer{border-top:1px solid var(--linha)}
+/* números do dia e do mês em grelha bento: o primeiro é o cartão grande e escuro */
+.tres{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tres .num{padding:14px}
+.tres .num:first-child{grid-row:span 2;background:#141210;color:#F3EEE2;border-color:#141210;display:flex;flex-direction:column;justify-content:flex-end}
+.tres .num:first-child span{color:#B7AE9C}
+.tres .num:first-child b{font-size:1.9rem;font-weight:800;color:#F4C21B}
+.tres .num:first-child.bom b{color:#2FBF8A}.tres .num:first-child.mau b{color:#FF6B57}
+.num b{font-weight:800;font-size:1.25rem}
+.num span{text-transform:none;letter-spacing:0;font-size:.8rem}
+@media (max-width:420px){.num b{font-size:1.05rem}.tres .num:first-child b{font-size:1.5rem}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tres .num:first-child{background:#2A2620;border-color:#3A352C}}
+:root[data-theme="dark"] .tres .num:first-child{background:#2A2620;border-color:#3A352C}
+.link{min-height:44px;display:inline-flex;align-items:center}
 </style>
 <script src="../js/supabase.js"></script>
-<script src="../js/scof-nuvem.js?v=50feccfa"></script>
+<script src="../js/scof-nuvem.js?v=f1850303"></script>
 <link rel="stylesheet" href="../letras/letras.css">
 </head>
 <body>
@@ -242,7 +320,8 @@ details.ajuda ol{margin:8px 0 0;padding-left:20px;font-size:.92rem;display:grid;
   <nav class="abas" role="tablist" aria-label="Partes do caderno" id="abas">
     <button type="button" role="tab" id="t-hoje" aria-controls="p-hoje" aria-selected="true">Caderno</button>
     <button type="button" role="tab" id="t-agenda" aria-controls="p-agenda" aria-selected="false">Agenda</button>
-    <button type="button" role="tab" id="t-resumo" aria-controls="p-resumo" aria-selected="false">Resumo</button>
+    <button type="button" role="tab" id="t-produtos" aria-controls="p-produtos" aria-selected="false">Produtos</button>
+      <button type="button" role="tab" id="t-resumo" aria-controls="p-resumo" aria-selected="false">Resumo</button>
   </nav>
 
   <!-- CADERNO -->
@@ -310,7 +389,51 @@ details.ajuda ol{margin:8px 0 0;padding-left:20px;font-size:.92rem;display:grid;
     <div id="lista-ag"></div>
   </section>
 
-  <!-- RESUMO -->
+  <!-- PRODUTOS -->
+    <section class="painel" id="p-produtos" role="tabpanel" aria-labelledby="t-produtos" hidden>
+      <h1 class="titulo">Produtos</h1>
+      <p class="sub">Registe cada produto uma vez: como o compra, como o vende e quanto tem hoje.</p>
+      <details class="ajuda" id="ajuda-prod">
+        <summary>Como registar depressa</summary>
+        <ol>
+          <li>Escreva o nome e escolha em que se conta: unidades, kg, litros ou metros.</li>
+          <li>Diga como compra (ex.: saco de 25 kg) e quanto paga por cada um.</li>
+          <li>Diga como vende (ex.: ao kg e à chávena) e o preço. Pode ter várias formas.</li>
+          <li>Conte quanto tem hoje. Esta é a única contagem: a seguir, as vendas e as compras vão actualizar o stock.</li>
+        </ol>
+      </details>
+      <form class="cartao" id="f-prod" novalidate>
+        <div class="campos">
+          <label for="pr-nome">Produto<input id="pr-nome" type="text" maxlength="80" placeholder="Ex.: Arroz" autocomplete="off"></label>
+          <label for="pr-base">Conta-se em<select id="pr-base"><option value="unidade">Unidades</option><option value="kg">kg</option><option value="litro">Litros</option><option value="metro">Metros</option></select></label>
+          <label for="pr-marca">Marca (opcional)<input id="pr-marca" type="text" maxlength="60" placeholder="Ex.: Tio Lucas" autocomplete="off"></label>
+          <label for="pr-var">Tipo ou tamanho (opcional)<input id="pr-var" type="text" maxlength="60" placeholder="Ex.: agulha" autocomplete="off"></label>
+        </div>
+        <fieldset class="formas"><legend>Como compra</legend>
+          <div class="campos tres">
+            <label for="pr-cnome">Embalagem<input id="pr-cnome" type="text" maxlength="40" placeholder="Ex.: Saco" autocomplete="off"></label>
+            <label for="pr-cfac"><span id="pr-cfac-l">Quantos kg tem</span><input id="pr-cfac" type="number" inputmode="decimal" min="0" step="any" placeholder="1"></label>
+            <label for="pr-cpreco">Paga por cada (MZN)<input id="pr-cpreco" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></label>
+          </div>
+        </fieldset>
+        <fieldset class="formas"><legend>Como vende</legend>
+          <div id="pr-vendas"></div>
+          <div class="acoes"><button class="btn claro" type="button" id="pr-mais">+ Outra forma de vender</button></div>
+        </fieldset>
+        <div class="campos">
+          <label for="pr-qtd"><span id="pr-qtd-l">Quanto tem hoje</span><input id="pr-qtd" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+          <label for="pr-min"><span id="pr-min-l">Avisar abaixo de</span><input id="pr-min" type="number" inputmode="decimal" min="0" step="any" placeholder="Opcional"></label>
+          <label for="pr-cod">Código de barras (opcional)<input id="pr-cod" type="text" inputmode="numeric" maxlength="32" autocomplete="off"></label>
+        </div>
+        <div class="numeros" id="pr-previa" hidden aria-live="polite"></div>
+        <p class="erro" id="pr-erro" hidden></p>
+        <div class="acoes"><button class="btn" type="submit">Guardar produto</button></div>
+      </form>
+      <label for="pr-procura" class="procura">Procurar produto<input id="pr-procura" type="search" placeholder="Ex.: arroz" autocomplete="off"></label>
+      <div id="lista-prod"></div>
+    </section>
+
+    <!-- RESUMO -->
   <section class="painel" id="p-resumo" role="tabpanel" aria-labelledby="t-resumo" hidden>
     <h1 class="titulo">Resumo do mês</h1>
     <div class="bloqueado" id="r-bloq" hidden>
@@ -356,6 +479,6 @@ details.ajuda ol{margin:8px 0 0;padding-left:20px;font-size:.92rem;display:grid;
 <footer><div class="wrap">Caderno SCOF · protótipo · Sistema de Controlo Operacional e Financeiro. Os dados ficam cifrados neste aparelho com o seu PIN. Registo de gestão do próprio negócio; não substitui a contabilidade organizada nem as obrigações fiscais.</div></footer>
 
 <script src="../js/cerebro.js?v=44b4c471"></script>
-<script src="caderno.js?v=4bc57238"></script>
+<script src="caderno.js?v=03df471f"></script>
 </body>
 </html>
