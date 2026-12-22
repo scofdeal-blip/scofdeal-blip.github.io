@@ -231,10 +231,29 @@ footer{border-top:1px solid var(--linha)}
 @media (max-width:420px){.num b{font-size:1.05rem}.tres .num:first-child b{font-size:1.5rem}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tres .num:first-child{background:#2A2620;border-color:#3A352C}}
 :root[data-theme="dark"] .tres .num:first-child{background:#2A2620;border-color:#3A352C}
+/* botões rápidos, "para que é" e "mais detalhes" (produtos e serviços, 22/12/2026) */
+.rapidos-t{font:600 .82rem var(--corpo);color:var(--cinza);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips:empty{display:none}
+.chips button{min-height:44px;border:1px solid var(--linha);border-radius:999px;background:var(--sup);color:var(--texto);padding:6px 14px;font:600 .88rem var(--corpo);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--amarelo);color:#141210;border-color:var(--amarelo)}
+.chips .pr{font-weight:500;color:var(--cinza);margin-left:6px}
+.chips button[aria-pressed="true"] .pr{color:#141210}
+.para{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.para button{min-height:64px;border:1px solid var(--linha);border-radius:14px;background:var(--sup2);color:var(--texto);text-align:left;padding:10px 12px;cursor:pointer;font:inherit}
+.para button b{display:block;font-size:.95rem}
+.para button span{display:block;font-size:.78rem;color:var(--cinza)}
+.para button[aria-pressed="true"]{border:2px solid var(--texto);background:var(--sup)}
+details.mais{margin-top:12px;border:1px dashed var(--linha);border-radius:14px;padding:0 12px}
+details.ajuda summary{min-height:44px;display:flex;align-items:center}
+details.mais summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:.9rem;cursor:pointer}
+details.mais[open]{padding-bottom:12px}
+.campos .largo{grid-column:1/-1}
+@media (max-width:480px){#abas.cinco button{font-size:.68rem;padding:12px 1px;letter-spacing:0}}
 .link{min-height:44px;display:inline-flex;align-items:center}
 </style>
 <script src="../js/supabase.js"></script>
-<script src="../js/scof-nuvem.js?v=f1850303"></script>
+<script src="../js/scof-nuvem.js?v=41ad1bb5"></script>
 <link rel="stylesheet" href="../letras/letras.css">
 </head>
 <body>
@@ -320,6 +339,7 @@ footer{border-top:1px solid var(--linha)}
   <nav class="abas" role="tablist" aria-label="Partes do caderno" id="abas">
     <button type="button" role="tab" id="t-hoje" aria-controls="p-hoje" aria-selected="true">Caderno</button>
     <button type="button" role="tab" id="t-agenda" aria-controls="p-agenda" aria-selected="false">Agenda</button>
+    <button type="button" role="tab" id="t-servicos" aria-controls="p-servicos" aria-selected="false" hidden>Serviços</button>
     <button type="button" role="tab" id="t-produtos" aria-controls="p-produtos" aria-selected="false">Produtos</button>
       <button type="button" role="tab" id="t-resumo" aria-controls="p-resumo" aria-selected="false">Resumo</button>
   </nav>
@@ -345,6 +365,10 @@ footer{border-top:1px solid var(--linha)}
       <button type="button" class="b-fiado" data-tipo="fiado" aria-pressed="false">Por receber</button>
     </div>
     <form class="cartao" id="f-mov" novalidate>
+      <div id="rapidos" hidden>
+        <p class="rapidos-t" id="rapidos-t">Toque no que vendeu: o preço entra sozinho</p>
+        <div class="chips" id="rapidos-b" role="group" aria-labelledby="rapidos-t"></div>
+      </div>
       <div class="campos">
         <label for="m-valor">Valor (MZN)<input id="m-valor" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></label>
         <label for="m-data">Data<input id="m-data" type="date"></label>
@@ -389,25 +413,43 @@ footer{border-top:1px solid var(--linha)}
     <div id="lista-ag"></div>
   </section>
 
+  <!-- SERVIÇOS -->
+    <section class="painel" id="p-servicos" role="tabpanel" aria-labelledby="t-servicos" hidden>
+      <h1 class="titulo">Serviços</h1>
+      <p class="sub">O que faz para o cliente e quanto cobra. Escreve uma vez; depois, no Caderno, é só tocar.</p>
+      <form class="cartao" id="f-serv" novalidate>
+        <div class="chips" id="sv-sug" role="group" aria-label="Sugestões para o seu ramo"></div>
+        <div class="campos">
+          <label for="sv-nome">Serviço<input id="sv-nome" type="text" maxlength="50" placeholder="Ex.: Corte adulto" autocomplete="off"></label>
+          <label for="sv-preco">Preço (MZN)<input id="sv-preco" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></label>
+        </div>
+        <p class="erro" id="sv-erro" hidden></p>
+        <div class="acoes"><button class="btn" type="submit">Guardar serviço</button></div>
+      </form>
+      <div id="lista-serv"></div>
+    </section>
+
   <!-- PRODUTOS -->
     <section class="painel" id="p-produtos" role="tabpanel" aria-labelledby="t-produtos" hidden>
       <h1 class="titulo">Produtos</h1>
-      <p class="sub">Registe cada produto uma vez: como o compra, como o vende e quanto tem hoje.</p>
+      <p class="sub">O que compra: para vender ou para usar no trabalho. Registe uma vez.</p>
       <details class="ajuda" id="ajuda-prod">
         <summary>Como registar depressa</summary>
         <ol>
-          <li>Escreva o nome e escolha em que se conta: unidades, kg, litros ou metros.</li>
-          <li>Diga como compra (ex.: saco de 25 kg) e quanto paga por cada um.</li>
-          <li>Diga como vende (ex.: ao kg e à chávena) e o preço. Pode ter várias formas.</li>
-          <li>Conte quanto tem hoje. Esta é a única contagem: a seguir, as vendas e as compras vão actualizar o stock.</li>
+          <li>Diga se é para vender ou para usar no trabalho (lâminas, álcool, sacos).</li>
+          <li>Escreva o nome, como compra (ex.: caixa de 100) e quanto paga.</li>
+          <li>Se for para vender, diga o preço. O resto (marca, quanto tem) é opcional, em "Mais detalhes".</li>
         </ol>
       </details>
       <form class="cartao" id="f-prod" novalidate>
+        <p class="rapidos-t" id="pr-para-t">Para que é?</p>
+        <div class="para" role="group" aria-labelledby="pr-para-t">
+          <button type="button" data-para="vender" aria-pressed="true"><b>Para vender</b><span>o cliente leva</span></button>
+          <button type="button" data-para="usar" aria-pressed="false"><b>Para usar no trabalho</b><span>gasta-se a fazer o serviço</span></button>
+        </div>
+        <div class="chips" id="pr-sug" role="group" aria-label="Sugestões para o seu ramo"></div>
         <div class="campos">
-          <label for="pr-nome">Produto<input id="pr-nome" type="text" maxlength="80" placeholder="Ex.: Arroz" autocomplete="off"></label>
-          <label for="pr-base">Conta-se em<select id="pr-base"><option value="unidade">Unidades</option><option value="kg">kg</option><option value="litro">Litros</option><option value="metro">Metros</option></select></label>
-          <label for="pr-marca">Marca (opcional)<input id="pr-marca" type="text" maxlength="60" placeholder="Ex.: Tio Lucas" autocomplete="off"></label>
-          <label for="pr-var">Tipo ou tamanho (opcional)<input id="pr-var" type="text" maxlength="60" placeholder="Ex.: agulha" autocomplete="off"></label>
+          <label for="pr-nome" class="largo">Nome<input id="pr-nome" type="text" maxlength="80" placeholder="Toque acima ou escreva" autocomplete="off"></label>
         </div>
         <fieldset class="formas"><legend>Como compra</legend>
           <div class="campos tres">
@@ -416,20 +458,24 @@ footer{border-top:1px solid var(--linha)}
             <label for="pr-cpreco">Paga por cada (MZN)<input id="pr-cpreco" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></label>
           </div>
         </fieldset>
-        <fieldset class="formas"><legend>Como vende</legend>
+        <fieldset class="formas" id="pr-vende"><legend>Como vende</legend>
           <div id="pr-vendas"></div>
           <div class="acoes"><button class="btn claro" type="button" id="pr-mais">+ Outra forma de vender</button></div>
         </fieldset>
-        <div class="campos">
-          <label for="pr-qtd"><span id="pr-qtd-l">Quanto tem hoje</span><input id="pr-qtd" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
-          <label for="pr-min"><span id="pr-min-l">Avisar abaixo de</span><input id="pr-min" type="number" inputmode="decimal" min="0" step="any" placeholder="Opcional"></label>
-          <label for="pr-cod">Código de barras (opcional)<input id="pr-cod" type="text" inputmode="numeric" maxlength="32" autocomplete="off"></label>
-        </div>
+        <details class="mais" id="pr-mais-det"><summary>Mais detalhes (marca, quanto tem, aviso)</summary>
+          <div class="campos">
+            <label for="pr-base">Conta-se em<select id="pr-base"><option value="unidade">Unidades</option><option value="kg">kg</option><option value="litro">Litros</option><option value="metro">Metros</option></select></label>
+            <label for="pr-marca">Marca<input id="pr-marca" type="text" maxlength="60" placeholder="Opcional" autocomplete="off"></label>
+            <label for="pr-var">Tipo ou tamanho<input id="pr-var" type="text" maxlength="60" placeholder="Opcional" autocomplete="off"></label>
+            <label for="pr-qtd"><span id="pr-qtd-l">Quanto tem hoje</span><input id="pr-qtd" type="number" inputmode="decimal" min="0" step="any" placeholder="Opcional"></label>
+            <label for="pr-min"><span id="pr-min-l">Avisar abaixo de</span><input id="pr-min" type="number" inputmode="decimal" min="0" step="any" placeholder="Opcional"></label>
+            <label for="pr-cod">Código de barras<input id="pr-cod" type="text" inputmode="numeric" maxlength="32" autocomplete="off" placeholder="Opcional"></label>
+          </div>
+        </details>
         <div class="numeros" id="pr-previa" hidden aria-live="polite"></div>
         <p class="erro" id="pr-erro" hidden></p>
         <div class="acoes"><button class="btn" type="submit">Guardar produto</button></div>
       </form>
-      <label for="pr-procura" class="procura">Procurar produto<input id="pr-procura" type="search" placeholder="Ex.: arroz" autocomplete="off"></label>
       <div id="lista-prod"></div>
     </section>
 
@@ -479,6 +525,6 @@ footer{border-top:1px solid var(--linha)}
 <footer><div class="wrap">Caderno SCOF · protótipo · Sistema de Controlo Operacional e Financeiro. Os dados ficam cifrados neste aparelho com o seu PIN. Registo de gestão do próprio negócio; não substitui a contabilidade organizada nem as obrigações fiscais.</div></footer>
 
 <script src="../js/cerebro.js?v=44b4c471"></script>
-<script src="caderno.js?v=03df471f"></script>
+<script src="caderno.js?v=c200964d"></script>
 </body>
 </html>

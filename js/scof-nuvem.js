@@ -96,8 +96,10 @@
   function puxar(eid) {
     return Promise.all([tudo("movimentos", eid), tudo("agenda", eid),
       sb.from("stock_mensal").select("*").eq("empresa_id", eid).then(lancar),
-      tudo("produtos", eid), tudo("produto_formas", eid)])
-      .then(function (r) { return { mov: r[0], ag: r[1], stock: r[2] || [], prod: r[3] || [], formas: r[4] || [] }; });
+      tudo("produtos", eid), tudo("produto_formas", eid),
+      // serviços: se a tabela ainda não existir nesta base de dados, o resto continua a funcionar
+      tudo("servicos", eid).catch(function () { return null; })])
+      .then(function (r) { return { mov: r[0], ag: r[1], stock: r[2] || [], prod: r[3] || [], formas: r[4] || [], serv: r[5] }; });
   }
   // Inserir é seguro de repetir: se já lá estiver (código 23505), conta como feito.
   function inserir(tabela, linha) {
