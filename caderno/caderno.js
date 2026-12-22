@@ -407,11 +407,11 @@
     function linha(a,b){var l=el("div","l");l.appendChild(el("b",null,a));l.appendChild(el("span",null,b));box.appendChild(l)}
     if(p.compra){var eq=p.venda.filter(function(v){return v.fac!==1}).map(function(v){return qtdTxt(p.compra.fac/v.fac,"unidade").replace(/ unidades?$/,"")+" "+v.nome.toLowerCase()+(p.compra.fac/v.fac===1?"":"s")});
       linha("1 "+p.compra.nome.toLowerCase(),"= "+qtdTxt(p.compra.fac,p.base)+(eq.length?" = "+eq.join(" = "):""))}
-    if(custo!=null)linha(curto(custo)+" MZN","Custa-lhe "+mzn(custo)+" por "+BASE[p.base][0]+".");
+    if(custo!=null)linha("1 "+BASE[p.base][0],"Custa-lhe "+mzn(custo)+".");
     p.venda.forEach(function(v){
-      if(custo==null){linha(curto(v.preco)+" MZN",v.nome+": preço de venda.");return}
+      if(custo==null){linha(mzn(v.preco),v.nome+": preço de venda.");return}
       var m=C?C.margens(v.preco,custo*v.fac):{margem_bruta:v.preco-custo*v.fac,margem_bruta_pct:v.preco?(v.preco-custo*v.fac)/v.preco:0};
-      linha(Math.round(m.margem_bruta_pct*100)+"%",Math.abs(m.margem_bruta)<0.005?v.nome+" a "+curto(v.preco)+" MZN: não ganha nada, o preço é igual ao custo.":m.margem_bruta<0?v.nome+" a "+curto(v.preco)+" MZN: vende ABAIXO do custo, perde "+curto(-m.margem_bruta)+" MZN em cada.":v.nome+" a "+curto(v.preco)+" MZN: ficam "+mzn(m.margem_bruta)+" depois de pagar a mercadoria.");
+      linha(Math.round(m.margem_bruta_pct*100)+"%",Math.abs(m.margem_bruta)<0.005?v.nome+" a "+mzn(v.preco)+": não ganha nada, o preço é igual ao custo.":m.margem_bruta<0?v.nome+" a "+mzn(v.preco)+": vende ABAIXO do custo, perde "+mzn(-m.margem_bruta)+" em cada.":v.nome+" a "+mzn(v.preco)+": ficam "+mzn(m.margem_bruta)+" depois de pagar a mercadoria.");
     });
     if(p.stock!=null)linha(qtdTxt(p.stock,p.base),"Tem hoje"+(custo!=null?", que lhe custaram "+mzn(p.stock*custo)+".":"."));
   }
@@ -492,9 +492,19 @@
       p.venda.forEach(function(v,k){o.push({k:"p"+p.id+"-"+k,nome:p.nome+(p.venda.length>1||v.nome.toLowerCase()!=="unidade"?" ("+v.nome.toLowerCase()+")":""),preco:v.preco,cat:"Produtos"})})});
     return o.slice(0,24);
   }
+  // na despesa: o que costuma comprar (o preço da última compra registada no produto)
+  function opcoesCompra(){
+    return dados.prod.filter(function(p){return!p.inactivo&&p.compra&&p.compra.preco>0})
+      .sort(function(a,b){return((a.para==="usar")-(b.para==="usar"))||a.nome.localeCompare(b.nome,"pt")})
+      .map(function(p){var emb=(p.compra.nome||"unidade").toLowerCase();
+        return{k:"c"+p.id,nome:p.nome+" ("+emb+")",preco:p.compra.preco,cat:p.para==="usar"?"Matéria-prima":"Compras de mercadoria"}}).slice(0,24);
+  }
   function desenharRapidos(){
     var box=document.getElementById("rapidos"),c=document.getElementById("rapidos-b");if(!box)return;
-    var o=tipo==="despesa"?[]:opcoesRapidas();c.textContent="";box.hidden=!o.length;
+    var o=tipo==="despesa"?opcoesCompra():opcoesRapidas();c.textContent="";box.hidden=!o.length;
+    document.getElementById("rapidos-t").textContent=tipo==="despesa"?"Toque no que comprou: o preço entra sozinho":"Toque no que vendeu: o preço entra sozinho";
+    var g=SUG[ramoIdx()]||{},ex=tipo==="despesa"?(g.u&&g.u[0]?"compra de "+g.u[0].toLowerCase():"compra de mercadoria"):(g.s&&g.s[0]?g.s[0]:g.v&&g.v[0]?"2 "+g.v[0].toLowerCase():"2 sacos de arroz");
+    document.getElementById("m-desc").placeholder="Ex.: "+ex;
     o.forEach(function(x){var b=el("button");b.type="button";b.setAttribute("aria-pressed",String(rapidoSel===x.k));
       b.appendChild(document.createTextNode(x.nome));b.appendChild(el("span","pr",curto(x.preco)));
       b.addEventListener("click",function(){
