@@ -233,6 +233,10 @@ footer{border-top:1px solid var(--linha)}
 :root[data-theme="dark"] .tres .num:first-child{background:#2A2620;border-color:#3A352C}
 /* botões rápidos, "para que é" e "mais detalhes" (produtos e serviços, 22/12/2026) */
 .rapidos-t{font:600 .82rem var(--corpo);color:var(--cinza);margin:0 0 6px}
+.trans-q{border:1px solid var(--linha);border-radius:14px;padding:8px 12px 10px;margin:0 0 10px}
+.trans-q legend{font-weight:700;padding:0 6px}
+.trans-q label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;color:var(--texto)}
+.trans-q input{width:22px;height:22px;min-height:0;flex:none}
 .nota-ramo{background:var(--sup2);border-radius:12px;padding:10px 12px;font-size:.86rem;margin:0 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .chips:empty{display:none}
@@ -359,6 +363,13 @@ details.mais[open]{padding-bottom:12px}
       </ol>
     </details>
     <div class="tres" id="tres-hoje"></div>
+    <section class="cartao" id="trans-cfg" aria-labelledby="trans-t" hidden>
+      <h2 class="dia" id="trans-t">Para ver os botões certos</h2>
+      <fieldset class="trans-q"><legend id="trans-q1"></legend><div id="trans-ops"></div></fieldset>
+      <fieldset class="trans-q"><legend>Quem regista?</legend><div id="trans-pap"></div></fieldset>
+      <p class="erro" id="trans-erro" hidden></p>
+      <div class="acoes"><button class="btn" type="button" id="trans-ok">Guardar</button></div>
+    </section>
 
     <div class="registar" role="group" aria-label="O que aconteceu">
       <button type="button" class="b-venda" data-tipo="venda" aria-pressed="true">+ Venda</button>
@@ -366,6 +377,7 @@ details.mais[open]{padding-bottom:12px}
       <button type="button" class="b-fiado" data-tipo="fiado" aria-pressed="false">Por receber</button>
     </div>
     <form class="cartao" id="f-mov" novalidate>
+      <button class="link" type="button" id="trans-mudar" hidden>Mudar o tipo de transporte</button>
       <div id="rapidos" hidden>
         <p class="rapidos-t" id="rapidos-t">Toque no que vendeu: o preço entra sozinho</p>
         <div class="chips" id="rapidos-b" role="group" aria-labelledby="rapidos-t"></div>
@@ -526,8 +538,8 @@ details.mais[open]{padding-bottom:12px}
 </main>
 <footer><div class="wrap">Caderno SCOF · protótipo · Sistema de Controlo Operacional e Financeiro. Os dados ficam cifrados neste aparelho com o seu PIN. Registo de gestão do próprio negócio; não substitui a contabilidade organizada nem as obrigações fiscais.</div></footer>
 
-<script src="../lib/ramos.js?v=54d32a6a"></script>
+<script src="../lib/ramos.js?v=6476bba2"></script>
 <script src="../js/cerebro.js?v=44b4c471"></script>
-<script src="caderno.js?v=f254ec02"></script>
+<script src="caderno.js?v=94ba9474"></script>
 </body>
 </html>
