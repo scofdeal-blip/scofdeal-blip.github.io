@@ -58,7 +58,7 @@
   function novaSenha(senha) { return sb.auth.updateUser({ password: senha }).then(lancar); }
   // Entrar com Google (OAuth). Só aparece no Caderno quando GOOGLE_LIGADO = true, depois de configurado
   // na Google Cloud e na Supabase (Authentication > Providers > Google). Volta para a mesma página.
-  var GOOGLE_LIGADO = false;
+  var GOOGLE_LIGADO = true;
   function entrarGoogle() {
     return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } }).then(lancar);
   }
