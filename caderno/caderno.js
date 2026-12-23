@@ -4,11 +4,14 @@
 (function(){
   var CHAVE="caderno-scof-v1";
   var N=window.SCOF_NUVEM||null,conta=null;
-  var RAMOS=[["Mercearia, loja ou banca de mercado","com",0],["Grossista ou distribuidor","com",0],["Salão, barbearia ou estética","ser",1],
+  // lista única de ramos: montra/lib/ramos.js (a posição de cada ramo nunca muda: os Cadernos guardam o número)
+  var RD=window.SCOF_RAMOS||[];
+  var RAMOS0=[["Mercearia, loja ou banca de mercado","com",0],["Grossista ou distribuidor","com",0],["Salão, barbearia ou estética","ser",1],
     ["Oficina (auto, motas, electrónica)","ser",1],["Alfaiataria, costura ou calçado","ser",1],["Restaurante, barraca de comida ou take-away","res",1],
     ["Alojamento, hotelaria ou turismo","res",1],["Machamba, criação de animais ou pesca","agr",0],["Moagem e agro-processamento","agr",0],
     ["Construção, serralharia ou carpintaria","con",1],["Transporte (chapa, txopela, mota-táxi, carga)","tra",0],["Explicações, escolinha ou formação","ser",1],
     ["Clínica, consultório ou farmácia","ser",1],["Papelaria, cópias e serviços digitais","ser",0],["Indústria ou fábrica","ind",0],["Outro","out",0]];
+  var RAMOS=RD.length?RD.map(function(r){return[r.n,r.cod,r.ag]}):RAMOS0;
   var CATS={venda:["Produtos","Serviços","Encomendas","Revenda a outros comerciantes","Outras vendas"],
     despesa:["Compras de mercadoria","Matéria-prima","Renda","Energia (EDM/Credelec) e água","Combustível e transporte","Salários e ajudantes","INSS",
       "Comunicações e internet","Impostos (ISPC, IVA, IRPS)","Taxas municipais e licenças","Comissões M-Pesa, e-Mola e banco","Manutenção e reparações",
@@ -17,23 +20,9 @@
     fiado:["Produtos","Serviços","Encomendas"]};
   // saídas de dinheiro que NÃO são custo do mês (vão para casa, poupança, dívida ou património)
   var NAO_CUSTO=["Levantamento do dono (uso pessoal)","Xitique / poupança","Pagamento de empréstimo (capital)","Compra de equipamento"];
-  // sugestões por ramo (o índice segue RAMOS): v = para vender, u = para usar no trabalho, s = serviços
-  var SUG=[{v:["Arroz","Açúcar","Óleo","Farinha de milho","Sabão","Refresco"],u:["Sacos de plástico","Papel de embrulho"]},
-    {v:["Arroz","Açúcar","Óleo","Farinha de milho","Sabão"],u:["Sacos de plástico"]},
-    {v:["Gel","Pomada","Champô","Creme"],u:["Lâminas","Álcool","Gel","Talco","Toalhas descartáveis","Luvas"],s:["Corte adulto","Corte criança","Barba","Tranças","Manicure","Pedicure"]},
-    {v:["Pneus","Óleo de motor","Peças"],u:["Lixa","Massa","Desengordurante","Panos"],s:["Mudança de óleo","Diagnóstico","Reparação","Lavagem"]},
-    {v:["Tecido","Botões","Fecho"],u:["Linhas","Agulhas","Cola"],s:["Bainha","Ajuste","Costura de vestido","Reparação de sapato"]},
-    {v:["Refresco","Água","Cerveja","Pão"],u:["Arroz","Óleo","Carvão","Gás","Embalagens take-away"],s:["Prato do dia","Frango com batata","Entrega"]},
-    {v:["Água","Refresco"],u:["Sabão","Detergente","Papel higiénico"],s:["Quarto por noite","Pequeno-almoço","Lavandaria"]},
-    {v:["Milho","Feijão","Tomate","Ovos","Frango"],u:["Sementes","Adubo","Ração","Vacinas"]},
-    {v:["Farinha de milho","Farelo"],u:["Sacos","Combustível"],s:["Moagem por lata"]},
-    {v:["Portas","Janelas","Grades"],u:["Cimento","Varão","Eléctrodos","Tinta","Pregos"],s:["Mão-de-obra por dia","Instalação","Reparação"]},
-    {v:[],u:["Combustível","Óleo de motor","Pneus"],s:["Viagem","Frete","Carga"]},
-    {v:["Cadernos","Livros"],u:["Papel","Marcadores"],s:["Explicação por mês","Aula particular","Inscrição"]},
-    {v:["Medicamentos"],u:["Luvas","Algodão","Álcool","Seringas"],s:["Consulta","Curativo","Análise"]},
-    {v:["Canetas","Cadernos","Envelopes"],u:["Papel A4","Tinteiro","Toner"],s:["Cópia","Impressão","Digitalização","Plastificação"]},
-    {v:[],u:["Matéria-prima","Embalagens"]},{v:[],u:[]}];
-  var RAMOS_SERV=[2,3,4,5,6,9,10,11,12,13];
+  // sugestões por ramo (vêm de montra/lib/ramos.js): v = para vender, u = para usar no trabalho, s = serviços, d = despesas habituais
+  var SUG=RD.map(function(r){return{v:r.v||[],u:r.u||[],s:r.s||[],d:r.d||[],nota:r.nota||""}});
+  var RAMOS_SERV=[];RAMOS.forEach(function(r,k){if(["ser","res","con","tra"].indexOf(r[1])>=0)RAMOS_SERV.push(k)});
   var PAG=["Dinheiro","M-Pesa","e-Mola","mKesh","POS / cartão","Transferência bancária","Cheque","Troca de produtos"];
   function hojeISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
   function addDias(iso,n){var d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
@@ -63,13 +52,13 @@
       {id:id(),data:h,hora:"14:30",cliente:"Celina",tel:"",serv:"Manicure",valor:350,estado:"marcado",ex:true},
       {id:id(),data:o,hora:"11:00",cliente:"Rosa",tel:"",serv:"Tranças",valor:800,estado:"feito",ex:true},
       {id:id(),data:a,hora:"09:00",cliente:"Joana",tel:"",serv:"Corte",valor:250,estado:"faltou",ex:true}],
-    prod:RAMOS_SERV.indexOf(ri)>=0?[
+    prod:ri===2?[
       {id:id(),para:"vender",nome:"Gel",marca:"",variacao:"",base:"unidade",compra:{nome:"Caixa",fac:12,preco:1440},venda:[{nome:"Unidade",fac:1,preco:200}],stock:8,minimo:3,ex:true},
       {id:id(),para:"usar",nome:"Lâminas",marca:"",variacao:"",base:"unidade",compra:{nome:"Caixa",fac:100,preco:450},venda:[],stock:60,minimo:20,ex:true}]:[
       {id:id(),nome:"Arroz",marca:"Tio Lucas",variacao:"agulha",base:"kg",compra:{nome:"Saco",fac:25,preco:1350},venda:[{nome:"kg",fac:1,preco:70},{nome:"Chávena",fac:0.25,preco:20}],stock:75,minimo:25,ex:true},
       {id:id(),nome:"Óleo",marca:"Fula",variacao:"1 litro",base:"unidade",compra:{nome:"Caixa",fac:12,preco:1500},venda:[{nome:"Unidade",fac:1,preco:145}],stock:18,minimo:6,ex:true},
       {id:id(),nome:"Açúcar",marca:"",variacao:"castanho",base:"kg",compra:{nome:"Saco",fac:10,preco:780},venda:[{nome:"kg",fac:1,preco:90}],stock:8,minimo:10,ex:true}],
-    serv:RAMOS_SERV.indexOf(ri)>=0?[{id:id(),nome:"Corte adulto",preco:200,ex:true},{id:id(),nome:"Barba",preco:100,ex:true},{id:id(),nome:"Tranças",preco:800,ex:true}]:[]};
+    serv:ri===2?[{id:id(),nome:"Corte adulto",preco:200,ex:true},{id:id(),nome:"Barba",preco:100,ex:true},{id:id(),nome:"Tranças",preco:800,ex:true}]:[]};
   }
 
   function prepararDados(d){
@@ -184,8 +173,10 @@
 
   // ---------- primeira vez ----------
   var selRamo=document.getElementById("p-ramo");
-  RAMOS.forEach(function(r,i){var o=el("option",null,r[0]);o.value=i;selRamo.appendChild(o)});
-  var NOMES_EX=["Mercearia Boa Esperança","Armazém Nkomati Comercial","Salão Mamana Beleza","Oficina Auto Mabote","Alfaiataria Capulana Chic","Restaurante Sabor a Matapa","Condomínio Xiluva","Machamba Ntsako","Moagem Kanimambo","Serralharia Força Unida","Transportes Tsakane","Centro de Explicações Saber Mais","Farmácia Vida Nova","Reprografia Luz Digital","Fábrica de Blocos Unidade","O nome do seu negócio"];
+  (window.SCOF_RAMOS_ORDEM&&RD.length?window.SCOF_RAMOS_ORDEM:[[null,RAMOS.map(function(r,i){return i})]]).forEach(function(g){
+    var dono=selRamo;if(g[0]){dono=el("optgroup");dono.label=g[0];selRamo.appendChild(dono)}
+    g[1].forEach(function(i){var o=el("option",null,RAMOS[i][0]);o.value=i;dono.appendChild(o)})});
+  var NOMES_EX=["Mercearia Boa Esperança","Armazém Nkomati Comercial","Salão Mamana Beleza","Oficina Auto Mabote","Alfaiataria Capulana Chic","Restaurante Sabor a Matapa","Condomínio Xiluva","Machamba Ntsako","Moagem Kanimambo","Serralharia Força Unida","Transportes Tsakane","Centro de Explicações Saber Mais","Farmácia Vida Nova","Reprografia Luz Digital","Fábrica de Blocos Unidade","O nome do seu negócio","Bar Esquina do Bairro","Ferragem Construir Bem","Revenda Mamã Rosa","Loja Virtual Xirico","Tech Maputo Soluções","Estúdio Criativo Mavalane","Eventos Kanimambo","Ana Muianga, tradutora","Lavandaria Limpeza Total","Funerária Paz e Respeito","Gás e Água do Bairro","Ginásio Força Total"];
   function exNome(){var n=NOMES_EX[+selRamo.value]||NOMES_EX[0];document.getElementById("p-nome").placeholder=/^O nome/.test(n)?n:"Ex.: "+n}
   selRamo.addEventListener("change",function(){document.getElementById("pf-agenda").checked=!!RAMOS[selRamo.value][2];exNome()});
   function mostrarBoas(editar){
@@ -497,24 +488,27 @@
     return dados.prod.filter(function(p){return!p.inactivo&&p.compra&&p.compra.preco>0})
       .sort(function(a,b){return((a.para==="usar")-(b.para==="usar"))||a.nome.localeCompare(b.nome,"pt")})
       .map(function(p){var emb=(p.compra.nome||"unidade").toLowerCase();
-        return{k:"c"+p.id,nome:p.nome+" ("+emb+")",preco:p.compra.preco,cat:p.para==="usar"?"Matéria-prima":"Compras de mercadoria"}}).slice(0,24);
+        return{k:"c"+p.id,nome:p.nome+" ("+emb+")",preco:p.compra.preco,cat:p.para==="usar"?"Matéria-prima":"Compras de mercadoria"}})
+      .concat(((SUG[ramoIdx()]||{}).d||[]).map(function(x,k){return{k:"d"+k,nome:x[0],preco:null,cat:x[1]}})).slice(0,24);
   }
   function desenharRapidos(){
     var box=document.getElementById("rapidos"),c=document.getElementById("rapidos-b");if(!box)return;
     var o=tipo==="despesa"?opcoesCompra():opcoesRapidas();c.textContent="";box.hidden=!o.length;
-    document.getElementById("rapidos-t").textContent=tipo==="despesa"?"Toque no que comprou: o preço entra sozinho":"Toque no que vendeu: o preço entra sozinho";
+    document.getElementById("rapidos-t").textContent=tipo==="despesa"?"Toque no que pagou: o nome e a categoria entram sozinhos":"Toque no que vendeu: o preço entra sozinho";
+    var nr=document.getElementById("nota-ramo"),nt=(SUG[ramoIdx()]||{}).nota;if(nr){nr.hidden=!nt;nr.textContent=nt||""}
     var g=SUG[ramoIdx()]||{},ex=tipo==="despesa"?(g.u&&g.u[0]?"compra de "+g.u[0].toLowerCase():"compra de mercadoria"):(g.s&&g.s[0]?g.s[0]:g.v&&g.v[0]?"2 "+g.v[0].toLowerCase():"2 sacos de arroz");
     document.getElementById("m-desc").placeholder="Ex.: "+ex;
     o.forEach(function(x){var b=el("button");b.type="button";b.setAttribute("aria-pressed",String(rapidoSel===x.k));
-      b.appendChild(document.createTextNode(x.nome));b.appendChild(el("span","pr",curto(x.preco)));
+      b.appendChild(document.createTextNode(x.nome));if(x.preco!=null)b.appendChild(el("span","pr",curto(x.preco)));
       b.addEventListener("click",function(){
         rapidoSel=rapidoSel===x.k?null:x.k;
-        document.getElementById("m-valor").value=rapidoSel?x.preco:"";document.getElementById("m-desc").value=rapidoSel?x.nome.slice(0,60):"";
+        document.getElementById("m-valor").value=rapidoSel&&x.preco!=null?x.preco:"";document.getElementById("m-desc").value=rapidoSel?x.nome.slice(0,60):"";
         if(rapidoSel){var cs=document.getElementById("m-cat");for(var i=0;i<cs.options.length;i++)if(cs.options[i].value===x.cat)cs.selectedIndex=i}
-        desenharRapidos();var f=c.querySelector('[aria-pressed="true"]');if(f)f.focus()});
+        desenharRapidos();if(rapidoSel&&x.preco==null){document.getElementById("m-valor").focus();return}var f=c.querySelector('[aria-pressed="true"]');if(f)f.focus()});
       c.appendChild(b)});
   }
-  ["m-valor","m-desc"].forEach(function(k){document.getElementById(k).addEventListener("input",function(){if(rapidoSel){rapidoSel=null;desenharRapidos()}})});
+  // escrever à mão desliga o botão; o valor só desliga se o botão trazia preço (as despesas habituais não trazem)
+  ["m-valor","m-desc"].forEach(function(k){document.getElementById(k).addEventListener("input",function(){if(rapidoSel&&(k==="m-desc"||rapidoSel.charAt(0)!=="d")){rapidoSel=null;desenharRapidos()}})});
 
   function barras(alvo,pares,cor){
     var c=document.getElementById(alvo);c.textContent="";
@@ -670,6 +664,7 @@
   function aplicarPerfilNuvem(){
     var e=conta.empresa,i=-1;
     RAMOS.forEach(function(r,k){if(i<0&&r[0]===e.ramo)i=k});
+    if(i<0)RD.forEach(function(r,k){if(i<0&&(r.m||[]).indexOf(e.ramo)>=0)i=k});
     if(i<0)RAMOS.forEach(function(r,k){if(i<0&&r[1]===e.ramo_codigo)i=k});
     if(i<0)i=RAMOS.length-1;
     dados.perfil={nome:e.nome,ramoIdx:i,ramo:RAMOS[i][0],codigo:e.ramo_codigo,agenda:!!e.usa_agenda,criado:String(e.criado_em||HOJE).slice(0,10)};

@@ -233,6 +233,7 @@ footer{border-top:1px solid var(--linha)}
 :root[data-theme="dark"] .tres .num:first-child{background:#2A2620;border-color:#3A352C}
 /* botões rápidos, "para que é" e "mais detalhes" (produtos e serviços, 22/12/2026) */
 .rapidos-t{font:600 .82rem var(--corpo);color:var(--cinza);margin:0 0 6px}
+.nota-ramo{background:var(--sup2);border-radius:12px;padding:10px 12px;font-size:.86rem;margin:0 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .chips:empty{display:none}
 .chips button{min-height:44px;border:1px solid var(--linha);border-radius:999px;background:var(--sup);color:var(--texto);padding:6px 14px;font:600 .88rem var(--corpo);cursor:pointer}
@@ -369,6 +370,7 @@ details.mais[open]{padding-bottom:12px}
         <p class="rapidos-t" id="rapidos-t">Toque no que vendeu: o preço entra sozinho</p>
         <div class="chips" id="rapidos-b" role="group" aria-labelledby="rapidos-t"></div>
       </div>
+      <p class="nota-ramo" id="nota-ramo" hidden></p>
       <div class="campos">
         <label for="m-valor">Valor (MZN)<input id="m-valor" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></label>
         <label for="m-data">Data<input id="m-data" type="date"></label>
@@ -524,7 +526,8 @@ details.mais[open]{padding-bottom:12px}
 </main>
 <footer><div class="wrap">Caderno SCOF · protótipo · Sistema de Controlo Operacional e Financeiro. Os dados ficam cifrados neste aparelho com o seu PIN. Registo de gestão do próprio negócio; não substitui a contabilidade organizada nem as obrigações fiscais.</div></footer>
 
+<script src="../lib/ramos.js?v=533b48f6"></script>
 <script src="../js/cerebro.js?v=44b4c471"></script>
-<script src="caderno.js?v=d718161d"></script>
+<script src="caderno.js?v=f254ec02"></script>
 </body>
 </html>
