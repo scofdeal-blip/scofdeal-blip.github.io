@@ -20,6 +20,7 @@
     var c = String((e && (e.code || e.error_code)) || "");
     if (/failed to fetch|network|load failed|networkerror/i.test(m)) return "Sem ligação à internet. Tente de novo quando tiver rede.";
     if (/invalid login credentials/i.test(m)) return "Email ou palavra-passe errados.";
+    if (/provider is not enabled|unsupported provider/i.test(m)) return "A entrada com Google ainda não está ligada. Entre com o email e a palavra-passe.";
     if (/email not confirmed/i.test(m)) return "Ainda não confirmou o email. Abra o email que lhe enviámos e carregue no link.";
     if (/already registered|already been registered|user_already_exists/i.test(m + c)) return "Este email já tem conta. Entre no Caderno com a sua palavra-passe.";
     if (/password should be|weak_password|at least/i.test(m + c)) return "A palavra-passe é fraca. Use pelo menos 8 caracteres, com letras e números.";
@@ -55,6 +56,12 @@
   function sair() { return sb.auth.signOut().then(function () {}, function () {}); }
   function recuperar(email, voltarPara) { return sb.auth.resetPasswordForEmail(email, { redirectTo: voltarPara }).then(lancar); }
   function novaSenha(senha) { return sb.auth.updateUser({ password: senha }).then(lancar); }
+  // Entrar com Google (OAuth). Só aparece no Caderno quando GOOGLE_LIGADO = true, depois de configurado
+  // na Google Cloud e na Supabase (Authentication > Providers > Google). Volta para a mesma página.
+  var GOOGLE_LIGADO = false;
+  function entrarGoogle() {
+    return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } }).then(lancar);
+  }
   function sessao() { return sb.auth.getSession().then(function (r) { return (r && r.data && r.data.session) || null; }); }
   function aoMudarConta(cb) { sb.auth.onAuthStateChange(function (ev, s) { cb(ev, s); }); }
 
@@ -116,7 +123,7 @@
 
   window.SCOF_NUVEM = {
     sb: sb, erroPT: erroPT, veioRecuperar: veioRecuperar,
-    criarConta: criarConta, entrar: entrar, sair: sair, recuperar: recuperar, novaSenha: novaSenha,
+    criarConta: criarConta, entrar: entrar, entrarGoogle: entrarGoogle, google: GOOGLE_LIGADO, sair: sair, recuperar: recuperar, novaSenha: novaSenha,
     sessao: sessao, aoMudarConta: aoMudarConta,
     minhaEmpresa: minhaEmpresa, criarEmpresaDoPedido: criarEmpresaDoPedido, actualizarPerfil: actualizarPerfil,
     puxar: puxar, inserir: inserir, actualizar: actualizar, gravarStock: gravarStock

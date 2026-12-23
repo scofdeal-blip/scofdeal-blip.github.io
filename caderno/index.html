@@ -237,6 +237,10 @@ footer{border-top:1px solid var(--linha)}
 .trans-q legend{font-weight:700;padding:0 6px}
 .trans-q label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;color:var(--texto)}
 .trans-q input{width:22px;height:22px;min-height:0;flex:none}
+.ou{display:flex;align-items:center;gap:10px;color:var(--cinza);font-size:.85rem;margin:14px 0 10px}.ou::before,.ou::after{content:"";flex:1;border-top:1px solid var(--linha)}
+.largo-btn{width:100%}
+.pico{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--sup2);font-weight:600;font-size:.92rem}
+.pico b{font-weight:800}
 .nota-ramo{background:var(--sup2);border-radius:12px;padding:10px 12px;font-size:.86rem;margin:0 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .chips:empty{display:none}
@@ -258,7 +262,7 @@ details.mais[open]{padding-bottom:12px}
 .link{min-height:44px;display:inline-flex;align-items:center}
 </style>
 <script src="../js/supabase.js"></script>
-<script src="../js/scof-nuvem.js?v=41ad1bb5"></script>
+<script src="../js/scof-nuvem.js?v=f49032f3"></script>
 <link rel="stylesheet" href="../letras/letras.css">
 </head>
 <body>
@@ -299,6 +303,7 @@ details.mais[open]{padding-bottom:12px}
     </div>
     <p class="erro" id="c-erro" role="alert" hidden></p>
     <div class="acoes"><button class="btn" type="submit" id="c-ok">Entrar</button><button class="btn claro" type="button" id="c-voltar" hidden>Voltar</button></div>
+    <div id="c-google-box" hidden><p class="ou" aria-hidden="true">ou</p><button class="btn claro largo-btn" type="button" id="c-google">Entrar com Google</button></div>
     <button class="link" type="button" id="c-esqueci">Esqueci a palavra-passe</button>
     <button class="link" type="button" id="c-tenho-codigo" hidden>Já recebi um código</button>
     <p class="nota" id="c-sem-conta">Ainda não tem conta? <a href="../#pedido">Faça o pedido na montra</a>.</p>
@@ -396,6 +401,7 @@ details.mais[open]{padding-bottom:12px}
       </div>
       <p class="erro" id="m-erro" hidden></p>
       <div class="acoes"><button class="btn" type="submit" id="m-gravar">Registar venda</button></div>
+      <p class="pico" id="m-pico" role="status" hidden></p>
     </form>
     <div id="lista-mov"></div>
   </section>
@@ -540,6 +546,6 @@ details.mais[open]{padding-bottom:12px}
 
 <script src="../lib/ramos.js?v=6476bba2"></script>
 <script src="../js/cerebro.js?v=44b4c471"></script>
-<script src="caderno.js?v=94ba9474"></script>
+<script src="caderno.js?v=d719ef3f"></script>
 </body>
 </html>

@@ -253,7 +253,23 @@
       fact:document.getElementById("m-fact").checked,nfact:limpo(document.getElementById("m-nfact").value,20),criado:new Date().toISOString()});
     pendente("mov+",dados.mov[dados.mov.length-1].id);
     rapidoSel=null;guardar();["m-valor","m-desc","m-cliente","m-forn","m-nfact"].forEach(function(x){document.getElementById(x).value=""});document.getElementById("m-fact").checked=false;desenhar();
+    picoFim(tipo,d);
   });
+  // "pico e fim": cada registo termina com uma frase curta sobre o dia, para dar vontade de voltar
+  var picoT=null;
+  function picoFim(t,d){
+    var el2=document.getElementById("m-pico");if(!el2)return;
+    var act=activos(),soma=function(l){return l.reduce(function(s,m){return s+m.valor},0)},txt;
+    if(d!==HOJE){txt="Registado em "+d.split("-").reverse().join("/")+"."}
+    else if(t==="venda"){var vs=act.filter(function(m){return m.data===HOJE&&m.tipo==="venda"});
+      txt="Registado. Hoje já entraram <b>"+mzn(soma(vs))+"</b> em "+vs.length+(vs.length===1?" venda.":" vendas.")}
+    else if(t==="despesa"){var ds=act.filter(function(m){return m.data===HOJE&&m.tipo==="despesa"&&NAO_CUSTO.indexOf(m.cat)<0});
+      txt="Registado. Hoje saíram <b>"+mzn(soma(ds))+"</b> em despesas."}
+    else{var pr=act.filter(function(m){return m.tipo==="fiado"&&!m.pago});
+      var cls={};pr.forEach(function(m){cls[(m.cliente||"").toLowerCase()]=1});var nc=Object.keys(cls).length;
+      txt="Registado. Tem <b>"+mzn(soma(pr))+"</b> por receber de "+nc+(nc===1?" cliente.":" clientes.")}
+    el2.innerHTML=txt;el2.hidden=false;clearTimeout(picoT);picoT=setTimeout(function(){el2.hidden=true},8000);
+  }
 
   document.getElementById("f-ag").addEventListener("submit",function(e){
     e.preventDefault();var er=document.getElementById("a-erro");er.hidden=true;
@@ -834,6 +850,9 @@
     return N.erroPT(e);
   }
   var modoConta="entrar";
+  var bG=document.getElementById("c-google");if(bG)bG.addEventListener("click",function(){
+    if(!N||!N.entrarGoogle)return;bG.disabled=true;erroConta("A abrir a Google...");
+    N.entrarGoogle().catch(function(e){bG.disabled=false;erroConta(N.erroPT?N.erroPT(e):"Não foi possível entrar com a Google.")})});
   function mostrarConta(modo,nota){
     modoConta=modo;["boas","pin","app","espera"].forEach(function(x){document.getElementById(x).hidden=true});
     document.getElementById("conta").hidden=false;document.getElementById("trancar").hidden=true;
@@ -851,6 +870,7 @@
     document.getElementById("c-senha-txt").textContent=novaSenha?"Palavra-passe nova":"Palavra-passe";
     document.getElementById("c-senha").autocomplete=novaSenha?"new-password":"current-password";
     document.getElementById("c-ok").textContent=modo==="entrar"?"Entrar":modo==="recuperar"?"Enviar código":"Guardar palavra-passe";
+    document.getElementById("c-google-box").hidden=!(modo==="entrar"&&N&&N.google);
     document.getElementById("c-esqueci").hidden=modo!=="entrar";document.getElementById("c-voltar").hidden=modo!=="recuperar"&&modo!=="codigo";
     document.getElementById("c-tenho-codigo").hidden=modo!=="recuperar";
     document.getElementById("c-sem-conta").hidden=modo!=="entrar";
