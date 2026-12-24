@@ -119,6 +119,9 @@
     var criar=modo!=="entrar",temEx=dados.mov.some(function(m){return m.ex});
     document.getElementById("pin-titulo").textContent=modo==="entrar"?"Entrar no caderno":modo==="mudar"?"Mudar o PIN":"Crie o seu PIN";
     document.getElementById("pin-nota").textContent=nota||(criar?"Escolha 6 números. O PIN tranca o caderno neste aparelho. Não o diga a ninguém: nem o SCOF o conhece, por isso não o conseguimos recuperar.":"Escreva o seu PIN para abrir o caderno.");
+    var esc=document.getElementById("pin-escolha");if(esc){esc.hidden=!(modo==="criar"&&N&&conta&&conta.empresa);
+      esc.querySelectorAll("input").forEach(function(r){r.checked=false});
+      document.getElementById("pin-conselho").textContent="Os seus registos estão na conta da empresa: voltam a aparecer seja qual for o PIN."}
     document.getElementById("pin-1-txt").textContent=modo==="mudar"?"PIN novo":"PIN";
     document.getElementById("pin-0-l").hidden=modo!=="mudar";document.getElementById("pin-2-l").hidden=!criar;
     document.getElementById("pin-ok").textContent=modo==="entrar"?"Entrar":"Guardar PIN";
@@ -159,6 +162,10 @@
     }).then(function(){ok.disabled=false;erroPin("");iniciar()})
       .catch(function(){ok.disabled=false;erroPin(modoPin==="mudar"?"O PIN actual está errado.":"Não foi possível guardar neste aparelho.")});
   });
+  document.querySelectorAll('#pin-escolha input[name="pin-tipo"]').forEach(function(r){r.addEventListener("change",function(){
+    document.getElementById("pin-conselho").textContent=r.value==="mesmo"
+      ?"Mais fácil de lembrar. Mas, se alguém descobrir este PIN, abre o Caderno em todos os seus aparelhos. Não use datas de nascimento nem 123456."
+      :"Mais seguro. Anote os PINs num lugar só seu, como um papel guardado em casa, e nunca no telemóvel junto do Caderno. Nem o SCOF consegue recuperar um PIN."})});
   document.getElementById("pin-saltar").addEventListener("click",function(){soTeste=true;chave=null;iniciar()});
   document.getElementById("pin-cancelar").addEventListener("click",function(){iniciar()});
   ["pin-0","pin-1","pin-2"].forEach(function(x){var c=document.getElementById(x);c.addEventListener("input",function(){var v=c.value.replace(/\D/g,"").slice(0,6);if(v!==c.value)c.value=v})});
@@ -898,7 +905,7 @@
       usarChave(u.id);
       var g=lerGuardado();
       if(g&&g.ct)mostrarPin("entrar");
-      else{dados=prepararDados(null);aplicarPerfilNuvem();mostrarPin("criar","O seu Caderno está activo. Crie um PIN de 6 números para o trancar neste aparelho.")}
+      else{dados=prepararDados(null);aplicarPerfilNuvem();mostrarPin("criar","Este aparelho ainda não tem PIN. Crie um de 6 números para trancar o Caderno aqui.")}
     }).catch(function(e){mostrarEspera("Não foi possível abrir a conta",N.erroPT(e),true)});
   }
   if(N){
