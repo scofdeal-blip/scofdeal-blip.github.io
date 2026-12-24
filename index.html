@@ -6,6 +6,7 @@
 <meta property="og:image" content="https://scofdeal-blip.github.io/fotos/scof-partilha.png">
 <meta property="og:url" content="https://scofdeal-blip.github.io/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="SCOF - Sistema de Controlo Operacional e Financeiro para MPME em Moçambique.">
 <meta name="theme-color" content="#141210">
@@ -182,7 +183,7 @@ label.op.op2{flex-direction:column;align-items:flex-start;gap:0;text-align:left;
 label.op small{display:block;font-weight:400;font-size:.76rem;opacity:.8}
 label.op span{display:block}
 button,label.op,.btn{color-scheme:light}
-:root{color-scheme:light}
+:root{color-scheme:light dark}
 .qp.em-falta{border-left:4px solid var(--perda);padding-left:8px}
 .erro-q{grid-column:1/-1;font:600 .85rem var(--corpo);color:var(--perda)}
 /* Motion (design-motion-principles, peso Jakub): só o que é novo no painel entra; os toques nos botões são instantâneos */
@@ -263,7 +264,7 @@ button,label.op,.btn{color-scheme:light}
   --ok:#0B6E4F; --ok-claro:#8FD9BC; --perda:#C0392B; --azul:#1D4E89; --etiqueta2:#E9F0F7; --margem:#9DB7D6;
   --pedido:#1D4E89; --pedido-txt:#FFFFFF; --pedido-sub:#D5E3F2; --pedido-acento:#F0C566;
   --btn:#C9A13B; --btn-txt:#10233A; --faixa-a:#C9A13B; --faixa-b:#1D4E89; --faixa-fundo:#0B5A43;
-  --titulo:"DM Serif Display",Georgia,"Times New Roman",serif; --titulo-peso:400; --titulo-esp:0; --raio:10px; color-scheme:light}
+  --titulo:"DM Serif Display",Georgia,"Times New Roman",serif; --titulo-peso:400; --titulo-esp:0; --raio:10px; color-scheme:light dark}
 @media (prefers-color-scheme: dark){:root[data-estilo="confianca"]:not([data-theme="light"]):not([data-modo="claro"]){
   --fundo:#0C1622; --texto:#E6EDF3; --sup:#132131; --sup2:#182A3D; --linha:#26394D; --traco:#C9D6E2; --sombra:rgba(0,0,0,.5);
   --cinza:#9DB0C2; --hero:#0A2E25; --hero-txt:#F2F6F4; --hero-destaque:#F0C566; --pontos:rgba(240,197,102,.08);
@@ -337,6 +338,8 @@ header nav a.pedir:hover{text-decoration:underline}
 .btn.claro{background:transparent;color:var(--hero-txt);border-color:var(--hero-txt);box-shadow:none}
 .slip .btn.claro,.resultado .btn.claro{color:var(--texto);border-color:var(--traco)}
 .btn.verde{background:var(--pedido);border-color:var(--pedido);color:var(--pedido-txt);box-shadow:5px 5px 0 var(--sombra)}
+#form .btn.verde{background:var(--acento);border-color:var(--acento);color:var(--acento-txt);min-height:48px;font-weight:800}
+#form .btn.verde:hover,#form .btn.verde:focus-visible{filter:brightness(1.08);text-decoration:underline}
 :root[data-estilo="confianca"] .btn{box-shadow:0 6px 18px var(--sombra);text-transform:none;letter-spacing:0}
 :root[data-estilo="confianca"] .btn.claro{box-shadow:none}
 @media (prefers-reduced-motion:no-preference){.btn{transition:transform .12s,box-shadow .12s}.btn:hover{transform:translate(-2px,-2px)}}
@@ -560,7 +563,7 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
   --ok:#0B6E4F; --ok-claro:#7FD3B0; --perda:#C8321F; --azul:#1D4E89; --etiqueta2:#F6F2E9; --margem:#E4DED0;
   --pedido:#141210; --pedido-txt:#F3EEE2; --pedido-sub:#CFC8B8; --pedido-acento:#F4C21B;
   --btn:#141210; --btn-txt:#F4C21B; --faixa-a:#F4C21B; --faixa-b:#0B6E4F; --faixa-fundo:#141210;
-  --titulo:"Inter","Segoe UI",system-ui,sans-serif; --titulo-peso:800; --titulo-esp:-.035em; --corpo:"Inter","Segoe UI",system-ui,sans-serif; --raio:18px; color-scheme:light}
+  --titulo:"Inter","Segoe UI",system-ui,sans-serif; --titulo-peso:800; --titulo-esp:-.035em; --corpo:"Inter","Segoe UI",system-ui,sans-serif; --raio:18px; color-scheme:light dark}
 @media (prefers-color-scheme: dark){:root[data-estilo="bento"]:not([data-theme="light"]):not([data-modo="claro"]){
   --fundo:#0E0D0B; --texto:#F3EEE2; --sup:#1A1815; --sup2:#211F1B; --linha:#2E2B26; --traco:#2E2B26; --sombra:rgba(0,0,0,.45);
   --cinza:#B7AE9C; --hero:#1A1815; --banda:#000; --etiqueta2:#211F1B; --pedido:#1A1815; --btn:#F4C21B; --btn-txt:#141210; color-scheme:dark}}
