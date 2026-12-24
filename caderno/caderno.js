@@ -950,7 +950,8 @@
     mostrarEspera("A abrir...","",false);
     N.sessao().then(function(s){
       if(location.hash&&/access_token|type=/.test(location.hash))try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
-      if(erroLink){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+      if(erroLink){var veioDeLink=/otp|expired|expirou|link/i.test(erroLink+" "+(location.hash||""));try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+        if(!veioDeLink)return mostrarConta("entrar","A entrada com Google não funcionou desta vez. Tente outra vez ou entre com o email e a palavra-passe.");
         return mostrarConta("recuperar","Este link já foi usado ou expirou. Escreva o seu email e peça um código novo.")}
       if(recuperacao&&s)return mostrarConta("nova");
       if(recuperacao&&!s)return mostrarConta("recuperar","O link não funcionou neste aparelho. Escreva o seu email e peça um código novo.");
