@@ -231,6 +231,11 @@ button,label.op,.btn{color-scheme:light}
 @keyframes tela-entra{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
 @keyframes tela-volta{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tela,.tela.de-tras{animation:none}}
+#g-tipo .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+#g-tipo .ops>.op{margin:0;min-height:68px}#g-tipo .ops>.op>span{height:100%;display:flex;flex-direction:column;justify-content:center}
+@media (min-width:700px){#g-tipo .ops{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#rev-ped{display:none!important}
+#tela1-seg[hidden]{display:flex!important;visibility:hidden}
 </style>
 <title>SCOF | Sistema de Controlo Operacional e Financeiro</title>
 <style>
@@ -810,6 +815,7 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
       <fieldset class="passo" data-passo="1">
       <legend class="sr">O seu negócio e a sua conta</legend>
       <div class="telas-topo"><button type="button" class="voltar-tela" id="tela-voltar" hidden>Voltar</button><span class="tela-pontos" id="tela-pontos" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr" id="tela-estado" aria-live="polite"></span></div>
+      <div class="tela-pilha">
       <div class="tela" data-tela="1">
 <fieldset class="q qp" id="g-tipo"><legend><span class="num">01</span><span class="area">Obrigatória</span><span class="txt">Que tipo de negócio tem?</span></legend><div class="ops"><label class="op op2"><input type="radio" name="tipo" value="loja" id="q_tipo_loja"><span>Mercearia ou loja<small>Produtos do dia a dia</small></span></label><label class="op op2"><input type="radio" name="tipo" value="bar" id="q_tipo_bar"><span>Bar ou barraca<small>Bebidas e petiscos</small></span></label><label class="op op2"><input type="radio" name="tipo" value="ferragem" id="q_tipo_ferragem"><span>Ferragem ou materiais<small>Cimento, ferro, blocos</small></span></label><label class="op op2"><input type="radio" name="tipo" value="online" id="q_tipo_online"><span>E-commerce<small>Instagram, WhatsApp, Facebook</small></span></label><label class="op op2"><input type="radio" name="tipo" value="restauracao" id="q_tipo_restauracao"><span>Restauração<small>Pratos, take-away, bebidas</small></span></label><label class="op op2"><input type="radio" name="tipo" value="agricultura" id="q_tipo_agricultura"><span>Agricultura<small>Machamba, hortícolas, grão</small></span></label><label class="op op2"><input type="radio" name="tipo" value="industria" id="q_tipo_industria"><span>Indústria e oficinas<small>Padaria, serralharia, costura</small></span></label><label class="op op2"><input type="radio" name="tipo" value="nhonguista" id="q_tipo_nhonguista"><span>Nhonguista<small>Compra por encomenda e revende</small></span></label><label class="op op2"><input type="radio" name="tipo" value="freelancer" id="q_tipo_freelancer"><span>Freelancer<small>Serviços em nome próprio</small></span></label><label class="op op2"><input type="radio" name="tipo" value="it" id="q_tipo_it"><span>Empresa de IT<small>Sites, suporte, licenças</small></span></label><label class="op op2"><input type="radio" name="tipo" value="design" id="q_tipo_design"><span>Design<small>Logotipos, posts, impressos</small></span></label><label class="op op2"><input type="radio" name="tipo" value="eventos" id="q_tipo_eventos"><span>Eventos<small>Casamentos, festas, empresas</small></span></label><label class="op op2"><input type="radio" name="tipo" value="salao" id="q_tipo_salao"><span>Salão e beleza<small>Tranças, cortes, unhas</small></span></label><label class="op op2"><input type="radio" name="tipo" value="transporte" id="q_tipo_transporte"><span>Transporte<small>Chapa, Yango, inDrive, frete</small></span></label><label class="op op2"><input type="radio" name="tipo" value="outro" id="q_tipo_outro"><span>Outro tipo<small>Oficina, lavandaria, clínica, ginásio...</small></span></label></div><label for="tipo-outro" class="tipo-outro" id="l-tipo-outro" hidden>Qual é o seu ramo?<select id="tipo-outro"><option value="">Escolha da lista</option></select></label></fieldset><fieldset class="q qp" id="g-onde" hidden><legend><span class="num">02</span><span class="area">Obrigatória</span><span class="txt">Onde funciona?</span></legend><div class="ops"><label class="op op2"><input type="radio" name="onde" value="fixo" id="q_onde_fixo"><span>Num sítio fixo<small>loja, banca, escritório, oficina</small></span></label><label class="op op2"><input type="radio" name="onde" value="online" id="q_onde_online"><span>Só online<small>WhatsApp, Instagram, site</small></span></label><label class="op op2"><input type="radio" name="onde" value="hibrido" id="q_onde_hibrido"><span>Os dois<small>sítio fixo e online</small></span></label><label class="op op2"><input type="radio" name="onde" value="movel" id="q_onde_movel"><span>Vou ao cliente<small>ao domicílio, ambulante</small></span></label></div></fieldset><fieldset class="q qp" id="g-pessoas" hidden><legend><span class="num">03</span><span class="area"></span><span class="txt">Quantas pessoas trabalham, consigo?</span></legend><div class="ops"><label class="op"><input type="radio" name="pessoas" value="1" id="q_pessoas_1"><span>Só eu</span></label><label class="op"><input type="radio" name="pessoas" value="2-5" id="q_pessoas_2-5"><span>2 a 5</span></label><label class="op"><input type="radio" name="pessoas" value="6-10" id="q_pessoas_6-10"><span>6 a 10</span></label><label class="op"><input type="radio" name="pessoas" value="11+" id="q_pessoas_11+"><span>Mais de 10</span></label></div></fieldset>
       <div class="navega tela-continua" id="tela1-seg" hidden><button class="btn verde" type="button" data-tela-ir="2">Continuar</button></div>
@@ -832,6 +838,7 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
       <details class="mais-op"><summary>Mais opções (pode decidir depois)</summary><label class="consent" for="aceito-ia"><input type="checkbox" id="aceito-ia"> <span>Autorizo que os meus documentos e registos sejam lidos por inteligência artificial, sempre revistos pela equipa SCOF e confirmados por mim. Pode mudar depois. Sem isto, o diagnóstico é feito só pela equipa e demora mais.</span></label></details>
       <div class="rev-ped" id="rev-ped" aria-live="polite"></div>
       <div class="navega"><button class="btn verde" type="submit">Criar conta e começar</button></div><p class="rascunho">As respostas ficam guardadas neste aparelho até enviar (a palavra-passe nunca é guardada).</p>
+      </div>
       </div>
       </fieldset>
       <fieldset class="passo" data-passo="2" hidden>
@@ -1091,7 +1098,12 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
   });
   document.getElementById('empresa').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();seguinte()}});
   var mostrarErrosBase=mostrarErros;mostrarErros=function(er){mostrarErrosBase(er);if(er&&er.length){var n=telaDe(er[0].id);if(n!==telaAct)mostrarTela(n,n<telaAct);var alvo=document.getElementById(er[0].id);if(alvo)setTimeout(function(){alvo.focus({preventScroll:true})},120)}};
-  mostrarTela(1);document.getElementById('tela1-seg').hidden=!valor('tipo');
+  function alturaIgual(){var pil=document.querySelector('#form .tela-pilha');if(!pil)return;pil.style.minHeight='';var mx=0;
+    telas.forEach(function(t){var h=t.hidden;t.hidden=false;t.style.animation='none';mx=Math.max(mx,t.offsetHeight);t.hidden=h;t.style.animation=''});
+    pil.style.minHeight=mx+'px'}
+  mostrarTela(1);document.getElementById('tela1-seg').hidden=!valor('tipo');alturaIgual();
+  var tAlt;window.addEventListener('resize',function(){clearTimeout(tAlt);tAlt=setTimeout(alturaIgual,150)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alturaIgual);
 
   var sen=document.getElementById("senha"),sen2=document.getElementById("senha2");sen.addEventListener("input",function(){sen2.value=sen.value});
   /* mostrar / esconder palavra-passe */
@@ -1313,7 +1325,7 @@ var ini='bento';if(/[?&#]estilo=letreiro/.test(location.href))ini='letreiro';els
 <style id="cabe-css">.palco>*,.t,.card,.tile,.grelha>*,.bento>*{min-width:0}</style>
 <script id="cabe-js">/* Cabe: numeros e palavras nunca saem do quadro. Se o texto nao cabe, a letra encolhe (ate 60%). */
 (function(){var SK='#pv-barra,#pv-anim,.opcs,.busca-r,script,style,svg,select,option';
-function ok(e){if(e.closest(SK))return false;if(e.querySelector('svg'))return false;var cs=getComputedStyle(e);if(cs.display==='none'||cs.display==='inline'||cs.overflowX==='auto'||cs.overflowX==='scroll')return false;return e.clientWidth>0}
+function ok(e){if(e.closest(SK))return false;if(e.matches('.tela-pilha,.tela,fieldset,.ops,.sr,form,.campos,.telas-topo'))return false;if(e.querySelector('svg'))return false;var cs=getComputedStyle(e);if(cs.display==='none'||cs.display==='inline'||cs.overflowX==='auto'||cs.overflowX==='scroll')return false;return e.clientWidth>0}
 function cabe(){document.querySelectorAll('body *').forEach(function(e){if(e.children.length>4||!ok(e))return;if(e.scrollWidth<=e.clientWidth+1)return;var f0=parseFloat(e.dataset.cabeF||getComputedStyle(e).fontSize);e.dataset.cabeF=f0;var f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&f>f0*.45&&n<16){f=f*.92;e.style.fontSize=f+'px';n++}})}
 var t;function agenda(){clearTimeout(t);t=setTimeout(cabe,60)}
 function repoe(){document.querySelectorAll('[data-cabe-f]').forEach(function(e){e.style.fontSize='';delete e.dataset.cabeF});agenda()}
