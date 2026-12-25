@@ -120,7 +120,7 @@
     document.getElementById("pin-titulo").textContent=modo==="entrar"?"Entrar no caderno":modo==="mudar"?"Mudar o PIN":"Crie o seu PIN";
     document.getElementById("pin-nota").textContent=nota||(criar?"Escolha 6 números. O PIN tranca o caderno neste aparelho. Não o diga a ninguém: nem o SCOF o conhece, por isso não o conseguimos recuperar.":"Escreva o seu PIN para abrir o caderno.");
     var esc=document.getElementById("pin-escolha");if(esc){esc.hidden=!(modo==="criar"&&N&&conta&&conta.empresa);
-      esc.querySelectorAll("input").forEach(function(r){r.checked=false});
+      esc.open=false;esc.querySelectorAll("input").forEach(function(r){r.checked=false});
       document.getElementById("pin-conselho").textContent="Os seus registos estão na conta da empresa: voltam a aparecer seja qual for o PIN."}
     document.getElementById("pin-1-txt").textContent=modo==="mudar"?"PIN novo":"PIN";
     document.getElementById("pin-0-l").hidden=modo!=="mudar";document.getElementById("pin-2-l").hidden=!criar;

@@ -261,7 +261,8 @@ details.mais[open]{padding-bottom:12px}
 .campos .largo{grid-column:1/-1}
 @media (max-width:480px){#abas.cinco button{font-size:.68rem;padding:12px 1px;letter-spacing:0}}
 .link{min-height:44px;display:inline-flex;align-items:center}
-.pin-escolha{border:2px solid var(--linha);padding:8px 14px 10px;margin:6px 0 12px;min-width:0}
+.pin-mais{margin:4px 0 12px}.pin-mais summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pin-escolha{border:2px solid var(--linha);padding:8px 14px 10px;margin:6px 0 0;min-width:0}
 .pin-escolha legend{font-weight:700;padding:0 4px}
 .pin-escolha label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .pin-escolha input{width:20px;height:20px;margin:0;accent-color:var(--ok)}
@@ -325,12 +326,13 @@ details.mais[open]{padding-bottom:12px}
   <form class="boas" id="pin" hidden novalidate autocomplete="off">
     <h1 id="pin-titulo">Entrar no caderno</h1>
     <p class="nota" id="pin-nota"></p>
-    <fieldset class="pin-escolha" id="pin-escolha" hidden>
+    <details class="pin-mais" id="pin-escolha" hidden><summary>Já usa o Caderno noutro aparelho? Ver conselho</summary>
+    <fieldset class="pin-escolha">
       <legend>Que PIN quer usar neste aparelho?</legend>
       <label><input type="radio" name="pin-tipo" value="mesmo"> O mesmo PIN dos outros aparelhos</label>
       <label><input type="radio" name="pin-tipo" value="novo"> Um PIN diferente, só para este aparelho</label>
       <p class="nota" id="pin-conselho" aria-live="polite">Os seus registos estão na conta da empresa: voltam a aparecer seja qual for o PIN.</p>
-    </fieldset>
+    </fieldset></details>
     <div class="campos">
       <label for="pin-0" class="largo" id="pin-0-l" hidden>PIN actual<input id="pin-0" class="pin-campo" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off"></label>
       <label for="pin-1" class="largo"><span id="pin-1-txt">PIN</span><input id="pin-1" class="pin-campo" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off"></label>
@@ -557,6 +559,6 @@ details.mais[open]{padding-bottom:12px}
 
 <script src="../lib/ramos.js?v=6476bba2"></script>
 <script src="../js/cerebro.js?v=44b4c471"></script>
-<script src="caderno.js?v=266cb952"></script>
+<script src="caderno.js?v=4e6186f0"></script>
 </body>
 </html>
