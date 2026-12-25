@@ -794,10 +794,10 @@ function nComp(){return Object.keys(S.comp).length}
 function compHTML(curto){
  var feitas=nComp(),pk=PACOTES.filter(function(g){return P12.some(function(q){return q.g===g&&!S.comp[q.id]})})[0];
  var h='<div class="rot">Completar o meu negócio</div><div class="comp-top"><b>'+feitas+'/12</b><div class="comp-barra" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="'+feitas+'"><i style="transform:scaleX('+(feitas/12).toFixed(3)+')"></i></div></div>';
- if(curto)return h+(pk?'<p class="nota-ia" style="margin:0 0 8px">Perguntas rápidas: 3 de cada vez, menos de 1 minuto.</p><button type="button" class="btn" data-ir="negocio">Responder 3 perguntas</button>':'<div class="alerta-b">Completo.</div>');
+ if(curto)return h+(pk?'<p class="nota-ia" style="margin:0 0 8px">Perguntas rápidas: uma de cada vez, menos de 1 minuto.</p><button type="button" class="btn" data-ir="negocio">Responder às perguntas rápidas</button>':'<div class="alerta-b">Completo.</div>');
  if(!pk)return h+'<div class="alerta-b">Completo. A equipa SCOF prepara o diagnóstico e avisa por WhatsApp.</div>';
- h+='<p class="nota-ia" style="margin:0 0 4px">Agora: '+pk+' ('+(PACOTES.indexOf(pk)+1)+' de 4). Menos de 1 minuto.</p><div class="entra" data-pk="'+pk+'">';
- P12.filter(function(q){return q.g===pk}).forEach(function(q){var r=S.comp[q.id];
+ var qa=P12.filter(function(q){return !S.comp[q.id]})[0];h+='<p class="nota-ia" style="margin:0 0 4px">Pergunta '+(feitas+1)+' de 12 · '+pk+'</p><div class="entra" data-pk="'+qa.id+'">';
+ [qa].forEach(function(q){var r=S.comp[q.id];
   h+='<div class="comp-q"><p>'+esc(q.t)+'</p>'+(r?'<div class="'+(r.auto?'comp-auto':'comp-resp')+'">'+esc(r.v)+(r.auto?' · '+esc(r.auto):'')+'</div>':'<div class="chips">'+OPS4.map(function(o){return '<button type="button" class="chip" data-comp="'+q.id+'" data-v="'+o+'">'+o+'</button>'}).join('')+'</div>')+'</div>'});
  return h+'</div><p class="nota-ia">Fica guardado. Pode parar a qualquer momento.</p>';
 }
