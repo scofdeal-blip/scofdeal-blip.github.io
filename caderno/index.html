@@ -153,8 +153,8 @@ ul.lista li{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-
 textarea{width:100%;min-height:150px;font:500 .78rem var(--mono);background:var(--sup);color:var(--texto);border:2px dashed var(--traco);padding:8px;resize:vertical}
 .nota{font-size:.85rem;color:var(--cinza)}
 footer{border-top:2px solid var(--traco);padding-block:16px 28px;font-size:.8rem;color:var(--cinza)}
-.riscado .desc b,.riscado .valor{text-decoration:line-through;opacity:.6}
-.tag.anul{border-color:var(--cinza);color:var(--cinza)}
+.riscado .desc b,.riscado .valor{text-decoration:line-through;color:var(--cinza)}
+.tag.anul{border-color:var(--cinza);color:var(--cinza);white-space:normal;max-width:100%}
 .tag.pp{background:transparent;border-color:var(--perda);color:var(--perda)}
 details.ajuda{background:var(--sup2);border:2px solid var(--traco);padding:10px 14px;margin-bottom:14px}
 details.ajuda summary{font:800 .85rem var(--corpo);text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
@@ -266,6 +266,7 @@ details.mais[open]{padding-bottom:12px}
 .pin-escolha legend{font-weight:700;padding:0 4px}
 .pin-escolha label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .pin-escolha input{width:20px;height:20px;margin:0;accent-color:var(--ok)}
+.convite-caixa{margin-top:14px;padding:14px 16px;border:2px solid var(--amarelo);border-radius:var(--r,10px);background:var(--sup)}.convite-caixa h2{font-size:1.05rem;margin:0 0 4px}.conf-lista{list-style:none;margin:8px 0 0;padding:0}.conf-lista li{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--linha)}.conf-lista .v,.conf-tot .v{font-family:var(--mono,"IBM Plex Mono",monospace);white-space:nowrap}.conf-lista .ent{color:var(--ok)}.conf-lista .sai{color:var(--perda)}.conf-lista .link{min-height:44px}.conf-tot{display:flex;justify-content:space-between;font-weight:800;margin:8px 0 12px}.convite-caixa .btn{min-height:48px}.acomp-ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.erro-c{color:var(--perda);font-weight:700}
 </style>
 <script src="../js/supabase.js"></script>
 <script src="../js/scof-nuvem.js?v=2d7c8733"></script>
@@ -353,6 +354,21 @@ details.mais[open]{padding-bottom:12px}
 
   <div id="app" hidden>
   <p class="sinc" id="sinc" role="status" hidden></p>
+  <section class="convite-caixa" id="conf-caixa" aria-labelledby="conf-titulo" hidden>
+    <h2 id="conf-titulo">Registos preparados</h2>
+    <p class="nota">Ainda não contam nas contas. Só entram quando confirmar.</p>
+    <ul class="conf-lista" id="conf-lista"></ul>
+    <p class="conf-tot"><span>Total</span><span class="v" id="conf-total"></span></p>
+    <div class="acoes"><button class="btn" type="button" id="conf-ok">Confirmar tudo</button><button class="btn claro" type="button" id="conf-ver">Ver e corrigir</button></div>
+    <p class="nota erro-c" id="conf-erro" role="alert" hidden></p>
+  </section>
+  <section class="convite-caixa" id="acomp-caixa" aria-labelledby="acomp-titulo" hidden>
+    <h2 id="acomp-titulo">Como prefere que o acompanhemos?</h2>
+    <p class="nota">Uma mensagem no 2.º dia, no fim da 1.ª semana e depois de 15 em 15 dias.</p>
+    <div class="acomp-ops" id="acomp-ops"><button class="btn claro" type="button" data-canal="whatsapp">WhatsApp</button><button class="btn claro" type="button" data-canal="email">Email</button><button class="btn claro" type="button" data-canal="instagram">Instagram</button><button class="btn claro" type="button" data-canal="nenhum">Não preciso</button></div>
+    <p class="nota" id="acomp-feito" role="status" hidden></p>
+    <p class="nota erro-c" id="acomp-erro" role="alert" hidden></p>
+  </section>
   <div class="aviso" id="aviso-exemplo" hidden>
     <span id="aviso-txt"><b>Protótipo.</b> Os registos marcados "exemplo" são inventados. O que escrever fica só neste aparelho, cifrado com o seu PIN.</span>
     <button class="link" type="button" id="limpar-ex">Apagar exemplos</button>
@@ -559,6 +575,6 @@ details.mais[open]{padding-bottom:12px}
 
 <script src="../lib/ramos.js?v=6476bba2"></script>
 <script src="../js/cerebro.js?v=44b4c471"></script>
-<script src="caderno.js?v=4e6186f0"></script>
+<script src="caderno.js?v=0f59955c"></script>
 </body>
 </html>

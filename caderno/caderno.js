@@ -187,7 +187,7 @@
   ["pointerdown","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,function(){ultimo=Date.now()},{passive:true})});
   document.addEventListener("visibilitychange",function(){if(document.hidden)saiu=Date.now();else if(chave&&saiu&&Date.now()-saiu>5*60000)trancar()});
   setInterval(function(){if(chave&&Date.now()-ultimo>10*60000)trancar()},30000);
-  function activos(){return dados.mov.filter(function(m){return!m.anulado})}
+  function activos(){return dados.mov.filter(function(m){return!m.anulado&&!m.porConfirmar})}
 
   // ---------- primeira vez ----------
   var selRamo=document.getElementById("p-ramo");
@@ -698,7 +698,7 @@
     document.getElementById("hoje-data").textContent=dataPT(HOJE);
     document.getElementById("m-data").value=HOJE;document.getElementById("m-data").max=HOJE;document.getElementById("a-data").value=HOJE;
     document.getElementById("ajuda").open=activos().filter(function(m){return!m.ex}).length<3;
-    mudarTipo("venda");desenhar();
+    mudarTipo("venda");desenhar();caixasConvite();
     if(N&&conta&&chave)sincronizar();
   }
   // =====================================================================
@@ -736,7 +736,7 @@
   }
   function movDeLinha(r){return{id:r.id_local,data:r.data,tipo:r.tipo==="por_receber"?"fiado":r.tipo,valor:+r.valor,desc:r.descricao,cat:r.categoria,pag:r.pagamento,
     fact:!!r.com_factura,nfact:r.n_factura||"",cliente:r.cliente||undefined,fornecedor:r.fornecedor||undefined,pago:r.pago==null?undefined:!!r.pago,
-    dataPago:r.data_pago||undefined,criado:r.criado_em,anulado:r.anulado?{data:String(r.anulado_em||"").slice(0,10),motivo:r.motivo_anulacao}:undefined,nuvem:true}}
+    dataPago:r.data_pago||undefined,criado:r.criado_em,porConfirmar:r.por_confirmar===true&&!r.anulado?true:undefined,anulado:r.anulado?{data:String(r.anulado_em||"").slice(0,10),motivo:r.motivo_anulacao}:undefined,nuvem:true}}
   function linhaAg(a,E){return{empresa_id:E,id_local:a.id,data:a.data,hora:a.hora,cliente:String(a.cliente).slice(0,60),telefone:a.tel||null,
     servico:String(a.serv||"Serviço").slice(0,40),valor:+a.valor||0,estado:a.estado}}
   function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
@@ -839,7 +839,7 @@
     return proximo().then(function(){return N.puxar(E)}).then(function(s){
       juntar(s);ultimaSinc=new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});
       return guardar();
-    }).then(function(){sincAtiva=false;desenhar();mostrarSinc("ok")},function(e){
+    }).then(function(){sincAtiva=false;desenhar();mostrarSinc("ok");caixasConvite()},function(e){
       sincAtiva=false;guardar();mostrarSinc(semRede(e)?"offline":"erro",e);
     });
   }
@@ -847,6 +847,50 @@
     window.addEventListener("online",function(){if(conta&&chave)sincronizar()});
     setInterval(function(){if(conta&&chave&&!sincAtiva&&dados.pend.length)sincronizar()},60000);
   }
+
+  // ---------- Caderno preparado pela equipa: confirmar registos e escolher acompanhamento ----------
+  function caixasConvite(){
+    var cc=document.getElementById("conf-caixa"),ac=document.getElementById("acomp-caixa");if(!cc||!ac)return;
+    var pc=dados.mov.filter(function(m){return m.porConfirmar&&!m.anulado});
+    cc.hidden=!(N&&conta&&pc.length);
+    if(pc.length){
+      var tot=pc.reduce(function(a,m){return a+(m.tipo==="despesa"?-m.valor:m.valor)},0);
+      document.getElementById("conf-titulo").textContent="A equipa SCOF preparou "+pc.length+(pc.length>1?" registos":" registo")+" com o que nos mandou.";
+      var ul=document.getElementById("conf-lista");ul.textContent="";
+      pc.slice().sort(function(a,b){return a.data<b.data?-1:1}).forEach(function(m){
+        var li=el("li",null),t=el("span",null,dataPT(m.data).replace(/ de \d{4}$/,"")+" · "+m.desc),v=el("span","v "+(m.tipo==="despesa"?"sai":"ent"),(m.tipo==="despesa"?"-":"+")+mzn(m.valor));
+        li.appendChild(t);li.appendChild(v);
+        if(cc.classList.contains("a-corrigir")){var b=el("button","link","Está errado");b.type="button";b.setAttribute("aria-label","Está errado: "+m.desc);
+          b.addEventListener("click",function(){
+            m.anulado={data:HOJE,motivo:"Corrigido pelo dono: leitura errada"};m.porConfirmar=undefined;
+            dados.log.push({quando:new Date().toISOString(),acao:"anulado",id:m.id,data:m.data,tipo:m.tipo,valor:m.valor,desc:m.desc,motivo:m.anulado.motivo});
+            pendente("mov~",m.id);guardar();desenhar();caixasConvite();
+            document.getElementById("conf-erro").hidden=false;document.getElementById("conf-erro").textContent="Anulado. Registe o valor certo em + Venda ou − Despesa.";});
+          li.appendChild(b)}
+        ul.appendChild(li)});
+      document.getElementById("conf-total").textContent=mzn(tot);
+    }
+    var e=conta&&conta.empresa;
+    ac.hidden=!(N&&ultimaSinc&&e&&e.perfil&&e.perfil.convite&&!e.acompanhamento&&!pc.length);
+  }
+  (function(){
+    var ok=document.getElementById("conf-ok"),ver=document.getElementById("conf-ver");if(!ok)return;
+    ok.addEventListener("click",function(){
+      if(!N||!conta)return;ok.disabled=true;var er=document.getElementById("conf-erro");er.hidden=true;
+      N.sb.rpc("confirmar_registos",{p_empresa:conta.empresa.id}).then(function(r){if(r.error)throw r.error;
+        dados.mov.forEach(function(m){if(m.porConfirmar)m.porConfirmar=undefined});guardar();desenhar();ok.disabled=false;caixasConvite();
+      }).catch(function(e){ok.disabled=false;er.hidden=false;er.textContent=N.erroPT(e)});
+    });
+    ver.addEventListener("click",function(){var cc=document.getElementById("conf-caixa");cc.classList.toggle("a-corrigir");
+      ver.textContent=cc.classList.contains("a-corrigir")?"Terminar correcção":"Ver e corrigir";caixasConvite()});
+    [].forEach.call(document.querySelectorAll("#acomp-caixa [data-canal]"),function(b){b.addEventListener("click",function(){
+      if(!N||!conta)return;var canal=b.getAttribute("data-canal"),er=document.getElementById("acomp-erro");er.hidden=true;
+      N.sb.rpc("escolher_acompanhamento",{p_empresa:conta.empresa.id,p_canal:canal}).then(function(r){if(r.error)throw r.error;
+        conta.empresa.acompanhamento=canal;var m=document.getElementById("acomp-feito");m.hidden=false;
+        m.textContent=canal==="nenhum"?"Anotado: sem acompanhamento. Se mudar de ideia, fale connosco.":"Anotado. A primeira mensagem chega daqui a 2 dias.";
+        document.getElementById("acomp-ops").hidden=true;
+      }).catch(function(e){er.hidden=false;er.textContent=N.erroPT(e)})})});
+  })();
 
   // ---------- ecrãs da conta ----------
   function erroContaPT(e){
@@ -856,29 +900,32 @@
     if(/same_password|should be different/i.test(m+" "+c))return "A palavra-passe nova tem de ser diferente da antiga.";
     return N.erroPT(e);
   }
-  var modoConta="entrar";
+  var modoConta="entrar",negocioConvite="",CONVITE=((location.search||"").match(/[?&]activar=([A-Za-z0-9]{4}-[A-Za-z0-9]{4})/)||[])[1];if(CONVITE)CONVITE=CONVITE.toUpperCase();
   var bG=document.getElementById("c-google");if(bG)bG.addEventListener("click",function(){
     if(!N||!N.entrarGoogle)return;bG.disabled=true;erroConta("A abrir a Google...");
     N.entrarGoogle().catch(function(e){bG.disabled=false;erroConta(N.erroPT?N.erroPT(e):"Não foi possível entrar com a Google.")})});
   function mostrarConta(modo,nota){
     modoConta=modo;["boas","pin","app","espera"].forEach(function(x){document.getElementById(x).hidden=true});
     document.getElementById("conta").hidden=false;document.getElementById("trancar").hidden=true;
-    var tit={entrar:"Entrar no Caderno",recuperar:"Recuperar a palavra-passe",codigo:"Escreva o código do email",nova:"Escolha uma palavra-passe nova"}[modo];
+    var act=modo==="act-email"||modo==="act-codigo";
+    var tit={entrar:"Entrar no Caderno",recuperar:"Recuperar a palavra-passe",codigo:"Escreva o código do email",nova:"Escolha uma palavra-passe nova","act-email":"Activar o seu Caderno","act-codigo":"Escreva o código do email"}[modo];
     document.getElementById("conta-titulo").textContent=tit;
     document.getElementById("conta-nota").textContent=nota||(modo==="entrar"?"Use o email e a palavra-passe que criou ao fazer o pedido na montra.":
       modo==="recuperar"?"Escreva o email da sua conta. Enviamos um código de 6 números para escolher uma palavra-passe nova.":
       modo==="codigo"?"Abra o email do SCOF (veja também o spam), escreva o código e escolha a palavra-passe nova: pelo menos 8 caracteres, com letras e números.":
+      modo==="act-email"?"O Caderno de "+(negocioConvite||"o seu negócio")+" já está preparado. Primeiro, confirme o seu email: tem de ser o que deu ao atendente.":
+      modo==="act-codigo"?"Mandámos um código para o seu email (veja também o spam). Escreva-o e crie a sua palavra-passe: pelo menos 8 caracteres, com letras e números.":
       "Pelo menos 8 caracteres, com letras e números.");
     document.getElementById("c-email-l").hidden=modo==="nova";
-    var novaSenha=modo==="nova"||modo==="codigo";
-    document.getElementById("c-codigo-l").hidden=modo!=="codigo";
-    document.getElementById("c-senha-l").hidden=modo==="recuperar";
+    var novaSenha=modo==="nova"||modo==="codigo"||modo==="act-codigo";
+    document.getElementById("c-codigo-l").hidden=modo!=="codigo"&&modo!=="act-codigo";
+    document.getElementById("c-senha-l").hidden=modo==="recuperar"||modo==="act-email";
     document.getElementById("c-senha2-l").hidden=!novaSenha;
-    document.getElementById("c-senha-txt").textContent=novaSenha?"Palavra-passe nova":"Palavra-passe";
+    document.getElementById("c-senha-txt").textContent=act?"Crie a sua palavra-passe":novaSenha?"Palavra-passe nova":"Palavra-passe";
     document.getElementById("c-senha").autocomplete=novaSenha?"new-password":"current-password";
-    document.getElementById("c-ok").textContent=modo==="entrar"?"Entrar":modo==="recuperar"?"Enviar código":"Guardar palavra-passe";
+    document.getElementById("c-ok").textContent=modo==="entrar"?"Entrar":modo==="recuperar"||modo==="act-email"?"Enviar código para o email":modo==="act-codigo"?"Activar o meu Caderno":"Guardar palavra-passe";
     document.getElementById("c-google-box").hidden=!(modo==="entrar"&&N&&N.google);
-    document.getElementById("c-esqueci").hidden=modo!=="entrar";document.getElementById("c-voltar").hidden=modo!=="recuperar"&&modo!=="codigo";
+    document.getElementById("c-esqueci").hidden=modo!=="entrar";document.getElementById("c-voltar").hidden=modo!=="recuperar"&&modo!=="codigo"&&modo!=="act-codigo";
     document.getElementById("c-tenho-codigo").hidden=modo!=="recuperar";
     document.getElementById("c-sem-conta").hidden=modo!=="entrar";
     document.getElementById("c-ok").disabled=false;erroConta("");
@@ -915,13 +962,18 @@
       if(modoConta!=="nova"&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email))return erroConta("Escreva o email da sua conta.");
       if(modoConta==="entrar"&&!s1)return erroConta("Escreva a palavra-passe.");
       var codigo=document.getElementById("c-codigo").value.replace(/\D/g,"");
-      if(modoConta==="codigo"&&!/^\d{6,10}$/.test(codigo))return erroConta("Escreva o código de 6 números que recebeu no email.");
-      if(modoConta==="nova"||modoConta==="codigo"){
+      if((modoConta==="codigo"||modoConta==="act-codigo")&&!/^\d{6,10}$/.test(codigo))return erroConta("Escreva o código de 6 números que recebeu no email.");
+      if(modoConta==="nova"||modoConta==="codigo"||modoConta==="act-codigo"){
         if(s1.length<8||!/[A-Za-z]/.test(s1)||!/\d/.test(s1))return erroConta("Pelo menos 8 caracteres, com letras e números.");
         if(s1!==s2)return erroConta("As duas palavras-passe não são iguais.");
       }
       ok.disabled=true;erroConta(modoConta==="entrar"?"A entrar...":"Um momento...");
-      var accao=modoConta==="entrar"?N.entrar(email,s1).then(function(s){return depoisDeEntrar(s.user)}):
+      var accao=modoConta==="act-email"?N.sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}}).then(function(r){if(r.error)throw r.error;mostrarConta("act-codigo");document.getElementById("c-email").value=email}):
+        modoConta==="act-codigo"?N.sb.auth.verifyOtp({email:email,token:codigo,type:"email"}).then(function(r){
+          if(r.error)throw r.error;var u=r.data.user||r.data.session.user;
+          return N.novaSenha(s1).then(function(){return N.sb.rpc("activar_convite",{p_codigo:CONVITE})}).then(function(a){
+            if(a.error)throw a.error;try{history.replaceState(null,"",location.pathname)}catch(e){}CONVITE=null;return depoisDeEntrar(u)})}):
+        modoConta==="entrar"?N.entrar(email,s1).then(function(s){return depoisDeEntrar(s.user)}):
         modoConta==="recuperar"?N.recuperar(email,location.href.split("#")[0]).then(function(){mostrarConta("codigo");document.getElementById("c-email").value=email}):
         modoConta==="codigo"?N.sb.auth.verifyOtp({email:email,token:codigo,type:"recovery"}).then(function(r){
           if(r.error)throw r.error;
@@ -931,7 +983,7 @@
       accao.catch(function(e){ok.disabled=false;erroConta(erroContaPT(e))});
     });
     document.getElementById("c-esqueci").addEventListener("click",function(){mostrarConta("recuperar")});
-    document.getElementById("c-voltar").addEventListener("click",function(){mostrarConta("entrar")});
+    document.getElementById("c-voltar").addEventListener("click",function(){mostrarConta(modoConta==="act-codigo"?"act-email":"entrar")});
     document.getElementById("c-tenho-codigo").addEventListener("click",function(){var e=document.getElementById("c-email").value;mostrarConta("codigo");document.getElementById("c-email").value=e});
     document.getElementById("c-codigo").addEventListener("input",function(){var c=this,v=c.value.replace(/\D/g,"").slice(0,10);if(v!==c.value)c.value=v});
     document.getElementById("espera-ver").addEventListener("click",function(){N.sessao().then(function(s){s?depoisDeEntrar(s.user):mostrarConta("entrar")})});
@@ -955,6 +1007,16 @@
     var erroLink=/error_code=|error=/.test(location.hash||"")?decodeURIComponent((location.hash.match(/error_description=([^&]*)/)||[,""])[1].replace(/\+/g," ")):"";
     N.aoMudarConta(function(ev){if(ev==="PASSWORD_RECOVERY")mostrarConta("nova")});
     mostrarEspera("A abrir...","",false);
+    if(CONVITE){
+      N.sb.rpc("ver_convite",{p_codigo:CONVITE}).then(function(r){if(r.error)throw r.error;var d=r.data||{};
+        if(d.estado==="valido"){negocioConvite=d.negocio||"";
+          return N.sb.auth.signOut({scope:"local"}).catch(function(){}).then(function(){mostrarConta("act-email")})}
+        try{history.replaceState(null,"",location.pathname)}catch(e){}
+        if(d.estado==="usado")return mostrarConta("entrar","Este Caderno já foi activado. Entre com o seu email e a palavra-passe que criou.");
+        mostrarEspera(d.estado==="expirado"?"Este link expirou":"Este link não é válido",
+          (d.estado==="expirado"?"Os links de activação valem 14 dias. ":"")+"Fale com o atendente do SCOF no WhatsApp e peça um link novo.",false);
+      }).catch(function(e){mostrarEspera("Não foi possível abrir o convite",N.erroPT(e),false)});
+    }else
     N.sessao().then(function(s){
       if(location.hash&&/access_token|type=/.test(location.hash))try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
       if(erroLink){var veioDeLink=/otp|expired|expirou|link/i.test(erroLink+" "+(location.hash||""));try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
