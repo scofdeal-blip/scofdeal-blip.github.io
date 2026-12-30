@@ -74,6 +74,8 @@ fieldset.formas legend{font:800 .78rem var(--corpo);text-transform:uppercase;let
 .lista li.prod{grid-template-columns:1fr auto}
 .lista li.prod .mini{grid-column:1/-1}
 .lista li.prod .stk{font:600 .95rem var(--mono);white-space:nowrap;text-align:right}
+.lista li.prod .stk small{display:block;font:400 .78rem var(--mono);color:var(--suave,inherit);opacity:.85;white-space:normal}
+.metodo{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 0;font-weight:600}.metodo select{flex:1 1 220px;min-height:44px}
 .numeros{background:var(--sup);border:2px solid var(--traco);box-shadow:4px 4px 0 var(--sombra);padding:12px 14px;margin:0 0 16px}
 .numeros h3{margin:0 0 6px}
 .numeros .l{display:grid;grid-template-columns:minmax(76px,auto) 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--linha)}
@@ -268,6 +270,25 @@ details.mais[open]{padding-bottom:12px}
 .pin-escolha input{width:20px;height:20px;margin:0;accent-color:var(--ok)}
 .convite-caixa{margin-top:14px;padding:14px 16px;border:2px solid var(--amarelo);border-radius:var(--r,10px);background:var(--sup)}.convite-caixa h2{font-size:1.05rem;margin:0 0 4px}.conf-lista{list-style:none;margin:8px 0 0;padding:0}.conf-lista li{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--linha)}.conf-lista .v,.conf-tot .v{font-family:var(--mono,"IBM Plex Mono",monospace);white-space:nowrap}.conf-lista .ent{color:var(--ok)}.conf-lista .sai{color:var(--perda)}.conf-lista .link{min-height:44px}.conf-tot{display:flex;justify-content:space-between;font-weight:800;margin:8px 0 12px}.convite-caixa .btn{min-height:48px}.acomp-ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.erro-c{color:var(--perda);font-weight:700}
 .ab-f{border:1px solid var(--linha);border-radius:var(--r,10px);padding:10px 12px;margin:12px 0}.ab-f legend{font-weight:800;padding:0 4px}.ab-linha{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center;margin:6px 0}.ab-linha.st{grid-template-columns:1fr 90px 100px}.ab-linha input{min-height:44px;width:100%}.ab-linha small{display:block;color:var(--cinza)}.ab-banco{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:8px}.ab-banco label{flex:1;min-width:150px}.ab-dia{display:block;margin:8px 0}.ab-total{font-weight:700;margin:8px 0}.dica-reg{margin:10px 0 0;padding:8px 12px;border-radius:8px;border-left:4px solid var(--ok);background:var(--sup);font-size:.95rem}.dica-reg.mau{border-left-color:var(--perda)}.dica-reg.av{border-left-color:var(--amarelo)}.din-l{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--linha)}.din-l b{font-family:var(--mono,"IBM Plex Mono",monospace)}.din-tot{display:flex;justify-content:space-between;font-weight:800;padding-top:6px}
+.nav-baixo{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--sup);border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom)}
+.nav-baixo button[hidden]{display:none}.nav-baixo button{min-height:62px;padding:0 2px;background:none;border:0;color:var(--cinza);font:800 .72rem var(--corpo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;position:relative;letter-spacing:.02em}
+.nav-baixo button[aria-current=page]{color:var(--texto)}.nav-baixo button[aria-current=page] svg{color:var(--amarelo-escuro,#B8860B)}
+.nav-baixo .ponto{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--perda);color:#fff;font:700 11px/18px var(--mono,monospace);padding:0 4px}
+@media (min-width:760px){.nav-baixo{max-width:760px;margin:0 auto;border-radius:16px 16px 0 0;border:1px solid var(--linha)}}
+#app{padding-bottom:84px}
+.sub-neg{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}.sub-neg.so{display:none}
+.sub-neg button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--linha);background:var(--sup);color:var(--texto);font:700 .9rem var(--corpo);cursor:pointer}
+.sub-neg button[aria-pressed=true]{background:var(--amarelo);border-color:var(--amarelo);color:#141210}
+.ini-din .rot{font-size:.9rem;color:var(--cinza)}.ini-total{font:700 2rem var(--mono,"IBM Plex Mono",monospace);margin:2px 0}
+.ini-al{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--sup);border:1px solid var(--linha);border-left:5px solid var(--amarelo);color:var(--texto);padding:10px 12px;border-radius:10px;margin:0 0 8px;font:1rem/1.4 var(--corpo);cursor:pointer;min-height:52px}
+.ini-al.mau{border-left-color:var(--perda)}.ini-al.ok{border-left-color:var(--ok);cursor:default}.ini-al .seta{margin-left:auto;color:var(--cinza);font-weight:700;flex:none}
+.ini-rap{margin-top:12px}
+.dv-l{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linha)}.dv-l small{display:block;color:var(--cinza)}.dv-l:last-child{border-bottom:0}
+@media (prefers-color-scheme:dark){:root{--fundo:#12110F;--texto:#F3EEE2;--sup:#1C1A17;--sup2:#24211C;--linha:#3A352E;--traco:#4A443B;--cinza:#B9B2A4;--ok:#2FBF8A;--perda:#FF6B57;--azul:#8FB8F0;--sombra-b:0 1px 0 rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}
+body{background:var(--fundo);color:var(--texto)}
+input,select,textarea{background:#0F0E0C;color:var(--texto);border-color:var(--linha)}
+}
+section.cartao,div.cartao{background:var(--sup);padding:14px 16px;margin:14px 0}
 </style>
 <script src="../js/supabase.js"></script>
 <script src="../js/scof-nuvem.js?v=2d7c8733"></script>
@@ -376,37 +397,39 @@ details.mais[open]{padding-bottom:12px}
     <button class="link" type="button" id="criar-pin-ja" hidden>Criar PIN e guardar</button>
   </div>
 
-  <nav class="abas" role="tablist" aria-label="Partes do caderno" id="abas">
-    <button type="button" role="tab" id="t-hoje" aria-controls="p-hoje" aria-selected="true">Caderno</button>
-    <button type="button" role="tab" id="t-agenda" aria-controls="p-agenda" aria-selected="false">Agenda</button>
-    <button type="button" role="tab" id="t-servicos" aria-controls="p-servicos" aria-selected="false" hidden>Serviços</button>
-    <button type="button" role="tab" id="t-produtos" aria-controls="p-produtos" aria-selected="false">Produtos</button>
-      <button type="button" role="tab" id="t-resumo" aria-controls="p-resumo" aria-selected="false">Resumo</button>
+  <nav class="nav-baixo" id="nav-baixo" aria-label="Partes do Caderno">
+    <button type="button" data-nav="inicio" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/></svg><span>Início</span><span class="ponto" id="nav-alertas" hidden></span></button>
+    <button type="button" data-nav="hoje"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Registar</span></button>
+    <button type="button" data-nav="dinheiro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Dinheiro</span></button>
+    <button type="button" data-nav="stock"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/><rect x="8" y="3" width="8" height="8" rx="1"/></svg><span>Stock</span></button>
+    <button type="button" data-nav="negocio"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/></svg><span>Negócio</span></button>
+    <button type="button" data-nav="plano"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Resumo</span></button>
   </nav>
+  <div class="sub-neg" id="sub-neg" role="group" aria-label="Partes do negócio" hidden>
+    <button type="button" id="t-servicos" aria-pressed="false" hidden>Serviços</button>
+    <button type="button" id="t-agenda" aria-pressed="false" hidden>Agenda</button>
+  </div>
 
   <!-- CADERNO -->
-  <section class="painel" id="p-hoje" role="tabpanel" aria-labelledby="t-hoje">
-    <h1 class="titulo">Hoje</h1>
-    <p class="sub" id="hoje-data"></p>
-    <details class="ajuda" id="ajuda">
-      <summary>Como usar o caderno</summary>
-      <ol>
-        <li><b>Sempre que entra dinheiro</b>, toque em + Venda e escreva o valor.</li>
-        <li><b>Sempre que sai dinheiro</b>, toque em − Despesa. Dinheiro para casa é "Levantamento do dono", não despesa.</li>
-        <li><b>Se o cliente leva e paga depois</b>, toque em Por receber e escreva o nome. Quando ele pagar, toque em "Recebi".</li>
-        <li>Basta 1 minuto por dia. Ao fim de 7 dias, o Resumo mostra como está o negócio.</li>
-      </ol>
-    </details>
-    <div class="tres" id="tres-hoje"></div>
+
+  <!-- INÍCIO -->
+  <section class="painel" id="p-inicio" aria-labelledby="ini-t">
+    <h1 class="titulo" id="ini-t">Bom dia</h1>
+    <p class="sub" id="ini-data"></p>
+    <div class="cartao ini-din" id="ini-din" hidden>
+      <div class="rot">Dinheiro do negócio, hoje</div>
+      <div class="ini-total" id="ini-total"></div>
+      <p class="nota" id="ini-onde"></p>
+    </div>
     <section class="cartao" id="ab-cartao" aria-labelledby="ab-ct" hidden>
-      <h2 class="dia" id="ab-ct">Abrir o ano</h2>
+      <h2 class="dia" id="ab-ct">Ponto de partida</h2>
       <p class="nota" id="ab-cp"></p>
-      <div class="acoes"><button class="btn" type="button" id="ab-abrir">Abrir o ano</button></div>
+      <div class="acoes"><button class="btn" type="button" id="ab-abrir">Começar</button></div>
     </section>
     <form class="cartao" id="f-abertura" aria-labelledby="ab-t" hidden novalidate>
-      <h2 class="dia" id="ab-t">Abrir o ano</h2>
-      <p class="nota">O retrato do negócio no primeiro dia: o dinheiro de cada sítio e o stock de cada produto. Faz-se uma vez; a partir daí o Caderno soma e subtrai sozinho.</p>
-      <label for="ab-data" class="ab-dia">Dia da abertura<input id="ab-data" type="date"></label>
+      <h2 class="dia" id="ab-t">Ponto de partida</h2>
+      <p class="nota">O que o negócio tem hoje: o dinheiro de cada sítio e o stock de cada produto. Faz-se uma vez; a partir daí o Caderno soma e subtrai sozinho, sem contar todos os dias.</p>
+      <label for="ab-data" class="ab-dia">Dia do ponto de partida<input id="ab-data" type="date"></label>
       <fieldset class="ab-f"><legend>1. Dinheiro em cada sítio, contado nesse dia (MZN)</legend>
         <div id="ab-contas"></div>
         <div class="ab-banco"><label for="ab-banco-n">Outro banco ou carteira<input id="ab-banco-n" type="text" maxlength="40" placeholder="Ex.: BCI"></label><button class="btn claro" type="button" id="ab-banco-b">Acrescentar</button></div>
@@ -418,25 +441,66 @@ details.mais[open]{padding-bottom:12px}
       <div class="ab-total" id="ab-total"></div>
       <p class="erro" id="ab-erro" role="alert" hidden></p>
       <p class="nota" id="ab-ok" role="status"></p>
-      <div class="acoes"><button class="btn claro" type="button" id="ab-guardar">Guardar e continuar depois</button><button class="btn" type="button" id="ab-confirmar">Confirmar a abertura</button><button class="link" type="button" id="ab-fechar">Fechar</button></div>
+      <div class="acoes"><button class="btn claro" type="button" id="ab-guardar">Guardar e continuar depois</button><button class="btn" type="button" id="ab-confirmar">Confirmar</button><button class="link" type="button" id="ab-fechar">Fechar</button></div>
     </form>
+    <h2 class="dia">O que pede atenção</h2>
+    <div id="ini-alertas"></div>
+    <div class="acoes ini-rap"><button class="btn" type="button" data-ir="venda">+ Venda</button><button class="btn claro" type="button" data-ir="despesa">− Despesa</button></div>
+  </section>
+
+  <!-- DINHEIRO -->
+  <section class="painel" id="p-dinheiro" aria-labelledby="din-pt" hidden>
+    <h1 class="titulo" id="din-pt">Dinheiro</h1>
+    <p class="sub">Onde está o dinheiro, quem lhe deve e a quem deve.</p>
+    <p class="nota" id="din-sem" hidden>Depois de confirmar o ponto de partida (no Início), aqui aparece o dinheiro de cada sítio: caixa, M-Pesa, e-Mola e bancos.</p>
     <section class="cartao" id="din-cartao" aria-labelledby="din-t" hidden>
       <h2 class="dia" id="din-t">Dinheiro do negócio</h2>
       <div id="din-lista"></div>
-      <div class="acoes"><button class="btn claro" type="button" id="din-passar-b" aria-expanded="false" aria-controls="f-passar">Passar dinheiro</button></div>
+      <div class="acoes"><button class="btn claro" type="button" id="din-passar-b" aria-expanded="false" aria-controls="f-passar">Passar dinheiro</button><button class="btn claro" type="button" id="din-conta-b" aria-expanded="false" aria-controls="f-conta">+ Outra conta</button></div>
+      <form id="f-conta" hidden novalidate>
+        <p class="rapidos-t" id="nc-t">Que conta é?</p>
+        <div class="chips" id="nc-sug" role="group" aria-labelledby="nc-t"></div>
+        <div class="campos">
+          <label for="nc-nome">Nome da conta<input id="nc-nome" type="text" maxlength="40" placeholder="Ex.: Nedbank" autocomplete="off"></label>
+          <label for="nc-valor">Quanto tem hoje nesta conta (MZN)<input id="nc-valor" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></label>
+        </div>
+        <label class="check" for="nc-empresa"><input id="nc-empresa" type="checkbox"> A conta está em nome da empresa (com NUIT da empresa)</label>
+        <p class="nota">Veja o saldo de hoje no extracto ou na aplicação do banco. A partir daí o Caderno soma e subtrai sozinho.</p>
+        <p class="erro" id="nc-erro" role="alert" hidden></p>
+        <div class="acoes"><button class="btn" type="submit">Juntar conta</button></div>
+      </form>
       <form id="f-passar" hidden novalidate>
         <div class="campos">
           <label for="ps-de">De onde sai<select id="ps-de"></select></label>
           <label for="ps-para">Para onde vai<select id="ps-para"></select></label>
           <label for="ps-valor">Valor (MZN)<input id="ps-valor" type="number" inputmode="decimal" min="0" step="0.01"></label>
-          <label for="ps-taxa">Taxa cobrada (MZN)<input id="ps-taxa" type="number" inputmode="decimal" min="0" step="0.01" value="0"></label>
+          <label for="ps-taxa">Taxa cobrada (MZN)<input id="ps-taxa" type="number" inputmode="decimal" min="0" step="0.01" value="0" aria-describedby="ps-taxa-nota"></label>
         </div>
+        <p class="nota" id="ps-taxa-nota" aria-live="polite" hidden></p>
         <p class="nota">Para depositar no banco, levantar do M-Pesa para a caixa ou passar entre carteiras. O total não muda; a taxa conta como custo.</p>
         <p class="dica-reg" id="ps-dica" role="status" hidden></p>
         <p class="erro" id="ps-erro" role="alert" hidden></p>
         <div class="acoes"><button class="btn" type="submit">Passar dinheiro</button></div>
       </form>
     </section>
+    <section class="cartao" aria-labelledby="rec-t"><h2 class="dia" id="rec-t">Quem me deve</h2><div id="lista-receber"></div></section>
+    <section class="cartao" aria-labelledby="pag-t"><h2 class="dia" id="pag-t">A quem devo</h2><div id="lista-pagar"></div></section>
+  </section>
+
+  <!-- REGISTAR -->
+  <section class="painel" id="p-hoje" aria-labelledby="reg-t" hidden>
+    <h1 class="titulo" id="reg-t">Registar</h1>
+    <p class="sub" id="hoje-data"></p>
+    <details class="ajuda" id="ajuda">
+      <summary>Como usar o caderno</summary>
+      <ol>
+        <li><b>Sempre que entra dinheiro</b>, toque em + Venda e escreva o valor.</li>
+        <li><b>Sempre que sai dinheiro</b>, toque em − Despesa. Dinheiro para casa é "Levantamento do dono", não despesa.</li>
+        <li><b>Se o cliente leva e paga depois</b>, toque em Por receber e escreva o nome. Quando ele pagar, toque em "Recebi".</li>
+        <li>Basta 1 minuto por dia. Ao fim de 7 dias, o Resumo mostra como está o negócio.</li>
+      </ol>
+    </details>
+    <div class="tres" id="tres-hoje"></div>
     <section class="cartao" id="trans-cfg" aria-labelledby="trans-t" hidden>
       <h2 class="dia" id="trans-t">Para ver os botões certos</h2>
       <fieldset class="trans-q"><legend id="trans-q1"></legend><div id="trans-ops"></div></fieldset>
@@ -478,7 +542,7 @@ details.mais[open]{padding-bottom:12px}
   </section>
 
   <!-- AGENDA -->
-  <section class="painel" id="p-agenda" role="tabpanel" aria-labelledby="t-agenda" hidden>
+  <section class="painel" id="p-agenda" aria-label="Agenda" hidden>
     <h1 class="titulo">Agenda</h1>
     <details class="ajuda" open>
       <summary>Para que serve a Agenda</summary>
@@ -505,7 +569,7 @@ details.mais[open]{padding-bottom:12px}
   </section>
 
   <!-- SERVIÇOS -->
-    <section class="painel" id="p-servicos" role="tabpanel" aria-labelledby="t-servicos" hidden>
+    <section class="painel" id="p-servicos" aria-label="Serviços" hidden>
       <h1 class="titulo">Serviços</h1>
       <p class="sub">O que faz para o cliente e quanto cobra. Escreve uma vez; depois, no Caderno, é só tocar.</p>
       <form class="cartao" id="f-serv" novalidate>
@@ -521,7 +585,7 @@ details.mais[open]{padding-bottom:12px}
     </section>
 
   <!-- PRODUTOS -->
-    <section class="painel" id="p-produtos" role="tabpanel" aria-labelledby="t-produtos" hidden>
+    <section class="painel" id="p-produtos" aria-label="Produtos e stock" hidden>
       <h1 class="titulo">Produtos</h1>
       <p class="sub">O que compra: para vender ou para usar no trabalho. Registe uma vez.</p>
       <details class="ajuda" id="ajuda-prod">
@@ -543,10 +607,12 @@ details.mais[open]{padding-bottom:12px}
           <label for="pr-nome" class="largo">Nome<input id="pr-nome" type="text" maxlength="80" placeholder="Toque acima ou escreva" autocomplete="off"></label>
         </div>
         <fieldset class="formas"><legend>Como compra</legend>
+          <p class="rapidos-t" id="pr-emb-t">Como chega do fornecedor?</p>
+          <div class="chips" id="pr-emb" role="group" aria-labelledby="pr-emb-t"></div>
           <div class="campos tres">
-            <label for="pr-cnome">Embalagem<input id="pr-cnome" type="text" maxlength="40" placeholder="Ex.: Saco" autocomplete="off"></label>
-            <label for="pr-cfac"><span id="pr-cfac-l">Quantos kg tem</span><input id="pr-cfac" type="number" inputmode="decimal" min="0" step="any" placeholder="1"></label>
-            <label for="pr-cpreco">Paga por cada (MZN)<input id="pr-cpreco" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></label>
+            <label for="pr-cnome">Embalagem<input id="pr-cnome" type="text" maxlength="40" placeholder="Ex.: Grade, caixa, fardo" autocomplete="off"></label>
+            <label for="pr-cfac"><span id="pr-cfac-l">Quantas unidades tem 1 embalagem</span><input id="pr-cfac" type="number" inputmode="decimal" min="0" step="any" placeholder="Ex.: 24"></label>
+            <label for="pr-cpreco"><span id="pr-cpreco-l">Quanto paga por 1 embalagem (MZN)</span><input id="pr-cpreco" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></label>
           </div>
         </fieldset>
         <fieldset class="formas" id="pr-vende"><legend>Como vende</legend>
@@ -571,7 +637,7 @@ details.mais[open]{padding-bottom:12px}
     </section>
 
     <!-- RESUMO -->
-  <section class="painel" id="p-resumo" role="tabpanel" aria-labelledby="t-resumo" hidden>
+  <section class="painel" id="p-resumo" aria-label="Plano e resumo" hidden>
     <h1 class="titulo">Resumo do mês</h1>
     <div class="bloqueado" id="r-bloq" hidden>
       <h3 class="dia" style="margin:0">Ainda é cedo</h3>
@@ -617,6 +683,6 @@ details.mais[open]{padding-bottom:12px}
 
 <script src="../lib/ramos.js?v=6476bba2"></script>
 <script src="../js/cerebro.js?v=44b4c471"></script>
-<script src="caderno.js?v=affc3e80"></script>
+<script src="caderno.js?v=b13fb95e"></script>
 </body>
 </html>
