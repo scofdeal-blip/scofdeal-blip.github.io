@@ -1,6 +1,9 @@
 // Caderno SCOF - código da página (separado do caderno_scof.html)
 // O construir_site.py publica este ficheiro como caderno/caderno.js
 
+// Contra "clickjacking": o Caderno nunca abre dentro de outro site (o GitHub Pages não deixa pôr o cabeçalho X-Frame-Options).
+(function(){try{if(window.top!==window.self&&window.top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.style.display="none";try{window.top.location.href=location.href}catch(e2){}}})();
+
 (function(){
   var CHAVE="caderno-scof-v1";
   var N=window.SCOF_NUVEM||null,conta=null;
@@ -39,6 +42,9 @@
   function addDias(iso,n){var d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
   function mzn(v){var s=(Math.round(v*100)/100).toFixed(2).split(".");return s[0].replace(/\B(?=(\d{3})+(?!\d))/g," ")+","+s[1]+" MZN"}
   function curto(v){var n=Math.round(v),neg=n<0;return(neg?"-":"")+String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+  // palavras-passe muito usadas (aparecem nas listas de fugas de dados): recusadas mesmo tendo letras e números
+  var FRACAS=["password1","password123","passw0rd","qwerty123","qwerty12","abc12345","abcd1234","a1234567","12345678a","1234567a","123456789a","1q2w3e4r","1qaz2wsx","iloveyou1","admin123","welcome1","senha123","senha1234","mocambique1","mocambique123","maputo123","maputo2026","maputo2027","scof1234","scof2026","scof2027","benfica1","benfica123","jesus123","deus1234","teste123","test1234"];
+  function fracaConhecida(p){var q=String(p).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");return FRACAS.indexOf(q)>=0||/^(.)\1+\d*$/.test(q)||/^(.{1,3})\1{2,}$/.test(q)}
   function dataPT(iso){var d=new Date(iso+"T12:00:00");return d.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"})}
   function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
   function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
@@ -1308,6 +1314,7 @@
       if((modoConta==="codigo"||modoConta==="act-codigo")&&!/^\d{6,10}$/.test(codigo))return erroConta("Escreva o código de 6 números que recebeu no email.");
       if(modoConta==="nova"||modoConta==="codigo"||modoConta==="act-codigo"){
         if(s1.length<8||!/[A-Za-z]/.test(s1)||!/\d/.test(s1))return erroConta("Pelo menos 8 caracteres, com letras e números.");
+        if(fracaConhecida(s1))return erroConta("Essa palavra-passe é muito usada e fácil de adivinhar. Escolha outra.");
         if(s1!==s2)return erroConta("As duas palavras-passe não são iguais.");
       }
       ok.disabled=true;erroConta(modoConta==="entrar"?"A entrar...":"Um momento...");
