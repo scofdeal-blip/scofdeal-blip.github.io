@@ -636,7 +636,7 @@
     if(dStock!=null){var cic=C.cicloDeCaixa(dStock,pmr,pmp);
       linha(Math.round(cic)+" dias",cic>0?"Entre pagar a mercadoria e receber o dinheiro das vendas passam cerca de "+Math.round(cic)+" dias: é o tempo que o negócio aguenta com o seu dinheiro.":"Recebe das vendas antes de pagar aos fornecedores.")}
     else box.appendChild(el("p","nota","Escreva o stock no início e no fim do mês, acima, para ver também a margem e os dias de stock."));
-    box.appendChild(el("p","fonte","Contas do cérebro do SCOF, as mesmas que a fábrica usa."));
+    box.appendChild(el("p","fonte","Contas feitas pelo SCOF com os seus registos."));
   }
 
   function desenharResumo(){
