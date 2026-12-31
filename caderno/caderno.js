@@ -244,11 +244,25 @@
     document.getElementById("l-cliente").hidden=t!=="fiado";
     document.getElementById("l-pag").hidden=t==="fiado";
     document.getElementById("l-forn").hidden=true;
+    prazoSel="sem";mostrarPrazo();
     document.getElementById("t-fact").textContent=t==="despesa"?"Tenho a factura do fornecedor":"Emiti factura ou recibo";
     rapidoSel=null;desenharRapidos();aoEscolherRapido();
     document.getElementById("m-gravar").textContent=t==="venda"?"Registar venda":t==="despesa"?"Registar despesa":"Registar venda por receber";
   }
-  document.getElementById("m-pag").addEventListener("change",function(){document.getElementById("l-forn").hidden=this.value!=="Por pagar (fornecedor)"});
+  document.getElementById("m-pag").addEventListener("change",function(){document.getElementById("l-forn").hidden=this.value!=="Por pagar (fornecedor)";mostrarPrazo()});
+  // prazo do por receber e do por pagar (opcional): o Caderno escreve "Vence amanhã" e avisa
+  var prazoSel="sem",PRAZOS=[["sem","Sem data"],["hoje","Hoje"],["amanha","Amanhã"],["semana","Daqui a 1 semana"],["fim","No fim do mês"],["outra","Outra data"]];
+  function maisDias(iso,n){var d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+  function fimDoMes(iso){var d=new Date(iso+"T12:00:00");return new Date(Date.UTC(d.getFullYear(),d.getMonth()+1,0,12)).toISOString().slice(0,10)}
+  function comPrazo(){return tipo==="fiado"||(tipo==="despesa"&&document.getElementById("m-pag").value==="Por pagar (fornecedor)")}
+  function mostrarPrazo(){var bx=document.getElementById("l-prazo");if(!bx)return;var on=comPrazo();bx.hidden=!on;if(!on)return;
+    document.getElementById("m-prazo-t").textContent=tipo==="fiado"?"Até quando o cliente paga?":"Até quando tem de pagar?";
+    var c=document.getElementById("m-prazo-chips");c.textContent="";
+    PRAZOS.forEach(function(p){var b=el("button",null,p[1]);b.type="button";b.setAttribute("aria-pressed",String(p[0]===prazoSel));b.addEventListener("click",function(){prazoSel=p[0];mostrarPrazo()});c.appendChild(b)});
+    var ld=document.getElementById("l-prazo-d");ld.hidden=prazoSel!=="outra";document.getElementById("m-prazo").min=HOJE}
+  function prazoEscolhido(){return{sem:null,hoje:HOJE,amanha:maisDias(HOJE,1),semana:maisDias(HOJE,7),fim:fimDoMes(HOJE),outra:document.getElementById("m-prazo").value||null}[prazoSel]}
+  function textoPrazo(p){if(!p)return null;var n=Math.round((new Date(p+"T12:00")-new Date(HOJE+"T12:00"))/864e5);
+    if(n<0)return["v","Venceu há "+(-n)+(n===-1?" dia":" dias")];if(n===0)return["h","Vence hoje"];if(n===1)return["h","Vence amanhã"];return["f","Vence em "+n+" dias · "+dataPT(p)]}
   document.querySelectorAll(".registar button").forEach(function(b){b.addEventListener("click",function(){mudarTipo(b.dataset.tipo)})});
 
   document.getElementById("f-mov").addEventListener("submit",function(e){
@@ -261,12 +275,15 @@
     if(tipo==="fiado"&&!cl){er.textContent="Escreva o nome do cliente que fica a dever.";er.hidden=false;return}
     if(pag==="Por pagar (fornecedor)"&&!fo){er.textContent="Escreva o nome do fornecedor.";er.hidden=false;return}
     var porPagar=pag==="Por pagar (fornecedor)";
+    var prz=(tipo==="fiado"||porPagar)?prazoEscolhido():null;
+    if((tipo==="fiado"||porPagar)&&prazoSel==="outra"&&!prz){er.textContent="Escolha a data do prazo.";er.hidden=false;return}
+    if(prz&&prz<d){er.textContent="O prazo não pode ser antes da data do registo.";er.hidden=false;return}
     dados.mov.push({id:id(),data:d,tipo:tipo,valor:v,desc:ds||(tipo==="despesa"?"Despesa":"Venda"),cat:document.getElementById("m-cat").value,pag:pag,
       cliente:tipo==="fiado"?cl:undefined,fornecedor:porPagar?fo:undefined,pago:(tipo==="fiado"||porPagar)?false:undefined,
-      fact:document.getElementById("m-fact").checked,nfact:limpo(document.getElementById("m-nfact").value,20),criado:new Date().toISOString()});
+      fact:document.getElementById("m-fact").checked,nfact:limpo(document.getElementById("m-nfact").value,20),prazo:prz||undefined,criado:new Date().toISOString()});
     Object.assign(dados.mov[dados.mov.length-1],extraRegisto(tipo,pag));
     pendente("mov+",dados.mov[dados.mov.length-1].id);
-    rapidoSel=null;aoEscolherRapido();guardar();["m-valor","m-desc","m-cliente","m-forn","m-nfact"].forEach(function(x){document.getElementById(x).value=""});document.getElementById("m-fact").checked=false;desenhar();verificarRegisto();
+    rapidoSel=null;aoEscolherRapido();guardar();["m-valor","m-desc","m-cliente","m-forn","m-nfact","m-prazo"].forEach(function(x){document.getElementById(x).value=""});prazoSel="sem";mostrarPrazo();document.getElementById("m-fact").checked=false;desenhar();verificarRegisto();
     picoFim(tipo,d);
   });
   // "pico e fim": cada registo termina com uma frase curta sobre o dia, para dar vontade de voltar
@@ -770,7 +787,7 @@
   function linhaMov(m,E){return{empresa_id:E,id_local:m.id,data:m.data,tipo:m.tipo==="fiado"?"por_receber":m.tipo,valor:Math.round(m.valor*100)/100,
     descricao:String(m.desc||"Registo").slice(0,120),categoria:String(m.cat||"Outros").slice(0,60),pagamento:String(m.pag||"Dinheiro").slice(0,40),
     com_factura:!!m.fact,n_factura:m.nfact?String(m.nfact).slice(0,30):null,cliente:m.cliente||null,fornecedor:m.fornecedor||null,
-    pago:m.pago==null?null:!!m.pago,data_pago:m.pago?(m.dataPago||null):null,conta_id:m.conta||null,conta_destino_id:m.contaDest||null,produto_id:m.prodUuid||null,quantidade:m.qtd||null,custo_unitario:m.custoUn==null?null:Math.round(m.custoUn*10000)/10000}}
+    pago:m.pago==null?null:!!m.pago,data_pago:m.pago?(m.dataPago||null):null,conta_id:m.conta||null,conta_destino_id:m.contaDest||null,produto_id:m.prodUuid||null,quantidade:m.qtd||null,custo_unitario:m.custoUn==null?null:Math.round(m.custoUn*10000)/10000,prazo:m.prazo||null}}
   function mudancasMov(m){
     if(m.anulado)return{anulado:true,motivo_anulacao:String(m.anulado.motivo||"Outro motivo").slice(0,120)};
     if(m.pago==null)return null;
@@ -778,7 +795,7 @@
   }
   function movDeLinha(r){return{id:r.id_local,data:r.data,tipo:r.tipo==="por_receber"?"fiado":r.tipo,valor:+r.valor,desc:r.descricao,cat:r.categoria,pag:r.pagamento,
     fact:!!r.com_factura,nfact:r.n_factura||"",cliente:r.cliente||undefined,fornecedor:r.fornecedor||undefined,pago:r.pago==null?undefined:!!r.pago,
-    dataPago:r.data_pago||undefined,criado:r.criado_em,conta:r.conta_id||undefined,contaDest:r.conta_destino_id||undefined,prodUuid:r.produto_id||undefined,qtd:r.quantidade==null?undefined:+r.quantidade,custoUn:r.custo_unitario==null?undefined:+r.custo_unitario,porConfirmar:r.por_confirmar===true&&!r.anulado?true:undefined,anulado:r.anulado?{data:String(r.anulado_em||"").slice(0,10),motivo:r.motivo_anulacao}:undefined,nuvem:true}}
+    dataPago:r.data_pago||undefined,criado:r.criado_em,conta:r.conta_id||undefined,contaDest:r.conta_destino_id||undefined,prodUuid:r.produto_id||undefined,qtd:r.quantidade==null?undefined:+r.quantidade,custoUn:r.custo_unitario==null?undefined:+r.custo_unitario,porConfirmar:r.por_confirmar===true&&!r.anulado?true:undefined,prazo:r.prazo||undefined,anulado:r.anulado?{data:String(r.anulado_em||"").slice(0,10),motivo:r.motivo_anulacao}:undefined,nuvem:true}}
   function linhaAg(a,E){return{empresa_id:E,id_local:a.id,data:a.data,hora:a.hora,cliente:String(a.cliente).slice(0,60),telefone:a.tel||null,
     servico:String(a.serv||"Serviço").slice(0,40),valor:+a.valor||0,estado:a.estado}}
   function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
@@ -1016,8 +1033,12 @@
     // stock: um aviso por produto a acabar; os que estão a zero juntam-se num só
     var zero=[];dados.prod.filter(function(p){return!p.inactivo&&!p.ex&&p.para!=="usar"}).forEach(function(p){var q=stockDe(p);if(q==null)q=p.stock;if(q!=null&&q<=0){zero.push(p.nome);return}if(p.minimo!=null&&q!=null&&q<=p.minimo)al.push(["","Encomendar "+p.nome+": só restam "+qtdTxt(q,p.base)+".","produtos"])});
     if(zero.length)al.push(["",zero.length===1?zero[0]+" está a zero no stock: registe a compra quando chegar.":zero.length+" produtos estão a zero no stock: registe a compra quando chegarem.","produtos"]);
-    act.filter(function(m){return m.tipo==="fiado"&&!m.pago}).forEach(function(m){var d=Math.round((new Date(HOJE+"T12:00")-new Date(m.data+"T12:00"))/864e5);if(d>=7)al.push(["mau",(m.cliente||"Um cliente")+" deve "+mzn(m.valor)+" há "+d+" dias.","dinheiro"])});
-    var pp=act.filter(function(m){return m.pag==="Por pagar (fornecedor)"&&!m.pago});if(pp.length)al.push(["","Tem "+mzn(pp.reduce(function(a,m){return a+m.valor},0))+" por pagar a fornecedores.","dinheiro"]);
+    act.filter(function(m){return m.tipo==="fiado"&&!m.pago}).forEach(function(m){var q=m.cliente||"Um cliente",tp=textoPrazo(m.prazo);
+      if(tp){if(tp[0]==="v")al.push(["mau",q+" passou do prazo: deve "+mzn(m.valor)+" ("+tp[1].toLowerCase()+").","dinheiro"]);else if(tp[1]==="Vence hoje")al.push(["",q+" paga hoje "+mzn(m.valor)+".","dinheiro"]);else if(tp[1]==="Vence amanhã")al.push(["",q+" paga amanhã "+mzn(m.valor)+".","dinheiro"]);return}
+      var d=Math.round((new Date(HOJE+"T12:00")-new Date(m.data+"T12:00"))/864e5);if(d>=7)al.push(["mau",q+" deve "+mzn(m.valor)+" há "+d+" dias, sem prazo combinado.","dinheiro"])});
+    var pp=act.filter(function(m){return m.pag==="Por pagar (fornecedor)"&&!m.pago});
+    pp.forEach(function(m){var tp=textoPrazo(m.prazo);if(!tp)return;var n=Math.round((new Date(m.prazo+"T12:00")-new Date(HOJE+"T12:00"))/864e5);if(n<=3)al.push([n<0?"mau":"","Pagar "+mzn(m.valor)+" a "+(m.fornecedor||"um fornecedor")+": "+tp[1].toLowerCase().replace(/ · .*/,"")+".","dinheiro"])});
+    if(pp.length)al.push(["","Tem "+mzn(pp.reduce(function(a,m){return a+m.valor},0))+" por pagar a fornecedores.","dinheiro"]);
     if(s&&contasAct().some(function(c){return s[c.id]<0}))al.push(["mau","Há um saldo negativo: falta registar alguma entrada ou um passar dinheiro.","dinheiro"]);
     if(!act.some(function(m){return m.data===HOJE}))al.push(["","Ainda não registou nada hoje.","hoje"]);
     var box=document.getElementById("ini-alertas");box.textContent="";
@@ -1026,8 +1047,9 @@
     var pt=document.getElementById("nav-alertas"),n=al.length;pt.hidden=!n;pt.textContent=n;pt.setAttribute("aria-label",n+(n===1?" alerta":" alertas"))}
   function desenharDividas(){var act=activos();
     function lista(id,arr,vazio,rot){var b=document.getElementById(id);b.textContent="";if(!arr.length){b.appendChild(el("p","nota",vazio));return}
-      arr.sort(function(a,c){return a.data.localeCompare(c.data)}).forEach(function(m){var r=el("div","dv-l"),a=el("span",null,(m.cliente||m.fornecedor||m.desc)+" · "+mzn(m.valor));
-        var d=Math.round((new Date(HOJE+"T12:00")-new Date(m.data+"T12:00"))/864e5);a.appendChild(el("small",null,"Desde "+dataPT(m.data)+(d>0?" · há "+d+(d===1?" dia":" dias"):"")));r.appendChild(a);
+      arr.sort(function(a,c){return(a.prazo||"9999")===(c.prazo||"9999")?a.data.localeCompare(c.data):(a.prazo||"9999").localeCompare(c.prazo||"9999")}).forEach(function(m){var r=el("div","dv-l"),a=el("span",null,(m.cliente||m.fornecedor||m.desc)+" · "+mzn(m.valor));
+        var d=Math.round((new Date(HOJE+"T12:00")-new Date(m.data+"T12:00"))/864e5);a.appendChild(el("small",null,"Desde "+dataPT(m.data)+(d>0?" · há "+d+(d===1?" dia":" dias"):"")));
+        var tp=textoPrazo(m.prazo);if(tp)a.appendChild(el("span","pz "+tp[0],tp[1]));r.appendChild(a);
         var bt=el("button","btn claro",rot);bt.type="button";bt.setAttribute("aria-label",rot+": "+(m.cliente||m.fornecedor||m.desc));bt.addEventListener("click",function(){m.pago=true;m.dataPago=HOJE;pendente("mov~",m.id);guardar();desenhar()});r.appendChild(bt);b.appendChild(r)})}
     lista("lista-receber",act.filter(function(m){return m.tipo==="fiado"&&!m.pago}),"Ninguém lhe deve.","Recebi");
     lista("lista-pagar",act.filter(function(m){return m.pag==="Por pagar (fornecedor)"&&!m.pago}),"Não deve nada a fornecedores.","Paguei")}

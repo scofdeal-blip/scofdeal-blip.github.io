@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://psuazovumrjdghhkwqmp.supabase.co wss://psuazovumrjdghhkwqmp.supabase.co; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'">
-<meta property="og:image" content="https://scofdeal-blip.github.io/fotos/scof-partilha.png">
+<meta property="og:image" content="https://scofdeal-blip.github.io/fotos/scof-capa.png">
 <meta property="og:url" content="https://scofdeal-blip.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -200,12 +201,12 @@ button,label.op,.btn{color-scheme:light}
 .pac-depois{margin:0;font-size:.9rem;font-weight:700;color:#0B6E4F}.pac-c.pac-arranque{grid-column:1/-1;box-shadow:inset 0 0 0 3px #0B6E4F}.pac-arranque .pac-etq{background:#F4C21B;color:#141210;padding:2px 8px;border-radius:6px;align-self:flex-start;display:inline-block}
 @media (min-width:900px){.pac-c.pac-arranque{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) auto;align-items:center;column-gap:28px}.pac-arranque .pac-preco{grid-column:1}.pac-arranque .pac-depois{grid-column:2}.pac-arranque .pac-acoes{grid-column:3;grid-row:1}.pac-arranque ul{grid-column:2;grid-row:1/3}}
 .pac-c.escolhido{outline:4px solid #0B6E4F;outline-offset:3px}
-.pac-etq{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.pac-etq{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
 .pac-c h3{font:var(--titulo-peso,800) 1.6rem/1.05 var(--titulo,inherit);margin:2px 0 4px}
 .pac-c .pac-cab p{margin:0;font-size:.95rem}
 .pac-c ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem}
 .pac-c li{display:grid;grid-template-columns:20px 1fr;gap:6px;align-items:start}.pac-c li svg{margin-top:2px;color:#0B6E4F}
-.pac-preco{margin:auto 0 0;font-weight:600;font-size:.85rem}.pac-preco b{font-size:1.45rem;font-variant-numeric:tabular-nums}.pac-preco small{opacity:.75}
+.pac-preco{margin:auto 0 0;font-weight:600;font-size:.85rem}.pac-preco b{font-size:1.45rem;font-variant-numeric:tabular-nums}.pac-preco small{opacity:.75;font-size:max(12px,.85em)}
 .pac-acoes{display:flex;flex-wrap:wrap;gap:8px}.pac-acoes .btn{flex:1 1 auto;justify-content:center;text-align:center}
 .pac-c .btn{background:#141210;color:#F4C21B;border:2px solid #141210}
 .pac-c .btn.claro{background:transparent;color:#141210;border:2px solid #141210}
@@ -340,10 +341,10 @@ header nav a.pedir:hover{text-decoration:underline}
 /* escolha de estilo */
 .estilos{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .estilos .grupo{display:inline-flex;border:1.5px solid var(--banda-sub);border-radius:10px;overflow:hidden}
-.estilos button{font:700 .72rem var(--corpo);text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border:0;
+.estilos button{font:700 .75rem var(--corpo);text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border:0;
   background:transparent;color:var(--banda-txt);cursor:pointer}
 .estilos button[aria-pressed="true"]{background:var(--acento);color:var(--acento-txt)}
-.estilos .rot{font:600 .7rem var(--corpo);color:var(--banda-sub);text-transform:uppercase;letter-spacing:.08em}
+.estilos .rot{font:600 .75rem var(--corpo);color:var(--banda-sub);text-transform:uppercase;letter-spacing:.08em}
 @media (max-width:520px){.estilos .rot{display:none}}
 
 /* hero */
@@ -384,7 +385,7 @@ header nav a.pedir:hover{text-decoration:underline}
 .talao .total{margin-top:18px;border-top:2px solid var(--traco);padding-top:12px;display:grid;gap:6px}
 .talao .lin{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;font-variant-numeric:tabular-nums}
 .talao .grande{font:600 1.7rem var(--mono);color:var(--perda);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.talao .nota{font:400 .72rem var(--corpo);color:var(--cinza);margin-top:8px}
+.talao .nota{font:400 .75rem var(--corpo);color:var(--cinza);margin-top:8px}
 .carimbo{position:absolute;right:-14px;top:-22px;background:var(--sup);font:700 .8rem var(--corpo);color:var(--perda);border:3px solid var(--perda);
   padding:4px 8px;transform:rotate(-12deg);text-transform:uppercase;letter-spacing:.08em}
 :root[data-estilo="confianca"] .carimbo{display:none}
@@ -403,7 +404,7 @@ section{padding-block:64px}
 :root[data-estilo="confianca"] .etapa .n{-webkit-text-stroke:0;color:var(--azul)}
 :root[data-estilo="confianca"] .encomenda{border-width:1px;border-color:var(--linha)}
 :root[data-estilo="confianca"] .etapa{border-right:1px solid var(--linha)}
-.etapa .onde{display:inline-block;margin-top:10px;font:700 .7rem var(--corpo);text-transform:uppercase;letter-spacing:.1em;padding:3px 7px;border:1.5px solid var(--traco);border-radius:var(--raio)}
+.etapa .onde{display:inline-block;margin-top:10px;font:700 .75rem var(--corpo);text-transform:uppercase;letter-spacing:.1em;padding:3px 7px;border:1.5px solid var(--traco);border-radius:var(--raio)}
 .etapa .onde.fab{background:var(--banda);color:var(--acento);border-color:var(--banda)}
 .etapa h3{font:800 1.1rem var(--corpo);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.02em}
 .etapa p{color:var(--cinza);font-size:.95rem}
@@ -485,7 +486,7 @@ select option{background:var(--sup);color:var(--texto)}
 .q legend{display:contents}
 .q .num{font:var(--titulo-peso) 1.2rem var(--titulo);color:var(--ok);grid-row:span 2}
 .q .txt{font-weight:700}
-.q .area{font:600 .7rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--cinza)}
+.q .area{font:600 .75rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--cinza)}
 .ops{display:flex;gap:8px;flex-wrap:wrap;grid-column:2}
 label.op{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--traco);padding:5px 12px;cursor:pointer;font:600 .9rem var(--corpo);background:var(--sup);color:var(--texto);border-radius:var(--raio)}
 label.op input{position:absolute;opacity:0;pointer-events:none}
@@ -503,7 +504,7 @@ label.op:has(input:focus-visible){outline:3px solid var(--azul);outline-offset:2
 .resultado{border:3px solid var(--traco);background:var(--acento);color:var(--acento-txt);padding:20px;display:grid;gap:12px;border-radius:var(--raio)}
 .resultado h3{font:var(--titulo-peso) 1.35rem var(--titulo)}
 .resultado .btn.claro{color:var(--acento-txt);border-color:var(--acento-txt)}
-.codigo{font:500 .85rem var(--mono);background:var(--sup);color:var(--texto);border:2px dashed var(--traco);padding:10px;overflow-wrap:anywhere;user-select:all}
+.codigo{font:500 .85rem var(--mono);font-variant-numeric:slashed-zero;background:var(--sup);color:var(--texto);border:2px dashed var(--traco);padding:10px;overflow-wrap:anywhere;user-select:all}
 .nota{font-size:.9rem}
 /* Pré-diagnóstico em 3 passos (regras do UI UX Pro Max: multi-step-progress, error-placement,
    error-summary, required-indicators, password-toggle, form-autosave, touch-friendly-input) */
@@ -536,7 +537,7 @@ label.op:has(input:focus-visible){outline:3px solid var(--azul);outline-offset:2
 .rascunho{font-size:.82rem;color:var(--cinza)}
 
 .manifesto{font:var(--titulo-peso) clamp(1.6rem,3.6vw,2.6rem)/1.18 var(--titulo);max-width:26ch}
-.manifesto span{background:linear-gradient(transparent 60%,var(--acento) 60%);color:inherit}
+.manifesto span{background:linear-gradient(transparent 60%,var(--acento) 60%);color:inherit;padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 :root[data-modo="escuro"] .manifesto span,:root[data-theme="dark"]:not([data-modo="claro"]) .manifesto span{background:none;color:var(--acento)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-modo="claro"]) .manifesto span{background:none;color:var(--acento)}}
 .mv{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
@@ -746,7 +747,7 @@ footer b{font:var(--titulo-peso) 1.6rem var(--titulo);color:var(--acento)}
       <div class="etapa"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></svg><div class="n">2</div><span class="onde">Telemóvel</span><h3>Caderno</h3><p>Recebe o acesso ao seu Caderno SCOF para registar o dia a dia no telemóvel.</p></div>
       <div class="etapa"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m8 11l2 2l4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21l-4.3-4.3"/></g></svg><div class="n">3</div><span class="onde fab">Equipa SCOF</span><h3>Análise</h3><p>Os números do passado e as causas do presente, área a área.</p></div>
       <div class="etapa"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M8 18v-1m4 1v-6m4 6v-3"/></g></svg><div class="n">4</div><span class="onde">Conversa</span><h3>Entrega</h3><p>Relatório em PDF e reunião com o plano a 30, 60 e 90 dias.</p></div>
-      <div class="etapa"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m17 2l4 4l-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4l4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></g></svg><div class="n">5</div><span class="onde fab">Caderno + equipa</span><h3>Acompanhamento</h3><p>Revisão mensal dos indicadores e do plano.</p></div>
+      <div class="etapa"><svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m17 2l4 4l-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4l4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></g></svg><div class="n">5</div><span class="onde fab">Caderno + equipa</span><h3>Acompanha&shy;mento</h3><p>Revisão mensal dos indicadores e do plano.</p></div>
     </div>
   </div>
 </section>
@@ -1371,7 +1372,7 @@ var ini='bento';if(/[?&#]estilo=letreiro/.test(location.href))ini='letreiro';els
 <script id="cabe-js">/* Cabe: numeros e palavras nunca saem do quadro. Se o texto nao cabe, a letra encolhe (ate 60%). */
 (function(){var SK='#pv-barra,#pv-anim,.opcs,.busca-r,.voltar-tela,.tela-pontos,script,style,svg,select,option';
 function ok(e){if(e.closest(SK))return false;if(e.matches('.tela-pilha,.tela,fieldset,.ops,.sr,form,.campos,.telas-topo,.pedido-grid,.pedido-grid>div,.passo'))return false;if(e.querySelector('svg'))return false;var cs=getComputedStyle(e);if(cs.display==='none'||cs.display==='inline'||cs.overflowX==='auto'||cs.overflowX==='scroll')return false;return e.clientWidth>0}
-function cabe(){document.querySelectorAll('body *').forEach(function(e){if(e.children.length>4||!ok(e))return;if(e.scrollWidth<=e.clientWidth+1)return;var f0=parseFloat(e.dataset.cabeF||getComputedStyle(e).fontSize);e.dataset.cabeF=f0;var f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&f>f0*.45&&n<16){f=f*.92;e.style.fontSize=f+'px';n++}})}
+function cabe(){document.querySelectorAll('body *').forEach(function(e){if(e.children.length>4||!ok(e))return;if(e.scrollWidth<=e.clientWidth+1)return;var f0=parseFloat(e.dataset.cabeF||getComputedStyle(e).fontSize);e.dataset.cabeF=f0;var f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&f>f0*.45&&f*.92>=12&&n<16){f=f*.92;e.style.fontSize=f+'px';n++}})}
 var t;function agenda(){clearTimeout(t);t=setTimeout(cabe,60)}
 function repoe(){document.querySelectorAll('[data-cabe-f]').forEach(function(e){e.style.fontSize='';delete e.dataset.cabeF});agenda()}
 addEventListener('load',agenda);addEventListener('resize',repoe);if(document.fonts)document.fonts.ready.then(agenda);
