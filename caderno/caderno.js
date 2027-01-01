@@ -1153,7 +1153,7 @@
   function sugerirTaxa(deId,paId,v){var cs=contasAct(),de=cs.filter(function(c){return c.id===deId})[0],pa=cs.filter(function(c){return c.id===paId})[0];if(!de||!pa||de===pa||!(v>0))return null;
     if(de.tipo==="caixa")return{t:0,n:"Depositar dinheiro vivo normalmente não paga taxa."};
     var sv=servicoDe(de),op=null;
-    if(CARTEIRA[de.tipo])op=pa.tipo===de.tipo?"mesmo":CARTEIRA[pa.tipo]?"outra_carteira":"levantamento";
+    if(CARTEIRA[de.tipo])op=pa.tipo===de.tipo?"mesma_rede":CARTEIRA[pa.tipo]?"outra_carteira":pa.tipo==="banco"?"para_banco":"levantamento";
     else if(de.tipo==="banco")op=CARTEIRA[pa.tipo]?"para_carteira":pa.tipo==="banco"?(servicoDe(pa)===sv?"mesmo":"interbancaria"):"levantamento_atm";
     if(!op)return null;if(op==="mesmo")return{t:0,n:"Entre contas do mesmo banco ou da mesma carteira normalmente não há taxa."};
     var tit=de.titular==="empresa"?"empresa":"particular";
@@ -1161,6 +1161,8 @@
     // entre bancos: o METIX do Banco de Moçambique vem primeiro (grátis para particulares)
     var r=(op==="interbancaria"&&procura("METIX"))||procura(sv),lim="";if(r&&r.servico==="METIX")sv="METIX";
     if(r&&r.limite_dia_mzn&&v>+r.limite_dia_mzn)lim=" Atenção: o limite por dia é "+mzn(+r.limite_dia_mzn)+".";
+    if(!r&&op==="mesma_rede")return{t:0,n:"Entre contas da mesma carteira normalmente não há taxa."};
+    if(r&&op==="mesma_rede"&&+r.taxa_mzn>0&&/promo/i.test(r.nota||""))return{t:0,n:"Grátis enquanto durar a promoção da "+sv+" (sem ela, "+mzn(+r.taxa_mzn)+"). Fonte: "+r.fonte+". Se a mensagem mostrar uma taxa, corrija."};
     if(!r)return{t:null,n:"Ainda não temos o preçário de "+sv+" para esta operação e este valor. Escreva a taxa que aparece na mensagem ou no talão."};
     var t=+r.taxa_mzn,g="";
     if(r.gratis_por_mes>0){var mes=HOJE.slice(0,7),feitos=activos().filter(function(m){return m.tipo==="transferencia"&&m.conta===deId&&m.data.slice(0,7)===mes&&(cs.filter(function(c){return c.id===m.contaDest})[0]||{}).tipo==="caixa"}).length;
