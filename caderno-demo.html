@@ -236,6 +236,8 @@ h2.sec{font:var(--peso-sec) 1.15rem var(--titulo);margin:6px 0 10px;color:var(--
 .corpo input:disabled,.corpo select:disabled{opacity:1;color:var(--texto);-webkit-text-fill-color:var(--texto)}
 .nav button{cursor:pointer}
 @media (max-width:820px){.demo-topo{padding:10px 14px 6px}.demo-topo .voltar{justify-self:start}.tel-moldura{height:calc(100svh - 220px)!important}}
+/* zero cortado nos valores (IBM Plex Mono e Inter). O !important é preciso porque o atalho "font" repõe esta definição. */
+*,*::before,*::after{font-feature-settings:"zero" 1!important}
 </style>
 <link rel="stylesheet" href="letras/letras.css">
 </head>

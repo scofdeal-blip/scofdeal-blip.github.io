@@ -190,7 +190,7 @@ details.ajuda ol{margin:8px 0 0;padding-left:20px;font-size:.92rem;display:grid;
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fundo:#12110F;--sup:#1C1A17;--sup2:#24211C;--linha:#2E2A23;--traco:#2E2A23;--cinza:#B7AE9C;
   --sombra-b:0 1px 0 rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.35);--forte:#F4C21B;--forte-txt:#141210}}
 :root[data-theme="dark"]{--fundo:#12110F;--sup:#1C1A17;--sup2:#24211C;--linha:#2E2A23;--traco:#2E2A23;--cinza:#B7AE9C;--sombra-b:0 1px 0 rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.35);--forte:#F4C21B;--forte-txt:#141210}
-body{font-feature-settings:"tnum" 1}
+body{font-feature-settings:"tnum" 1,"zero" 1}
 header{background:var(--sup);color:var(--texto);border-bottom:1px solid var(--linha)}
 body::before{background:var(--sup)}
 .marca{font:800 1.25rem/1 var(--corpo);letter-spacing:-.01em}
@@ -297,6 +297,8 @@ body{background:var(--fundo);color:var(--texto)}
 input,select,textarea{background:#0F0E0C;color:var(--texto);border-color:var(--linha)}
 }
 section.cartao,div.cartao{background:var(--sup);padding:14px 16px;margin:14px 0}
+/* zero cortado nos valores (IBM Plex Mono e Inter). O !important é preciso porque o atalho "font" repõe esta definição. */
+*,*::before,*::after{font-feature-settings:"tnum" 1,"zero" 1!important}
 </style>
 <script src="../js/supabase.js"></script>
 <script src="../js/scof-nuvem.js?v=2d7c8733"></script>

@@ -287,6 +287,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 ===== Inter =====
+(inter-variable-latin.woff2: InterVariable, subconjunto latino do pacote inter-ui, SIL Open Font License 1.1; traz o zero cortado)
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
